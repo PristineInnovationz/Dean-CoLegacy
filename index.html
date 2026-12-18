@@ -335,6 +335,9 @@
     </nav>
     <div class="sidebar-footer">
       <button type="button" class="foot-btn full" onclick="openProfileModal()">👤 Agent Profile / Switch User</button>
+      <button type="button" class="foot-btn" onclick="exportFullBackup()">💾 Backup JSON</button>
+      <button type="button" class="foot-btn" onclick="document.getElementById('importBackupFile').click()">📥 Restore JSON</button>
+      <input type="file" id="importBackupFile" accept=".json" style="display:none" onchange="importFullBackup(event)" />
       <button type="button" class="foot-btn" onclick="openModal('apiModal')">🔑 API Settings</button>
       <button type="button" class="foot-btn" onclick="printActiveView()">🖨 Print / PDF</button>
       <button type="button" class="foot-btn full" onclick="openModal('deployModal')">🚀 GitHub Deploy</button>
@@ -1190,6 +1193,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
             <button type="button" class="btn btn-primary btn-sm" onclick="saveInterviewNotes()">💾 Save Notes</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="copyText('interviewNotesBox')">Copy Notes</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="border-color:var(--emerald);color:var(--emerald-light)" onclick="sendInterviewToCrm()">➕ Send to CRM</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="clearInterviewNotes()">Clear</button>
           </div>
           <div id="interviewSavedStatus" style="font-size:11px;color:var(--text-muted);margin-top:8px;">Notes save automatically in your browser.</div>
@@ -1849,6 +1853,71 @@
     showToast('Interview notes cleared');
   }
   loadInterviewNotes();
+
+  // ===== FULL BACKUP EXPORT / IMPORT (JSON) =====
+  function exportFullBackup() {
+    const payload = {
+      app: 'dean-co-realty-back-office-v7',
+      exportedAt: new Date().toISOString(),
+      state: state
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'dean-co-back-office-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    showToast('Backup JSON exported');
+  }
+
+  function importFullBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        const incoming = parsed && parsed.state ? parsed.state : parsed;
+        if (typeof incoming !== 'object' || incoming === null) {
+          return showToast('Invalid backup file');
+        }
+        state = Object.assign({}, defaultState, incoming);
+        state.profile = Object.assign({}, defaultProfile, incoming.profile || {});
+        if (!Array.isArray(state.matrix)) state.matrix = [];
+        saveState();
+        applyProfileBranding();
+        renderAll();
+        renderCallScript();
+        renderGuidance();
+        renderTrecGates();
+        loadInterviewNotes();
+        loadExternalMarketData();
+        showToast('Backup restored successfully');
+      } catch (e) {
+        showToast('Could not read backup JSON file');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  // ===== SEND INTERVIEW NOTES TO CRM =====
+  function sendInterviewToCrm() {
+    const box = document.getElementById('interviewNotesBox');
+    const raw = (box ? box.value : '').trim();
+    const firstLine = raw ? raw.split('\n')[0].trim().slice(0, 48) : '';
+    const leadName = firstLine || ('Cold Call Lead — ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+    if (!Array.isArray(state.leads)) state.leads = [];
+    state.leads.unshift({
+      name: leadName,
+      contact: raw ? raw.slice(0, 90) : 'From Initial Client Interview',
+      type: 'Buyer',
+      tier: 'A'
+    });
+    saveState();
+    renderAll();
+    showToast('Added to CRM & Speed-to-Lead queue!');
+  }
+
 
   applyProfileBranding();
     renderCallScript();
