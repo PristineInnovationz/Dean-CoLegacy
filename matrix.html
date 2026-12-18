@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1419" />
+  <link rel="icon" type="image/svg+xml" href="assets/dean-co-logo.svg" />
+  <title>Matrix CSV &amp; CMA Engine — Dean &amp; Co. Realty</title>
+  <style>
+    :root {
+      --bg: #0f1419; --panel: #182029; --panel-2: #1f2a36; --border: #2c3a4a;
+      --text: #eef2f6; --muted: #93a4b8; --accent: #d4a84b; --accent-2: #3b82f6;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .header-left img { width: 42px; height: 42px; border-radius: 8px; }
+    .header-left h1 { margin: 0; font-size: 20px; color: var(--accent); }
+    .header-left p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .card h3 { margin: 0 0 10px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .kpi { font-size: 26px; font-weight: 700; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 11px; border-radius: 8px; font-size: 13px; margin-bottom: 10px; }
+    textarea { min-height: 90px; resize: vertical; }
+    .btn { background: var(--accent); color: #111; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .pill { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 12px; cursor: pointer; }
+    .pill.active { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-left">
+        <img src="assets/dean-co-logo.svg" alt="Dean &amp; Co. Realty" />
+        <div>
+          <h1>Matrix CSV &amp; CMA Engine</h1>
+          <p>Standalone module for Dean &amp; Co. Realty (HAR / Matrix Exports)</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="tools.html" class="btn secondary">Speed Bar, CDA &amp; Checklist</a>
+        <a href="assets/tap-in-with-james-logo.svg" target="_blank" class="btn secondary">TIWJ Logo</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Import Matrix / HAR CSV Export</h3>
+      <div class="row">
+        <div>
+          <label>Upload CSV File</label>
+          <input type="file" id="csvFileInput" accept=".csv" />
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px;padding-bottom:10px;flex-wrap:wrap;">
+          <button class="btn" onclick="loadSample()">Load Sample Houston Comps</button>
+          <button class="btn secondary" onclick="exportCsv()">Export Filtered CSV</button>
+          <button class="btn secondary" onclick="clearAll()">Clear</button>
+        </div>
+      </div>
+      <label>Or Paste CSV Rows (MLS, Address, Status, Price, Beds, Baths, SqFt, DOM)</label>
+      <textarea id="csvPasteArea" placeholder="MLS,Address,Status,Price,Beds,Baths,SqFt,DOM&#10;8824101,7214 Grand Mission Dr,Active,379900,4,2.5,2510,14"></textarea>
+      <button class="btn" onclick="parseCsv(document.getElementById('csvPasteArea').value)">Parse Pasted CSV</button>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h3>Listings Loaded</h3><div class="kpi" id="kpiCount">0</div></div>
+      <div class="card"><h3>Average Price</h3><div class="kpi" id="kpiAvgPrice">$0</div></div>
+      <div class="card"><h3>Average $/SqFt</h3><div class="kpi" id="kpiAvgPsf">$0</div></div>
+      <div class="card"><h3>Average DOM</h3><div class="kpi" id="kpiAvgDom">0</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Comps Table</h3>
+      <div class="pill-row">
+        <button class="pill active" onclick="setFilter('ALL', this)">All</button>
+        <button class="pill" onclick="setFilter('Active', this)">Active</button>
+        <button class="pill" onclick="setFilter('Pending', this)">Pending</button>
+        <button class="pill" onclick="setFilter('Sold', this)">Sold</button>
+      </div>
+      <div class="table-wrap">
+        <table id="matrixTable">
+          <thead>
+            <tr><th>MLS #</th><th>Address</th><th>Status</th><th>Price</th><th>Beds/Baths</th><th>SqFt</th><th>$/SqFt</th><th>DOM</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'deanco_matrix_standalone_v1';
+    let rows = JSON.parse(localStorage.getItem(KEY) || '[]');
+    let filter = 'ALL';
+
+    function save() { localStorage.setItem(KEY, JSON.stringify(rows)); render(); }
+
+    document.getElementById('csvFileInput').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => parseCsv(ev.target.result);
+      r.readAsText(f);
+    });
+
+    function parseCsv(text) {
+      const lines = (text || '').trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return;
+      const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+      rows = lines.slice(1).map(line => {
+        const cols = line.split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+        const get = (...keys) => {
+          const i = headers.findIndex(h => keys.some(k => h.includes(k)));
+          return i >= 0 ? cols[i] || '' : '';
+        };
+        return {
+          mls: get('mls', 'listing') || 'N/A',
+          address: get('address', 'street') || 'Unknown',
+          status: get('status') || 'Active',
+          price: Number(String(get('price')).replace(/[^0-9.]/g, '')) || 0,
+          beds: get('bed') || '-',
+          baths: get('bath') || '-',
+          sqft: Number(String(get('sqft', 'sq ft', 'area')).replace(/[^0-9.]/g, '')) || 0,
+          dom: Number(String(get('dom', 'days')).replace(/[^0-9.]/g, '')) || 0
+        };
+      });
+      save();
+    }
+
+    function loadSample() {
+      rows = [
+        { mls: '8824101', address: '7214 Grand Mission Dr, Richmond TX', status: 'Active', price: 379900, beds: 4, baths: 2.5, sqft: 2510, dom: 14 },
+        { mls: '8824102', address: '6810 Mason Lakes Pkwy, Richmond TX', status: 'Sold', price: 365000, beds: 4, baths: 2.5, sqft: 2420, dom: 29 },
+        { mls: '8824103', address: '21403 Westheimer Pkwy, Katy TX', status: 'Pending', price: 392000, beds: 4, baths: 3, sqft: 2640, dom: 9 }
+      ];
+      save();
+    }
+
+    function clearAll() { rows = []; save(); }
+    function setFilter(s, btn) {
+      filter = s;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function getFiltered() {
+      return rows.filter(r => filter === 'ALL' || r.status.toLowerCase().includes(filter.toLowerCase()));
+    }
+
+    function render() {
+      const f = getFiltered();
+      document.querySelector('#matrixTable tbody').innerHTML = f.map(r => {
+        const psf = r.sqft ? '$' + Math.round(r.price / r.sqft) : '-';
+        return `<tr><td>${r.mls}</td><td>${r.address}</td><td>${r.status}</td><td>$${r.price.toLocaleString()}</td><td>${r.beds} / ${r.baths}</td><td>${r.sqft.toLocaleString()}</td><td>${psf}</td><td>${r.dom}</td></tr>`;
+      }).join('');
+      const avgP = f.length ? Math.round(f.reduce((a, b) => a + b.price, 0) / f.length) : 0;
+      const ws = f.filter(r => r.sqft > 0);
+      const avgPsf = ws.length ? Math.round(ws.reduce((a, b) => a + (b.price / b.sqft), 0) / ws.length) : 0;
+      const avgDom = f.length ? Math.round(f.reduce((a, b) => a + b.dom, 0) / f.length) : 0;
+      document.getElementById('kpiCount').textContent = f.length;
+      document.getElementById('kpiAvgPrice').textContent = '$' + avgP.toLocaleString();
+      document.getElementById('kpiAvgPsf').textContent = '$' + avgPsf;
+      document.getElementById('kpiAvgDom').textContent = avgDom;
+    }
+
+    function exportCsv() {
+      const f = getFiltered();
+      const csv = ['MLS,Address,Status,Price,Beds,Baths,SqFt,DOM']
+        .concat(f.map(r => `${r.mls},"${r.address}",${r.status},${r.price},${r.beds},${r.baths},${r.sqft},${r.dom}`))
+        .join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'matrix-comps-filtered.csv';
+      a.click();
+    }
+    render();
+  </script>
+</body>
+</html>
