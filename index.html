@@ -1208,6 +1208,8 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn btn-primary btn-sm" onclick="buildTcHandoff()">📋 Generate Ms. Bonetta Crews TC Handoff</button>
             <button type="button" class="btn btn-gold btn-sm" onclick="copyText('intTcOutput')">Copy Handoff Summary</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="sendTcEmail()">✉ Email Ms. Bonetta Crews</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="border-color:var(--emerald);color:var(--emerald-light)" onclick="sendTcTelegram()">✈ Telegram @TKPremContractSvcs</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="printActiveView()">🖨 Print / Save PDF</button>
           </div>
         </div>
@@ -1866,6 +1868,29 @@ Thank you!
     }
     showToast('TC Handoff ready for Ms. Bonetta Crews');
   }
+
+  function sendTcEmail() {
+    buildTcHandoff();
+    const tcEmail = 'deanandcorealty@trinitykingspremiercontractservices.com';
+    const name = (document.getElementById('intName')?.value || '').trim() || 'New Client';
+    const role = document.getElementById('intRole')?.value || 'Buyer';
+    const subject = encodeURIComponent(`New ${role} Intake & TC Handoff — ${name}`);
+    const body = encodeURIComponent(document.getElementById('intTcOutput').textContent);
+    window.location.href = `mailto:${tcEmail}?subject=${subject}&body=${body}`;
+    showToast('Opening email to Ms. Bonetta Crews...');
+  }
+
+  function sendTcTelegram() {
+    buildTcHandoff();
+    const text = encodeURIComponent(document.getElementById('intTcOutput').textContent);
+    // Copy to clipboard as a backup so the user can paste easily if Telegram's chat link opens directly
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(document.getElementById('intTcOutput').textContent).catch(() => {});
+    }
+    window.open(`https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${text}`, '_blank');
+    showToast('Summary copied & opening Telegram (@TKPremContractSvcs)');
+  }
+
 
   applyProfileBranding();
     renderCallScript();
