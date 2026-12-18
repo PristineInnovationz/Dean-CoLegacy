@@ -943,58 +943,196 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">📚 Deal Concepts &amp; Playbook</h1>
-            <p class="page-sub">Pick any Texas deal topic below to see the plain-English breakdown, Buyer / Seller / Investor strategy, and copy-ready pitch.</p>
+            <p class="page-sub">Tap any topic below to expand the plain-English breakdown, Buyer / Seller / Investor strategy, and copy-ready pitch. Works offline with zero API key.</p>
           </div>
-          <span class="badge gold">Dean &amp; Co. Playbook</span>
+          <span class="badge gold">8 Core Texas Topics</span>
         </div>
 
-        <div class="card no-print" style="margin-bottom:16px">
-          <div class="grid grid-2">
-            <div class="field" style="margin:0">
-              <label>Deal Topic</label>
-              <select id="conceptSelect" onchange="renderConcept()">
-                <option value="buydown">1. 2-1 Rate Buydown vs. Price Reduction</option>
-                <option value="mud-vs-rate">2. MUD Tax vs. Interest Rate (Monthly Payment Impact)</option>
-                <option value="seller-credits">3. Seller Concessions / Closing Cost Credits</option>
-                <option value="option-period">4. Texas Option Period &amp; Earnest Money</option>
-                <option value="appraisal-gap">5. Appraisal Gap &amp; Reconsideration of Value (ROV)</option>
-                <option value="hoa-transfer">6. HOA Transfer Fees, Resale Certs &amp; Special Assessments</option>
-                <option value="dom-drops">7. DOM (Days on Market) &amp; Price-Drop Leverage</option>
-                <option value="cash-flow">8. Investor Math: Cap Rate, Cash-on-Cash &amp; 1% Rule</option>
-              </select>
-            </div>
-            <div class="field" style="margin:0;display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-primary btn-sm" onclick="renderConcept()">Load Topic</button>
-              <button type="button" class="btn btn-gold btn-sm" onclick="copyText('conceptPitchBox')">Copy Pitch</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="printActiveView()">🖨 Print / Save PDF</button>
-            </div>
-          </div>
-        </div>
+        <style>
+          #view-concepts details {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+          }
+          #view-concepts details[open] {
+            border-color: var(--gold);
+          }
+          #view-concepts summary {
+            padding: 14px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold-light);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+          #view-concepts summary::-webkit-details-marker { display: none; }
+          #view-concepts summary::after {
+            content: '+';
+            font-size: 18px;
+            color: var(--emerald-light);
+            font-weight: 800;
+          }
+          #view-concepts details[open] summary::after {
+            content: '−';
+          }
+          .dc-body {
+            padding: 0 16px 16px 16px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            line-height: 1.55;
+            color: #e2e8f0;
+          }
+          .dc-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 12px;
+            margin-bottom: 4px;
+          }
+          .dc-pitch {
+            background: var(--bg-panel);
+            border-left: 3px solid var(--gold);
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 6px;
+            color: #f8fafc;
+            font-style: italic;
+          }
+        </style>
 
-        <div class="card gold-edge" style="margin-bottom:16px">
-          <div class="card-title">What It Means (Plain English)</div>
-          <div class="script-box" id="conceptSummaryBox" style="margin:0"></div>
-        </div>
+        <details open>
+          <summary>1. 2-1 Rate Buydown vs. Price Reduction</summary>
+          <div class="dc-body">
+            <div class="dc-label" style="color:var(--text-muted)">What It Means (Plain English)</div>
+            <p>A 2-1 rate buydown uses an upfront seller-paid credit at closing to temporarily lower the buyer’s mortgage interest rate by 2% in Year 1 and 1% in Year 2, returning to the base note rate in Year 3. The credit sits in an escrow subsidy account and makes up the monthly payment difference.</p>
+            <div class="dc-label" style="color:var(--emerald-light)">For the Buyer</div>
+            <p>Cuts monthly payments significantly during Years 1–2 while buying time to refinance if rates fall—often saving far more per month than a small list-price cut.</p>
+            <div class="dc-label" style="color:var(--gold-light)">For the Seller</div>
+            <p>Costs less out of net proceeds than dropping the sales price $20k–$30k while protecting neighborhood comps and attracting payment-sensitive buyers.</p>
+            <div class="dc-label" style="color:#6ee7b7">For the Investor</div>
+            <p>Can ease Year 1–2 debt service on primary/house-hack acquisitions, though long-term underwriting should be stress-tested at the Year 3+ note rate.</p>
+            <div class="dc-label" style="color:var(--gold-light)">Ready-to-Use Pitch / Objection Rebuttal</div>
+            <div class="dc-pitch">“Instead of asking the seller for a $15,000 price cut that only lowers your monthly payment by ~$95, a seller-paid 2-1 buydown drops your Year 1 rate by 2 full points—saving you roughly $350–$425 every month while keeping your refinance option open.”</div>
+          </div>
+        </details>
 
-        <div class="grid grid-3" style="margin-bottom:16px">
-          <div class="card">
-            <div class="card-title" style="color:var(--emerald-light)">For the Buyer</div>
-            <div class="script-box" id="conceptBuyerBox" style="border-left-color:var(--emerald);margin:0"></div>
+        <details>
+          <summary>2. MUD Tax vs. Interest Rate (Monthly Payment Impact)</summary>
+          <div class="dc-body">
+            <div class="dc-label" style="color:var(--text-muted)">What It Means (Plain English)</div>
+            <p>In Greater Houston &amp; Fort Bend County, a MUD (Municipal Utility District) tax is an additional property tax used to fund water, sewer, and drainage infrastructure. Unlike a mortgage interest rate—which you can refinance later—MUD taxes stay with the property until the district bonds are paid down.</p>
+            <div class="dc-label" style="color:var(--emerald-light)">For the Buyer</div>
+            <p>A home with a 3.3% combined tax rate (high MUD) can cost $250–$400/mo more than the exact same price home in a 2.1% tax area—even at the exact same interest rate. Always shop total PITI, not just list price.</p>
+            <div class="dc-label" style="color:var(--gold-light)">For the Seller</div>
+            <p>Higher MUD taxes shrink a buyer’s qualifying budget. When competing against lower-tax neighborhoods, lean on strong condition, lower HOA, or seller-paid closing credits.</p>
+            <div class="dc-label" style="color:#6ee7b7">For the Investor</div>
+            <p>MUD taxes directly hit Net Operating Income (NOI) and cash flow every year—and unlike P&amp;I, they never drop when you refinance. Verify exact district rates before submitting an offer.</p>
+            <div class="dc-label" style="color:var(--gold-light)">Ready-to-Use Pitch / Objection Rebuttal</div>
+            <div class="dc-pitch">“Your interest rate is what you can refinance later; your MUD tax is part of your property tax bill every year. Let’s compare the all-in monthly PITI across both neighborhoods so you know your true monthly number—not just the sticker price.”</div>
           </div>
-          <div class="card">
-            <div class="card-title" style="color:var(--gold-light)">For the Seller</div>
-            <div class="script-box" id="conceptSellerBox" style="border-left-color:var(--gold);margin:0"></div>
-          </div>
-          <div class="card">
-            <div class="card-title" style="color:#a7f3d0">For the Investor</div>
-            <div class="script-box" id="conceptInvestorBox" style="border-left-color:#34d399;margin:0"></div>
-          </div>
-        </div>
+        </details>
 
-        <div class="card">
-          <div class="card-title">Ready-to-Use Script Pitch / Objection Rebuttal</div>
-          <div class="script-box" id="conceptPitchBox" style="border-left-color:var(--gold);margin:0"></div>
-        </div>
+        <details>
+          <summary>3. Seller Concessions / Closing Cost Credits</summary>
+          <div class="dc-body">
+            <div class="dc-label" style="color:var(--text-muted)">What It Means (Plain English)</div>
+            <p>Seller concessions (credits) are dollars the seller agrees to contribute at closing toward the buyer’s allowable closing costs, prepaids, title fees, or rate buydown—keeping more cash in the buyer’s pocket at the closing table.</p>
+            <div class="dc-label" style="color:var(--emerald-light)">For the Buyer</div>
+            <p>Lowers cash-to-close so you keep emergency reserves for moving, furniture, or repairs.</p>
+            <div class="dc-label" style="color:var(--gold-light)">For the Seller</div>
+            <p>Often brings a contract to the table faster than cutting the price—and keeps the closed sale price higher for future appraisals.</p>
+            <div class="dc-label" style="color:#6ee7b7">For the Investor</div>
+            <p>Preserves working capital for rehab and reserves, boosting Cash-on-Cash return (subject to loan-type concession caps).</p>
+            <div class="dc-label" style="color:var(--gold-light)">Ready-to-Use Pitch / Objection Rebuttal</div>
+            <div class="dc-pitch">“With 5.3 months of inventory in Houston right now, asking for a seller credit to cover closing costs or a rate buydown is one of the smartest ways to keep your savings intact without walking away from the house you love.”</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>4. Texas Option Period &amp; Earnest Money</summary>
+          <div class="dc-body">
+            <div class="dc-label" style="color:var(--text-muted)">What It Means (Plain English)</div>
+            <p>Unique to Texas (TREC Form 20-19), the Option Period gives the buyer the unrestricted right to terminate the contract for any reason before 5:00 PM CT on the final option day in exchange for a non-refundable Option Fee.</p>
+            <div class="dc-label" style="color:var(--emerald-light)">For the Buyer</div>
+            <p>This is your inspection and due-diligence window. Get your inspector in immediately and negotiate repairs or credits before the 5:00 PM CT deadline.</p>
+            <div class="dc-label" style="color:var(--gold-light)">For the Seller</div>
+            <p>Keep the Option Period short (5–7 days) and verify the Option Fee is delivered on time so your home isn’t tied up off-market unnecessarily.</p>
+            <div class="dc-label" style="color:#6ee7b7">For the Investor</div>
+            <p>Use the Option Period to confirm contractor rehab bids, rent comps, and foundation/roof conditions before earnest money goes hard.</p>
+            <div class="dc-label" style="color:var(--gold-light)">Ready-to-Use Pitch / Objection Rebuttal</div>
+            <div class="dc-pitch">“Your Option Period is your safety net—think of the Option Fee as renting the home off the market for a few days while we inspect every major system and lock down repairs before you’re committed.”</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>5. Appraisal Gap &amp; Reconsideration of Value (ROV)</summary>
+          <div class="dc-body">
+            <div class="dc-label" style="color:var(--text-muted)">What It Means (Plain English)</div>
+            <p>An appraisal gap happens when the lender’s licensed appraiser values the home lower than the agreed contract price. Lenders base loan-to-value on the lower of the contract price or appraised value.</p>
+            <div class="dc-label" style="color:var(--emerald-light)">For the Buyer</div>
+            <p>Four paths: ask the seller to lower price, pay the difference in cash, split the gap, or submit a Reconsideration of Value (ROV) with stronger comps.</p>
+            <div class="dc-label" style="color:var(--gold-light)">For the Seller</div>
+            <p>If a low appraisal hits, weigh whether reducing price to keep a qualified buyer now beats going back on the market with stigma and carrying costs.</p>
+            <div class="dc-label" style="color:#6ee7b7">For the Investor</div>
+            <p>Never chase a high appraisal gap blindly—if the comps don’t support the number, renegotiate price to protect your equity cushion.</p>
+            <div class="dc-label" style="color:var(--gold-light)">Ready-to-Use Pitch / Objection Rebuttal</div>
+            <div class="dc-pitch">“The appraisal came in below contract, which actually protects us from overpaying. Here are our three clean options: challenge it with better comps, ask the seller to meet appraised value, or split the gap so everyone wins.”</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>6. HOA Transfer Fees, Resale Certs &amp; Special Assessments</summary>
+          <div class="dc-body">
+            <div class="dc-label" style="color:var(--text-muted)">What It Means (Plain English)</div>
+            <p>HOA communities often charge one-time resale certificate fees, transfer fees, and capital contribution fees at closing, plus ongoing monthly/annual dues.</p>
+            <div class="dc-label" style="color:var(--emerald-light)">For the Buyer</div>
+            <p>Always review HOA dues, deed restrictions (like rental caps or parking), and any pending special assessments inside your review window.</p>
+            <div class="dc-label" style="color:var(--gold-light)">For the Seller</div>
+            <p>Order the Resale Certificate early so closing isn’t delayed, and disclose known special assessments upfront.</p>
+            <div class="dc-label" style="color:#6ee7b7">For the Investor</div>
+            <p>Verify rental caps, minimum lease terms, and STR restrictions—many HOAs block investor strategies that look great on paper.</p>
+            <div class="dc-label" style="color:var(--gold-light)">Ready-to-Use Pitch / Objection Rebuttal</div>
+            <div class="dc-pitch">“Before we waive contingencies, I’ll pull the HOA rules and fee sheet so you aren’t surprised by a transfer fee at closing or a restriction after you move in.”</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>7. DOM (Days on Market) &amp; Price-Drop Leverage</summary>
+          <div class="dc-body">
+            <div class="dc-label" style="color:var(--text-muted)">What It Means (Plain English)</div>
+            <p>Days on Market (DOM) tracks how long a home has been actively listed. Combined with price drops, it’s one of the clearest indicators of seller motivation and negotiating leverage.</p>
+            <div class="dc-label" style="color:var(--emerald-light)">For the Buyer</div>
+            <p>Listings sitting 45+ days or showing recent price cuts are prime candidates for below-list offers, seller-paid closing credits, or rate buydowns.</p>
+            <div class="dc-label" style="color:var(--gold-light)">For the Seller</div>
+            <p>Fresh listings get the strongest traffic in the first 14–21 days. Overpricing early pushes DOM up and invites lowball offers later.</p>
+            <div class="dc-label" style="color:#6ee7b7">For the Investor</div>
+            <p>Filter your Matrix CSV export by high DOM and active price drops to spot motivated sellers ready for clean terms.</p>
+            <div class="dc-label" style="color:var(--gold-light)">Ready-to-Use Pitch / Objection Rebuttal</div>
+            <div class="dc-pitch">“This home has been on the market for [X] days in a market where over a third of listings are taking price cuts. That gives us real leverage to negotiate closing credits without offending the seller.”</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>8. Investor Math: Cap Rate, Cash-on-Cash &amp; 1% Rule</summary>
+          <div class="dc-body">
+            <div class="dc-label" style="color:var(--text-muted)">What It Means (Plain English)</div>
+            <p>Investors judge deals on three core metrics: Cap Rate (NOI ÷ Purchase Price), Cash-on-Cash Return (Annual Cash Flow ÷ Total Cash Invested), and the 1% Rule (Monthly Rent ≈ 1% of Purchase Price).</p>
+            <div class="dc-label" style="color:var(--emerald-light)">For the Buyer</div>
+            <p>Even if buying a primary home, knowing market rent helps protect your exit strategy if you ever turn the house into a rental later.</p>
+            <div class="dc-label" style="color:var(--gold-light)">For the Seller</div>
+            <p>When pitching a property to investors, lead with realistic rent comps, low maintenance history, and exact tax/HOA figures.</p>
+            <div class="dc-label" style="color:#6ee7b7">For the Investor</div>
+            <p>Always deduct taxes (including MUD), insurance, HOA, vacancy (5–8%), maintenance (5–8%), and property management before trusting “cash flow” projections.</p>
+            <div class="dc-label" style="color:var(--gold-light)">Ready-to-Use Pitch / Objection Rebuttal</div>
+            <div class="dc-pitch">“If we buy clean, keep vacancy and MUD taxes factored in, and rent sits around $[Rent]/mo, you can see your exact Cash-on-Cash return before we ever put pen to paper.”</div>
+          </div>
+        </details>
       </section>
 
     </main>
