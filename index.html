@@ -280,6 +280,27 @@
       .quick-tabs { display: flex; }
       .content { padding: 14px; }
     }
+
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      .sidebar, .topbar, .quick-tabs, .sidebar-overlay, .toast, .modal-backdrop, .btn, .pill-row, .no-print { display: none !important; }
+      .main-area { margin-left: 0 !important; padding-bottom: 0 !important; }
+      .content { max-width: 100% !important; padding: 0 !important; }
+      .view { display: none !important; }
+      .view.active { display: block !important; }
+      .card, .guide-step, .script-box {
+        background: #f8fafc !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .kpi-val, .page-title, strong, h1, h2, h3 { color: #0f172a !important; }
+      .card-title, .page-sub, .kpi-sub, th { color: #475569 !important; }
+      .badge { background: #e2e8f0 !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+      .broker-footer { border-top: 1px solid #cbd5e1 !important; color: #475569 !important; margin-top: 18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -300,6 +321,7 @@
       <button type="button" class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">🏠 Executive Dashboard</button>
       <button type="button" class="nav-btn" data-view="scripts" onclick="switchView('scripts')">📞 Call Scripts Generator</button>
       <button type="button" class="nav-btn" data-view="guidance" onclick="switchView('guidance')">🧭 Realtor Guidance</button>
+      <button type="button" class="nav-btn" data-view="concepts" onclick="switchView('concepts')">📚 Deal Concepts &amp; Playbook</button>
       <button type="button" class="nav-btn" data-view="ai-ops" onclick="switchView('ai-ops')">⚡ AI Ops Command Center</button>
       <button type="button" class="nav-btn" data-view="market" onclick="switchView('market')">📊 Market Intel &amp; Zips</button>
       <button type="button" class="nav-btn" data-view="news" onclick="switchView('news')">📰 HAR &amp; U.S. News Hub</button>
@@ -313,7 +335,8 @@
     <div class="sidebar-footer">
       <button type="button" class="foot-btn full" onclick="openProfileModal()">👤 Agent Profile / Switch User</button>
       <button type="button" class="foot-btn" onclick="openModal('apiModal')">🔑 API Settings</button>
-      <button type="button" class="foot-btn" onclick="openModal('deployModal')">🚀 GitHub</button>
+      <button type="button" class="foot-btn" onclick="printActiveView()">🖨 Print / PDF</button>
+      <button type="button" class="foot-btn full" onclick="openModal('deployModal')">🚀 GitHub Deploy</button>
     </div>
   </aside>
 
@@ -740,6 +763,19 @@
             <span id="trecResult" style="font-size:13px;color:var(--gold-light);font-weight:700"></span>
           </div>
         </div>
+        <div class="card gold-edge" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <div class="card-title" style="margin:0">TREC Compliance &amp; Stage-Gating Checklist</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="badge gold" id="trecGateBadge">0% Complete</span>
+              <button type="button" class="btn btn-secondary btn-sm no-print" onclick="printActiveView()">🖨 Print / Save PDF</button>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">
+            Verify required Texas disclosures before moving any deal to <strong>Pending</strong> or <strong>Closed</strong>.
+          </p>
+          <div id="trecChecklistWrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px"></div>
+        </div>
         <div class="card">
           <div class="grid grid-3" style="margin-bottom:12px">
             <div class="field"><label>Property / Client</label><input class="input" id="dealName" placeholder="123 Main St — Smith" /></div>
@@ -898,6 +934,66 @@
 • Sellers: Over 1 in 3 listings are seeing price cuts nationwide. Price competitively against recent closed comps (not 2025 peaks) and lean on sharp photography + video marketing.
 • Investors / Landlords: Single-family leases in Houston just hit a 3-year November high (3,501 signed) with average rent steady at $2,285/mo.</div>
           <button type="button" class="btn btn-primary btn-sm" onclick="copyText('newsTalkingPts')">Copy Talking Points</button>
+        </div>
+      </section>
+
+
+      <!-- 12. DEAL CONCEPTS & PLAYBOOK (BUYER / SELLER / INVESTOR) -->
+      <section class="view" id="view-concepts">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">📚 Deal Concepts &amp; Playbook</h1>
+            <p class="page-sub">Plain-English guide to Texas deal mechanics (2-1 Buydown, MUD Tax vs. Interest Rate, Seller Credits &amp; more) for Buyers, Sellers, and Investors.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm no-print" onclick="printActiveView()">🖨 Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="grid grid-2">
+            <div class="field" style="margin:0">
+              <label>Select Topic</label>
+              <select id="conceptSelect" onchange="renderConcept()">
+                <option value="buydown">2-1 Rate Buydown vs. Price Reduction</option>
+                <option value="mud-vs-rate">MUD Tax vs. Interest Rate (Monthly Payment Impact)</option>
+                <option value="seller-credits">Seller Concessions / Closing Cost Credits</option>
+                <option value="option-period">Texas Option Period &amp; Earnest Money</option>
+                <option value="appraisal-gap">Appraisal Gap &amp; Reconsideration of Value (ROV)</option>
+                <option value="hoa-transfer">HOA Transfer Fees, Resale Certs &amp; Special Assessments</option>
+                <option value="dom-drops">DOM (Days on Market) &amp; Price-Drop Leverage</option>
+                <option value="cash-flow">Investor Math: Cap Rate, Cash-on-Cash &amp; 1% Rule</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;display:flex;align-items:flex-end;gap:8px">
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyText('conceptPitchBox')">Copy Pitch / Rebuttal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card gold-edge" style="margin-bottom:16px">
+          <div class="card-title">What It Means (Plain English)</div>
+          <p id="conceptSummary" style="font-size:14px;line-height:1.65;color:#f8fafc"></p>
+        </div>
+
+        <div class="grid grid-3" style="margin-bottom:16px">
+          <div class="card">
+            <div class="card-title" style="color:var(--emerald-light)">For the Buyer</div>
+            <p id="conceptBuyer" style="font-size:13px;line-height:1.6;color:#cbd5e1"></p>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color:var(--gold-light)">For the Seller</div>
+            <p id="conceptSeller" style="font-size:13px;line-height:1.6;color:#cbd5e1"></p>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color:#a7f3d0">For the Investor</div>
+            <p id="conceptInvestor" style="font-size:13px;line-height:1.6;color:#cbd5e1"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Ready-to-Use Script Pitch / Objection Rebuttal</div>
+          <div class="script-box" id="conceptPitchBox" style="border-left-color:var(--gold)"></div>
         </div>
       </section>
 
@@ -1344,6 +1440,130 @@
   }
 
   loadExternalMarketData();
+
+
+  // ===== PRINT / SAVE PDF =====
+  function printActiveView() {
+    window.print();
+  }
+
+  // ===== TREC COMPLIANCE & STAGE-GATING CHECKLIST =====
+  const DEFAULT_TREC_GATES = [
+    { id: 'iabs', label: 'IABS (Information About Brokerage Services) delivered', done: false },
+    { id: 'rep', label: 'Buyer Rep / Listing Agreement signed & on file', done: false },
+    { id: 'contract', label: 'Executed TREC Contract (Form 20-19) & effective date confirmed', done: false },
+    { id: 'em', label: 'Earnest Money receipt delivered to Title', done: false },
+    { id: 'opt', label: 'Option Fee delivered within 3-day deadline', done: false },
+    { id: 'sd', label: "Seller's Disclosure Notice reviewed & signed", done: false },
+    { id: 'mud', label: 'MUD / Water District Notice signed (if applicable in TX)', done: false },
+    { id: 'hoa', label: 'HOA Addendum & Resale Certificate ordered', done: false },
+    { id: 'cda', label: 'CDA submitted to Dean & Co. Realty broker', done: false }
+  ];
+
+  function getTrecGates() {
+    if (!Array.isArray(state.trecGates) || !state.trecGates.length) {
+      state.trecGates = JSON.parse(JSON.stringify(DEFAULT_TREC_GATES));
+    }
+    return state.trecGates;
+  }
+
+  function toggleTrecGate(idx) {
+    const g = getTrecGates();
+    g[idx].done = !g[idx].done;
+    saveState();
+    renderTrecGates();
+  }
+
+  function renderTrecGates() {
+    const wrap = document.getElementById('trecChecklistWrap');
+    const badge = document.getElementById('trecGateBadge');
+    if (!wrap || !badge) return;
+    const g = getTrecGates();
+    const doneCount = g.filter(x => x.done).length;
+    const pct = Math.round((doneCount / g.length) * 100);
+    badge.textContent = pct === 100 ? '✓ 100% Ready to Close' : `${pct}% Complete (${doneCount}/${g.length})`;
+    badge.style.color = pct === 100 ? '#22c55e' : '';
+    wrap.innerHTML = g.map((item, i) => `
+      <label style="display:flex;align-items:flex-start;gap:8px;padding:9px 10px;background:var(--bg-panel);border:1px solid ${item.done ? 'rgba(56,189,248,0.5)' : 'var(--border)'};border-radius:9px;cursor:pointer;font-size:12.5px;color:${item.done ? '#7dd3fc' : '#e2e8f0'}">
+        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTrecGate(${i})" style="margin-top:2px;width:15px;height:15px;flex-shrink:0" />
+        <span style="${item.done ? 'text-decoration:line-through;opacity:0.85' : ''}">${item.label}</span>
+      </label>
+    `).join('');
+  }
+
+  // ===== DEAL CONCEPTS & PLAYBOOK DATA =====
+  const CONCEPTS = {
+    'buydown': {
+      summary: 'A 2-1 rate buydown uses an upfront seller-paid credit at closing to temporarily lower the buyer’s mortgage interest rate by 2% in Year 1 and 1% in Year 2, returning to the base note rate in Year 3. The credit sits in an escrow subsidy account and makes up the monthly payment difference.',
+      buyer: 'Cuts monthly payments significantly during Years 1–2 while buying time to refinance if rates fall—often saving far more per month than a small list-price cut.',
+      seller: 'Costs less out of your net proceeds than dropping the sales price $20k–$30k while protecting neighborhood comps and attracting payment-sensitive buyers.',
+      investor: 'Can ease Year 1–2 debt service on primary/house-hack acquisitions, though long-term underwriting should always be stress-tested at the Year 3+ note rate.',
+      pitch: '“Instead of asking the seller for a $15,000 price cut that only lowers your monthly payment by ~$95, a seller-paid 2-1 buydown drops your Year 1 rate by 2 full points—saving you roughly $350–$425 every month while keeping your refinance option open.”'
+    },
+    'mud-vs-rate': {
+      summary: 'In Greater Houston & Fort Bend County, a MUD (Municipal Utility District) tax is an additional property tax used to fund water, sewer, and drainage infrastructure. Unlike a mortgage interest rate—which you can refinance later—MUD taxes stay with the property until the district bonds are paid down.',
+      buyer: 'A home with a 3.3% combined tax rate (high MUD) can cost $250–$400/mo more than the exact same price home in a 2.1% tax area—even at the exact same interest rate. Always shop total PITI, not just list price.',
+      seller: 'Higher MUD taxes shrink a buyer’s qualifying budget. When competing against lower-tax neighborhoods, lean on strong condition, lower HOA, or seller-paid closing credits.',
+      investor: 'MUD taxes directly hit your Net Operating Income (NOI) and cash flow every single year—and unlike P&I, they never drop when you refinance. Verify exact district rates before submitting an offer.',
+      pitch: '“Your interest rate is what you can refinance later; your MUD tax is part of your property tax bill every year. Let’s compare the all-in monthly PITI across both neighborhoods so you know your true monthly number—not just the sticker price.”'
+    },
+    'seller-credits': {
+      summary: 'Seller concessions (credits) are dollars the seller agrees to contribute at closing toward the buyer’s allowable closing costs, prepaids, title fees, or rate buydown—keeping more cash in the buyer’s pocket at the closing table.',
+      buyer: 'Lowers your cash-to-close so you keep emergency reserves for moving, furniture, or repairs.',
+      seller: 'Often brings a contract to the table faster than cutting the price—and keeps your closed sale price higher for future appraisals.',
+      investor: 'Preserves working capital for rehab and reserves, boosting Cash-on-Cash return (subject to loan-type concession caps).',
+      pitch: '“With 5.3 months of inventory in Houston right now, asking for a seller credit to cover closing costs or a rate buydown is one of the smartest ways to keep your savings intact without walking away from the house you love.”'
+    },
+    'option-period': {
+      summary: 'Unique to Texas (TREC Form 20-19), the Option Period gives the buyer the unrestricted right to terminate the contract for any reason before 5:00 PM CT on the final option day in exchange for a non-refundable Option Fee.',
+      buyer: 'This is your inspection and due-diligence window. Get your inspector in immediately and negotiate repairs or credits before the 5:00 PM CT deadline.',
+      seller: 'Keep the Option Period short (5–7 days) and verify the Option Fee is delivered on time so your home isn’t tied up off-market unnecessarily.',
+      investor: 'Use the Option Period to confirm contractor rehab bids, rent comps, and foundation/roof conditions before your earnest money goes hard.',
+      pitch: '“Your Option Period is your safety net—think of the Option Fee as renting the home off the market for a few days while we inspect every major system and lock down repairs before you’re committed.”'
+    },
+    'appraisal-gap': {
+      summary: 'An appraisal gap happens when the lender’s licensed appraiser values the home lower than the agreed contract price. Lenders base loan-to-value on the lower of the contract price or appraised value.',
+      buyer: 'You have 4 paths: ask seller to lower price, pay the difference in cash, split the gap, or submit a Reconsideration of Value (ROV) with stronger comps.',
+      seller: 'If a low appraisal hits, weigh whether reducing price to keep a qualified buyer now beats going back on the market with stigma and carrying costs.',
+      investor: 'Never chase a high appraisal gap blindly—if the comps don’t support the number, renegotiate price to protect your equity cushion.',
+      pitch: '“The appraisal came in below contract, which actually protects us from overpaying. Here are our three clean options: challenge it with better comps, ask the seller to meet appraised value, or split the gap so everyone wins.”'
+    },
+    'hoa-transfer': {
+      summary: 'HOA communities often charge one-time resale certificate fees, transfer fees, and capital contribution fees at closing, plus ongoing monthly/annual dues.',
+      buyer: 'Always review HOA dues, deed restrictions (like rental caps or parking), and any pending special assessments inside your review window.',
+      seller: 'Order the Resale Certificate early so closing isn’t delayed, and disclose known special assessments upfront.',
+      investor: 'Verify rental caps, minimum lease terms, and STR restrictions—many HOAs block investor strategies that look great on paper.',
+      pitch: '“Before we waive contingencies, I’ll pull the HOA rules and fee sheet so you aren’t surprised by a transfer fee at closing or a restriction after you move in.”'
+    },
+    'dom-drops': {
+      summary: 'Days on Market (DOM) tracks how long a home has been actively listed. Combined with price drops, it’s one of the clearest indicators of seller motivation and negotiating leverage.',
+      buyer: 'Listings sitting 45+ days or showing recent price cuts are prime candidates for below-list offers, seller-paid closing credits, or rate buydowns.',
+      seller: 'Fresh listings get the strongest traffic in the first 14–21 days. Overpricing early pushes DOM up and invites lowball offers later.',
+      investor: 'Filter your Matrix CSV export by high DOM and active price drops to spot motivated sellers ready for clean terms.',
+      pitch: '“This home has been on the market for [X] days in a market where over a third of listings are taking price cuts. That gives us real leverage to negotiate closing credits without offending the seller.”'
+    },
+    'cash-flow': {
+      summary: 'Investors judge deals on three core metrics: Cap Rate (NOI ÷ Purchase Price), Cash-on-Cash Return (Annual Cash Flow ÷ Total Cash Invested), and the 1% Rule (Monthly Rent ≈ 1% of Purchase Price).',
+      buyer: 'Even if you’re buying a primary home, knowing the market rent helps protect your exit strategy if you ever turn the house into a rental later.',
+      seller: 'When pitching a property to investors, lead with realistic rent comps, low maintenance history, and exact tax/HOA figures.',
+      investor: 'Always deduct taxes (including MUD), insurance, HOA, vacancy (5–8%), maintenance (5–8%), and property management before trusting “cash flow” projections.',
+      pitch: '“If we buy clean, keep vacancy and MUD taxes factored in, and rent sits around $[Rent]/mo, you can see your exact Cash-on-Cash return before we ever put pen to paper.”'
+    }
+  };
+
+  function renderConcept() {
+    const sel = document.getElementById('conceptSelect');
+    if (!sel) return;
+    const d = CONCEPTS[sel.value] || CONCEPTS['buydown'];
+    document.getElementById('conceptSummary').textContent = d.summary;
+    document.getElementById('conceptBuyer').textContent = d.buyer;
+    document.getElementById('conceptSeller').textContent = d.seller;
+    document.getElementById('conceptInvestor').textContent = d.investor;
+    document.getElementById('conceptPitchBox').textContent = d.pitch;
+  }
+
+  renderTrecGates();
+  renderConcept();
 
   applyProfileBranding();
     renderCallScript();
