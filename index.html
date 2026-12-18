@@ -938,31 +938,63 @@
       </section>
 
 
-      <!-- 12. DEAL CONCEPTS & PLAYBOOK (ALL VISIBLE & PRINTABLE) -->
+      <!-- 12. DEAL CONCEPTS & PLAYBOOK (CALL-SCRIPTS STYLE) -->
       <section class="view" id="view-concepts">
         <div class="page-header">
           <div>
             <h1 class="page-title">📚 Deal Concepts &amp; Playbook</h1>
-            <p class="page-sub">Complete Texas reference guide for Buyers, Sellers &amp; Investors — all 8 topics visible below with ready-to-use scripts and rebuttals.</p>
+            <p class="page-sub">Pick any Texas deal topic below to see the plain-English breakdown, Buyer / Seller / Investor strategy, and copy-ready pitch.</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
-            <button type="button" class="btn btn-primary btn-sm" onclick="printActiveView()">🖨 Print Full Playbook / Save PDF</button>
-          </div>
+          <span class="badge gold">Dean &amp; Co. Playbook</span>
         </div>
 
         <div class="card no-print" style="margin-bottom:16px">
           <div class="grid grid-2">
             <div class="field" style="margin:0">
-              <label>Quick Filter / Search Topics</label>
-              <input type="text" class="input" id="conceptSearch" placeholder="Search e.g. MUD, buydown, option, appraisal, HOA, cap rate..." oninput="renderAllConcepts()" />
+              <label>Deal Topic</label>
+              <select id="conceptSelect" onchange="renderConcept()">
+                <option value="buydown">1. 2-1 Rate Buydown vs. Price Reduction</option>
+                <option value="mud-vs-rate">2. MUD Tax vs. Interest Rate (Monthly Payment Impact)</option>
+                <option value="seller-credits">3. Seller Concessions / Closing Cost Credits</option>
+                <option value="option-period">4. Texas Option Period &amp; Earnest Money</option>
+                <option value="appraisal-gap">5. Appraisal Gap &amp; Reconsideration of Value (ROV)</option>
+                <option value="hoa-transfer">6. HOA Transfer Fees, Resale Certs &amp; Special Assessments</option>
+                <option value="dom-drops">7. DOM (Days on Market) &amp; Price-Drop Leverage</option>
+                <option value="cash-flow">8. Investor Math: Cap Rate, Cash-on-Cash &amp; 1% Rule</option>
+              </select>
             </div>
-            <div class="field" style="margin:0;display:flex;align-items:flex-end;gap:8px">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('conceptSearch').value='';renderAllConcepts();">Show All 8 Topics</button>
+            <div class="field" style="margin:0;display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary btn-sm" onclick="renderConcept()">Load Topic</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyText('conceptPitchBox')">Copy Pitch</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="printActiveView()">🖨 Print / Save PDF</button>
             </div>
           </div>
         </div>
 
-        <div id="allConceptsContainer" style="display:flex;flex-direction:column;gap:16px"></div>
+        <div class="card gold-edge" style="margin-bottom:16px">
+          <div class="card-title">What It Means (Plain English)</div>
+          <div class="script-box" id="conceptSummaryBox" style="margin:0"></div>
+        </div>
+
+        <div class="grid grid-3" style="margin-bottom:16px">
+          <div class="card">
+            <div class="card-title" style="color:var(--emerald-light)">For the Buyer</div>
+            <div class="script-box" id="conceptBuyerBox" style="border-left-color:var(--emerald);margin:0"></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color:var(--gold-light)">For the Seller</div>
+            <div class="script-box" id="conceptSellerBox" style="border-left-color:var(--gold);margin:0"></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="color:#a7f3d0">For the Investor</div>
+            <div class="script-box" id="conceptInvestorBox" style="border-left-color:#34d399;margin:0"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Ready-to-Use Script Pitch / Objection Rebuttal</div>
+          <div class="script-box" id="conceptPitchBox" style="border-left-color:var(--gold);margin:0"></div>
+        </div>
       </section>
 
     </main>
@@ -1412,7 +1444,45 @@
 
   // ===== PRINT / SAVE PDF =====
   function printActiveView() {
-    window.print();
+    const active = document.querySelector('.view.active');
+    if (!active) { window.print(); return; }
+    const clone = active.cloneNode(true);
+    clone.querySelectorAll('.no-print, button, select, input, textarea').forEach(el => {
+      if (el.tagName === 'BUTTON' || el.classList.contains('no-print')) el.remove();
+    });
+    const w = window.open('', '_blank', 'width=900,height=700');
+    if (!w) {
+      window.print();
+      return;
+    }
+    w.document.write(`<!DOCTYPE html>
+<html>
+<head>
+  <title>Dean &amp; Co. Realty — Print / PDF</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #fff; padding: 28px; line-height: 1.5; }
+    h1, h2, h3 { color: #0f172a; margin-top: 0; }
+    .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 14px; background: #f8fafc; break-inside: avoid; }
+    .card-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin-bottom: 6px; }
+    .script-box { background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid #d4af37; border-radius: 8px; padding: 12px; white-space: pre-wrap; }
+    .grid { display: grid; gap: 12px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; background: #e2e8f0; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border-bottom: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    .page-header { border-bottom: 2px solid #d4af37; padding-bottom: 10px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div style="font-size:12px;font-weight:700;color:#b45309;margin-bottom:8px;">DEAN &amp; CO. REALTY — We Build Legacies</div>
+  ${clone.innerHTML}
+  <div style="margin-top:24px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:11px;color:#64748b;">Equal Housing Opportunity • Generated from Dean &amp; Co. Realty Back Office</div>
+</body>
+</html>`);
+    w.document.close();
+    w.focus();
+    setTimeout(() => { w.print(); }, 250);
   }
 
   // ===== TREC COMPLIANCE & STAGE-GATING CHECKLIST =====
@@ -1523,11 +1593,16 @@
     const sel = document.getElementById('conceptSelect');
     if (!sel) return;
     const d = CONCEPTS[sel.value] || CONCEPTS['buydown'];
-    document.getElementById('conceptSummary').textContent = d.summary;
-    document.getElementById('conceptBuyer').textContent = d.buyer;
-    document.getElementById('conceptSeller').textContent = d.seller;
-    document.getElementById('conceptInvestor').textContent = d.investor;
-    document.getElementById('conceptPitchBox').textContent = d.pitch;
+    const sBox = document.getElementById('conceptSummaryBox');
+    const bBox = document.getElementById('conceptBuyerBox');
+    const seBox = document.getElementById('conceptSellerBox');
+    const iBox = document.getElementById('conceptInvestorBox');
+    const pBox = document.getElementById('conceptPitchBox');
+    if (sBox) sBox.textContent = d.summary;
+    if (bBox) bBox.textContent = d.buyer;
+    if (seBox) seBox.textContent = d.seller;
+    if (iBox) iBox.textContent = d.investor;
+    if (pBox) pBox.textContent = d.pitch;
   }
 
   renderTrecGates();
