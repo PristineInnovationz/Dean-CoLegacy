@@ -302,6 +302,7 @@
       <button type="button" class="nav-btn" data-view="guidance" onclick="switchView('guidance')">🧭 Realtor Guidance</button>
       <button type="button" class="nav-btn" data-view="ai-ops" onclick="switchView('ai-ops')">⚡ AI Ops Command Center</button>
       <button type="button" class="nav-btn" data-view="market" onclick="switchView('market')">📊 Market Intel &amp; Zips</button>
+      <button type="button" class="nav-btn" data-view="news" onclick="switchView('news')">📰 HAR &amp; U.S. News Hub</button>
       <button type="button" class="nav-btn" data-view="matrix" onclick="switchView('matrix')">📥 Matrix CSV &amp; CMA</button>
       <button type="button" class="nav-btn" data-view="crm" onclick="switchView('crm')">🎯 CRM &amp; Speed-to-Lead</button>
       <button type="button" class="nav-btn" data-view="pipeline" onclick="switchView('pipeline')">📋 Pipeline &amp; TREC Dates</button>
@@ -367,7 +368,7 @@
           </div>
           <div class="card">
             <div class="card-title">30-Yr Fixed Rate</div>
-            <div class="kpi-val" id="kpiRate">7.23%</div>
+            <div class="kpi-val" id="kpiRate">7.15%</div>
             <div class="kpi-sub">Freddie Mac PMMS</div>
           </div>
           <div class="card">
@@ -668,7 +669,7 @@
           <div class="card">
             <div class="card-title">Freddie Mac &amp; Rents</div>
             <div style="font-size:14px;line-height:1.7">
-              30-Yr Fixed: <strong id="mRate30">7.23%</strong><br/>
+              30-Yr Fixed: <strong id="mRate30">7.15%</strong><br/>
               15-Yr Fixed: <strong>6.51%</strong><br/>
               Median Rent: <strong>$1,800</strong> (Buyer's Market)
             </div>
@@ -830,6 +831,76 @@
           </div>
         </div>
       </section>
+
+      <!-- 11. HAR & U.S. MARKET NEWS HUB (DEC 2026) -->
+      <section class="view" id="view-news">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">📰 HAR &amp; U.S. Market News Hub</h1>
+            <p class="page-sub">Updated December 18, 2026 • Greater Houston (HAR) &amp; National (NAR / Freddie Mac / NAHB) Benchmarks</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-gold btn-sm" onclick="openMarketEditor()">✎ Update Snapshot</button><span class="badge gold" id="newsUpdatedBadge">● Updated Dec 18, 2026</span></div>
+        </div>
+
+        <div class="grid grid-4" style="margin-bottom:16px">
+          <div class="card gold-edge">
+            <div class="card-title">U.S. 30-Yr Fixed Rate</div>
+            <div class="kpi-val">7.15%</div>
+            <div class="kpi-sub">Freddie Mac • Dec 17, 2026 (down from 7.23%)</div>
+          </div>
+          <div class="card">
+            <div class="card-title">U.S. Existing Sales</div>
+            <div class="kpi-val">3.49M</div>
+            <div class="kpi-sub">-14.7% YoY • 5.2 mo supply (NAR)</div>
+          </div>
+          <div class="card">
+            <div class="card-title">U.S. Median Price</div>
+            <div class="kpi-val">$409,400</div>
+            <div class="kpi-sub">-0.1% YoY • 30% Cash Sales</div>
+          </div>
+          <div class="card">
+            <div class="card-title">HAR Median Price</div>
+            <div class="kpi-val">$312,500</div>
+            <div class="kpi-sub">-3.8% YoY • 5.3 mo supply</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-bottom:16px">
+          <div class="card">
+            <div class="card-title">Houston / HAR Highlights (Nov–Dec 2026)</div>
+            <div class="guide-step"><strong>Single-Family Sales:</strong> 5,517 homes sold (-12.3% YoY), average price $401,865 (-4.6% YoY), median $312,500 (-3.8% YoY — lowest November on record). Avg DOM: 61 days.</div>
+            <div class="guide-step"><strong>Active Inventory:</strong> 38,497 active single-family listings (+6.5% YoY) pushing supply to 5.3 months. Total active across all property types: 60,223 (+5.0%).</div>
+            <div class="guide-step"><strong>Sub-$150k Surge:</strong> Sales under $100k jumped +22.5% and $100k–$149k rose +13.0%, while $500k–$999k dropped -21.0% and $1M+ dropped -22.6%.</div>
+            <div class="guide-step"><strong>Rentals Hit 3-Yr High:</strong> 3,501 single-family leases signed in Nov (+1.5% YoY). Avg lease price rose 1.6% to $2,285; median lease held steady at $2,100.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <a href="https://www.har.com/content/department/mls" target="_blank" class="btn btn-primary btn-sm">Open HAR MLS Report ↗</a>
+              <a href="https://houstonagentmagazine.com/2026/12/18/houston-single-family-rental-leases-increase-in-november/" target="_blank" class="btn btn-secondary btn-sm">HAR Rental Update ↗</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">United States National Trends (Dec 2026)</div>
+            <div class="guide-step"><strong>Regional Spread (NAR):</strong> Northeast median $521,000 (+4.2% YoY), Midwest $318,200 (+0.3%), South $355,400 (-1.2%), West $607,600 (-1.2%).</div>
+            <div class="guide-step"><strong>Pending Sales &amp; Starts:</strong> NAR Pending Home Sales fell 18.8% YoY. U.S. housing starts dropped 9.7% YoY; single-family starts fell 15.4% YoY.</div>
+            <div class="guide-step"><strong>Builder Sentiment (NAHB):</strong> Confidence index at 24 in Dec (tying lowest reading since Dec 2011) — creating leverage for buyer incentives on new builds.</div>
+            <div class="guide-step"><strong>2027 Conforming Limit:</strong> Rising to $855,400, giving higher-tier buyers extra conventional financing room heading into 2027.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <a href="https://www.nar.realtor/newsroom/existing-home-sales-decreased-6-2-percent-in-november" target="_blank" class="btn btn-gold btn-sm">NAR Report ↗</a>
+              <a href="https://www.realestatenews.com/2026/12/17/housing-data-looks-glum-but-theres-still-a-chance-for-a-thaw" target="_blank" class="btn btn-secondary btn-sm">U.S. News Summary ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Agent Talking Points (Copy &amp; Paste for Clients)</div>
+          <div class="script-box" id="newsTalkingPts">Houston &amp; U.S. Market Pulse (Dec 2026):
+• Buyers: With 5.3 months of supply in Houston and 30-year rates dipping to 7.15%, competition is lighter this holiday season — ask for seller-paid closing credits or a 2-1 rate buydown.
+• Sellers: Over 1 in 3 listings are seeing price cuts nationwide. Price competitively against recent closed comps (not 2025 peaks) and lean on sharp photography + video marketing.
+• Investors / Landlords: Single-family leases in Houston just hit a 3-year November high (3,501 signed) with average rent steady at $2,285/mo.</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyText('newsTalkingPts')">Copy Talking Points</button>
+        </div>
+      </section>
+
     </main>
 
     <footer class="broker-footer" id="brokerFooter">
@@ -921,6 +992,33 @@
       <li>Open <strong>Settings → Pages</strong>, choose <strong>Deploy from a branch</strong>, select <code>main</code> / <code>/ (root)</code>, and click <strong>Save</strong>.</li>
     </ol>
     <button type="button" class="btn btn-gold btn-sm" onclick="closeModal('deployModal')">Got It</button>
+  </div>
+</div>
+
+
+<!-- Market Snapshot Editor Modal -->
+<div class="modal-backdrop" id="marketModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📊 Update Market Snapshot</h3>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('marketModal')">✕</button>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.5">
+      Save new weekly (Freddie Mac) or monthly (HAR / NAR) numbers locally, or click <strong>Download market-data.json</strong> to upload directly to <code>data/market-data.json</code> on GitHub so every agent sees the update.
+    </p>
+    <div class="grid grid-2">
+      <div class="field"><label>Last Updated Label</label><input class="input" id="msUpdated" placeholder="Dec 18, 2026" /></div>
+      <div class="field"><label>30-Yr Fixed Rate (%)</label><input type="number" step="0.01" class="input" id="msRate30" placeholder="7.15" /></div>
+      <div class="field"><label>HAR Median Price ($)</label><input type="number" class="input" id="msHarMedian" placeholder="312500" /></div>
+      <div class="field"><label>HAR Months Supply</label><input type="number" step="0.1" class="input" id="msHarSupply" placeholder="5.3" /></div>
+      <div class="field"><label>U.S. Existing Sales (NAR)</label><input class="input" id="msUsSales" placeholder="3.49M" /></div>
+      <div class="field"><label>U.S. Median Price ($)</label><input type="number" class="input" id="msUsMedian" placeholder="409400" /></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button type="button" class="btn btn-primary" onclick="saveMarketSnapshot()">Save to Browser</button>
+      <button type="button" class="btn btn-gold btn-sm" onclick="downloadMarketJson()">⬇ Download market-data.json</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="resetMarketSnapshot()">Reset Default</button>
+    </div>
   </div>
 </div>
 
@@ -1155,7 +1253,99 @@
       brokerage: document.getElementById('profBrokerage').value.trim() || defaultProfile.brokerage
     };
     saveState();
-    applyProfileBranding();
+  
+  // ===== LIVE MARKET-DATA.JSON LOADER & SNAPSHOT EDITOR =====
+  function applyMarketDataToUI(md) {
+    if (!md) return;
+    const rate = md.rate30 !== undefined ? Number(md.rate30).toFixed(2) + '%' : '7.15%';
+    const harMed = md.harMedian !== undefined ? '$' + Number(md.harMedian).toLocaleString() : '$312,500';
+    const harSup = md.harSupply !== undefined ? md.harSupply + ' mo' : '5.3 mo';
+    const updated = md.updated || 'Dec 18, 2026';
+
+    const kpiRate = document.getElementById('kpiRate'); if (kpiRate) kpiRate.textContent = rate;
+    const mRate30 = document.getElementById('mRate30'); if (mRate30) mRate30.textContent = rate;
+    const kpiPrice = document.getElementById('kpiPrice'); if (kpiPrice) kpiPrice.textContent = harMed;
+    const mHarMed = document.getElementById('mHarMed'); if (mHarMed) mHarMed.textContent = harMed;
+    const kpiSupply = document.getElementById('kpiSupply'); if (kpiSupply) kpiSupply.textContent = harSup;
+    const mHarSup = document.getElementById('mHarSup'); if (mHarSup) mHarSup.textContent = harSup;
+    const fb = document.getElementById('freshnessBadge'); if (fb) fb.textContent = '● ' + updated;
+    const nb = document.getElementById('newsUpdatedBadge'); if (nb) nb.textContent = '● Updated ' + updated;
+  }
+
+  async function loadExternalMarketData() {
+    // Prefer local manual override if saved by the agent/broker
+    if (state.marketOverride && state.marketOverride.updated) {
+      applyMarketDataToUI(state.marketOverride);
+      return;
+    }
+    try {
+      const res = await fetch('./data/market-data.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        const md = await res.json();
+        applyMarketDataToUI(md);
+      }
+    } catch (e) {}
+  }
+
+  function openMarketEditor() {
+    const md = state.marketOverride || {
+      updated: 'Dec 18, 2026',
+      rate30: 7.15,
+      harMedian: 312500,
+      harSupply: 5.3,
+      usSales: '3.49M',
+      usMedian: 409400
+    };
+    document.getElementById('msUpdated').value = md.updated || '';
+    document.getElementById('msRate30').value = md.rate30 || '';
+    document.getElementById('msHarMedian').value = md.harMedian || '';
+    document.getElementById('msHarSupply').value = md.harSupply || '';
+    document.getElementById('msUsSales').value = md.usSales || '';
+    document.getElementById('msUsMedian').value = md.usMedian || '';
+    document.getElementById('marketModal').classList.add('open');
+  }
+
+  function getEditorMarketObj() {
+    return {
+      updated: document.getElementById('msUpdated').value.trim() || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      rate30: Number(document.getElementById('msRate30').value) || 7.15,
+      harMedian: Number(document.getElementById('msHarMedian').value) || 312500,
+      harSupply: Number(document.getElementById('msHarSupply').value) || 5.3,
+      usSales: document.getElementById('msUsSales').value.trim() || '3.49M',
+      usMedian: Number(document.getElementById('msUsMedian').value) || 409400
+    };
+  }
+
+  function saveMarketSnapshot() {
+    const md = getEditorMarketObj();
+    state.marketOverride = md;
+    saveState();
+    applyMarketDataToUI(md);
+    closeModal('marketModal');
+    showToast('Market snapshot updated locally');
+  }
+
+  function downloadMarketJson() {
+    const md = getEditorMarketObj();
+    const blob = new Blob([JSON.stringify(md, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'market-data.json';
+    a.click();
+    showToast('Downloaded market-data.json for GitHub');
+  }
+
+  function resetMarketSnapshot() {
+    delete state.marketOverride;
+    saveState();
+    loadExternalMarketData();
+    closeModal('marketModal');
+    showToast('Cleared local override; reading repo data');
+  }
+
+  loadExternalMarketData();
+
+  applyProfileBranding();
     renderCallScript();
     renderGuidance();
     closeModal('profileModal');
