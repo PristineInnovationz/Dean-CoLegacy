@@ -938,63 +938,31 @@
       </section>
 
 
-      <!-- 12. DEAL CONCEPTS & PLAYBOOK (BUYER / SELLER / INVESTOR) -->
+      <!-- 12. DEAL CONCEPTS & PLAYBOOK (ALL VISIBLE & PRINTABLE) -->
       <section class="view" id="view-concepts">
         <div class="page-header">
           <div>
             <h1 class="page-title">📚 Deal Concepts &amp; Playbook</h1>
-            <p class="page-sub">Plain-English guide to Texas deal mechanics (2-1 Buydown, MUD Tax vs. Interest Rate, Seller Credits &amp; more) for Buyers, Sellers, and Investors.</p>
+            <p class="page-sub">Complete Texas reference guide for Buyers, Sellers &amp; Investors — all 8 topics visible below with ready-to-use scripts and rebuttals.</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn btn-primary btn-sm no-print" onclick="printActiveView()">🖨 Print / Save PDF</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+            <button type="button" class="btn btn-primary btn-sm" onclick="printActiveView()">🖨 Print Full Playbook / Save PDF</button>
           </div>
         </div>
 
-        <div class="card" style="margin-bottom:16px">
+        <div class="card no-print" style="margin-bottom:16px">
           <div class="grid grid-2">
             <div class="field" style="margin:0">
-              <label>Select Topic</label>
-              <select id="conceptSelect" onchange="renderConcept()">
-                <option value="buydown">2-1 Rate Buydown vs. Price Reduction</option>
-                <option value="mud-vs-rate">MUD Tax vs. Interest Rate (Monthly Payment Impact)</option>
-                <option value="seller-credits">Seller Concessions / Closing Cost Credits</option>
-                <option value="option-period">Texas Option Period &amp; Earnest Money</option>
-                <option value="appraisal-gap">Appraisal Gap &amp; Reconsideration of Value (ROV)</option>
-                <option value="hoa-transfer">HOA Transfer Fees, Resale Certs &amp; Special Assessments</option>
-                <option value="dom-drops">DOM (Days on Market) &amp; Price-Drop Leverage</option>
-                <option value="cash-flow">Investor Math: Cap Rate, Cash-on-Cash &amp; 1% Rule</option>
-              </select>
+              <label>Quick Filter / Search Topics</label>
+              <input type="text" class="input" id="conceptSearch" placeholder="Search e.g. MUD, buydown, option, appraisal, HOA, cap rate..." oninput="renderAllConcepts()" />
             </div>
             <div class="field" style="margin:0;display:flex;align-items:flex-end;gap:8px">
-              <button type="button" class="btn btn-gold btn-sm" onclick="copyText('conceptPitchBox')">Copy Pitch / Rebuttal</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('conceptSearch').value='';renderAllConcepts();">Show All 8 Topics</button>
             </div>
           </div>
         </div>
 
-        <div class="card gold-edge" style="margin-bottom:16px">
-          <div class="card-title">What It Means (Plain English)</div>
-          <p id="conceptSummary" style="font-size:14px;line-height:1.65;color:#f8fafc"></p>
-        </div>
-
-        <div class="grid grid-3" style="margin-bottom:16px">
-          <div class="card">
-            <div class="card-title" style="color:var(--emerald-light)">For the Buyer</div>
-            <p id="conceptBuyer" style="font-size:13px;line-height:1.6;color:#cbd5e1"></p>
-          </div>
-          <div class="card">
-            <div class="card-title" style="color:var(--gold-light)">For the Seller</div>
-            <p id="conceptSeller" style="font-size:13px;line-height:1.6;color:#cbd5e1"></p>
-          </div>
-          <div class="card">
-            <div class="card-title" style="color:#a7f3d0">For the Investor</div>
-            <p id="conceptInvestor" style="font-size:13px;line-height:1.6;color:#cbd5e1"></p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Ready-to-Use Script Pitch / Objection Rebuttal</div>
-          <div class="script-box" id="conceptPitchBox" style="border-left-color:var(--gold)"></div>
-        </div>
+        <div id="allConceptsContainer" style="display:flex;flex-direction:column;gap:16px"></div>
       </section>
 
     </main>
@@ -1564,6 +1532,64 @@
 
   renderTrecGates();
   renderConcept();
+
+  function renderAllConcepts() {
+    const container = document.getElementById('allConceptsContainer');
+    if (!container) return;
+    const q = (document.getElementById('conceptSearch')?.value || '').trim().toLowerCase();
+    const entries = [
+      ['buydown', '1. 2-1 Rate Buydown vs. Price Reduction'],
+      ['mud-vs-rate', '2. MUD Tax vs. Interest Rate (Monthly Payment Impact)'],
+      ['seller-credits', '3. Seller Concessions / Closing Cost Credits'],
+      ['option-period', '4. Texas Option Period & Earnest Money'],
+      ['appraisal-gap', '5. Appraisal Gap & Reconsideration of Value (ROV)'],
+      ['hoa-transfer', '6. HOA Transfer Fees, Resale Certs & Special Assessments'],
+      ['dom-drops', '7. DOM (Days on Market) & Price-Drop Leverage'],
+      ['cash-flow', '8. Investor Math: Cap Rate, Cash-on-Cash & 1% Rule']
+    ].filter(([key, title]) => {
+      if (!q) return true;
+      const d = CONCEPTS[key];
+      return (title + ' ' + d.summary + ' ' + d.buyer + ' ' + d.seller + ' ' + d.investor + ' ' + d.pitch).toLowerCase().includes(q);
+    });
+
+    if (!entries.length) {
+      container.innerHTML = '<div class="card"><p style="color:var(--text-muted);font-size:13px">No topics match your search. Clear the filter to view all 8 concepts.</p></div>';
+      return;
+    }
+
+    container.innerHTML = entries.map(([key, title]) => {
+      const d = CONCEPTS[key];
+      const boxId = 'cpitch-' + key;
+      return `
+        <div class="card gold-edge" style="break-inside:avoid">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <h3 style="margin:0;font-size:16px;color:var(--gold-light)">${title}</h3>
+            <button type="button" class="btn btn-gold btn-sm no-print" onclick="copyText('${boxId}')">Copy Pitch</button>
+          </div>
+          <p style="font-size:13.5px;line-height:1.6;color:#f8fafc;margin-bottom:12px">${d.summary}</p>
+          <div class="grid grid-3" style="margin-bottom:12px">
+            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px">
+              <div class="card-title" style="color:var(--emerald-light);margin-bottom:6px">For the Buyer</div>
+              <p style="font-size:12.5px;line-height:1.55;color:#cbd5e1;margin:0">${d.buyer}</p>
+            </div>
+            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px">
+              <div class="card-title" style="color:var(--gold-light);margin-bottom:6px">For the Seller</div>
+              <p style="font-size:12.5px;line-height:1.55;color:#cbd5e1;margin:0">${d.seller}</p>
+            </div>
+            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px">
+              <div class="card-title" style="color:#a7f3d0;margin-bottom:6px">For the Investor</div>
+              <p style="font-size:12.5px;line-height:1.55;color:#cbd5e1;margin:0">${d.investor}</p>
+            </div>
+          </div>
+          <div class="card-title" style="margin-bottom:4px">Ready-to-Use Pitch / Objection Rebuttal</div>
+          <div class="script-box" id="${boxId}" style="border-left-color:var(--gold);margin:0">${d.pitch}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  renderAllConcepts();
+
 
   applyProfileBranding();
     renderCallScript();
