@@ -1137,86 +1137,62 @@
       </section>
 
 
-      <!-- 13. INITIAL CLIENT INTERVIEW (COLD CALL INTAKE & TC HANDOFF) -->
+      <!-- 13. INITIAL CLIENT INTERVIEW (PURE HTML ON-SCREEN QUESTIONS) -->
       <section class="view" id="view-interview">
         <div class="page-header">
           <div>
-            <h1 class="page-title">📝 Initial Client Interview (First Cold Call)</h1>
-            <p class="page-sub">Qualify Buyers, Sellers, and Investors on the first call, capture notes, and hand off directly to <strong>Ms. Bonetta Crews</strong> (Compliance &amp; Transaction Coordinator).</p>
+            <h1 class="page-title">📝 Initial Client Interview</h1>
+            <p class="page-sub">First cold-call discovery questions for Buyers, Sellers &amp; Investors — pure HTML, instant on-screen reference, no API key needed.</p>
           </div>
-          <span class="badge gold">TC: Ms. Bonetta Crews</span>
+          <button type="button" class="btn btn-secondary btn-sm no-print" onclick="printActiveView()">🖨 Print / Save PDF</button>
         </div>
 
         <div class="card gold-edge" style="margin-bottom:16px">
-          <div class="card-title">Client Contact &amp; Role</div>
-          <div class="grid grid-3">
-            <div class="field"><label>Client Name</label><input class="input" id="intName" placeholder="Full Name" /></div>
-            <div class="field"><label>Phone / Email</label><input class="input" id="intContact" placeholder="(281) 555-0199" /></div>
-            <div class="field"><label>Client Type</label>
-              <select id="intRole">
-                <option value="Buyer">Buyer</option>
-                <option value="Seller">Seller</option>
-                <option value="Investor">Investor</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid grid-2">
-            <div class="field"><label>Target Area / Zip / Property Address</label><input class="input" id="intArea" placeholder="e.g., Richmond 77407 / Katy / Sugar Land" /></div>
-            <div class="field"><label>Timeline &amp; Budget / Price Range</label><input class="input" id="intBudget" placeholder="e.g., 30–60 days, $325k–$400k" /></div>
+          <div class="card-title">1. Buyer Discovery Questions</div>
+          <div style="font-size:13.5px;line-height:1.75;color:#e2e8f0;">
+            • Are you currently renting, selling first, or buying outright? When does your lease end?<br/>
+            • Have you spoken with a lender or gotten a pre-approval letter yet?<br/>
+            • What is your target monthly payment (all-in PITI including taxes, MUD, and HOA) vs. purchase price?<br/>
+            • What are your must-haves (beds, baths, school zone, commute, yard) and deal-breakers?<br/>
+            • Which areas or zip codes are at the top of your list?<br/>
+            • Have you signed a Buyer Representation Agreement with another agent?
           </div>
         </div>
 
-        <div class="card" style="margin-bottom:16px">
-          <div class="card-title">Quick Intake Checklist (Use During the Call)</div>
-          <details open style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;">
-            <summary style="padding:12px 14px;font-weight:700;color:var(--emerald-light);cursor:pointer;">1. Buyer Discovery Questions</summary>
-            <div style="padding:0 14px 12px;font-size:13px;line-height:1.7;color:#e2e8f0;">
-              • Are you currently renting, selling first, or buying outright? When does your lease end?<br/>
-              • Have you spoken with a lender or gotten a pre-approval letter yet?<br/>
-              • Target monthly payment (all-in PITI including taxes/MUD/HOA) vs. purchase price?<br/>
-              • Must-haves (beds, baths, school zone, commute, yard) &amp; deal-breakers?<br/>
-              • Have you signed a Buyer Representation Agreement with another agent?
-            </div>
-          </details>
-          <details style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;">
-            <summary style="padding:12px 14px;font-weight:700;color:var(--gold-light);cursor:pointer;">2. Seller Discovery Questions</summary>
-            <div style="padding:0 14px 12px;font-size:13px;line-height:1.7;color:#e2e8f0;">
-              • What’s motivating the move and what is your ideal closing / move-out date?<br/>
-              • Do you have an estimated mortgage payoff or liens (solar, HOA, tax) on the home?<br/>
-              • What major updates or repairs have been done (roof, HVAC, foundation, water heater)?<br/>
-              • Any known issues that need to be disclosed on the Seller’s Disclosure Notice?<br/>
-              • Are you open to offering buyer closing credits or a 2-1 buydown to sell faster?
-            </div>
-          </details>
-          <details style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;">
-            <summary style="padding:12px 14px;font-weight:700;color:#6ee7b7;cursor:pointer;">3. Investor Discovery Questions</summary>
-            <div style="padding:0 14px 12px;font-size:13px;line-height:1.7;color:#e2e8f0;">
-              • Strategy: Buy-and-Hold rental, Fix &amp; Flip, BRRRR, or Wholesale?<br/>
-              • Financing: All-cash, hard money, DSCR loan, or conventional?<br/>
-              • Target zip codes, max purchase price, max rehab budget, and target rent/ARV?<br/>
-              • Minimum Cap Rate / Cash-on-Cash return (after taxes/MUD, HOA, vacancy, maintenance)?<br/>
-              • Entity name (LLC) ready for contracts and proof of funds?
-            </div>
-          </details>
+        <div class="card gold-edge" style="margin-bottom:16px">
+          <div class="card-title">2. Seller Discovery Questions</div>
+          <div style="font-size:13.5px;line-height:1.75;color:#e2e8f0;">
+            • What’s motivating the move and what is your ideal closing / move-out date?<br/>
+            • Do you have an estimated mortgage payoff or any liens (solar, HOA, tax) on the home?<br/>
+            • What major updates or repairs have been done (roof, HVAC, foundation, water heater)?<br/>
+            • Are there any known issues that need to be disclosed on the Seller’s Disclosure Notice?<br/>
+            • Are you open to offering buyer closing credits or a 2-1 rate buydown to sell faster?<br/>
+            • Have you had any recent appraisals or offers on the property?
+          </div>
         </div>
 
-        <div class="card" style="margin-bottom:16px">
-          <div class="card-title">Call Notes &amp; Next Step</div>
+        <div class="card gold-edge" style="margin-bottom:16px">
+          <div class="card-title">3. Investor Discovery Questions</div>
+          <div style="font-size:13.5px;line-height:1.75;color:#e2e8f0;">
+            • What is your strategy: Buy-and-Hold rental, Fix &amp; Flip, BRRRR, or Wholesale?<br/>
+            • How are you financing: All-cash, hard money, DSCR loan, or conventional?<br/>
+            • What are your target zip codes, max purchase price, max rehab budget, and target rent/ARV?<br/>
+            • What is your minimum Cap Rate or Cash-on-Cash return (after taxes/MUD, HOA, vacancy, maintenance)?<br/>
+            • Do you have your entity name (LLC) and proof of funds ready for contracts?
+          </div>
+        </div>
+        <div class="card gold-edge" style="margin-bottom:16px">
+          <div class="card-title">Interview Notes (Write, Copy &amp; Save)</div>
           <div class="field">
-            <textarea id="intNotes" placeholder="Key takeaways, objections, lender status, motivation, follow-up date..."></textarea>
+            <label>Write client answers and call notes below:</label>
+            <textarea id="interviewNotesBox" rows="8" placeholder="Type client answers, timeline, budget, motivation, must-haves, and next steps here..." oninput="saveInterviewNotesAuto()"></textarea>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn btn-primary btn-sm" onclick="buildTcHandoff()">📋 Generate Ms. Bonetta Crews TC Handoff</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="copyText('intTcOutput')">Copy Handoff Summary</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="sendTcEmail()">✉ Email Ms. Bonetta Crews</button>
-            <button type="button" class="btn btn-secondary btn-sm" style="border-color:var(--emerald);color:var(--emerald-light)" onclick="sendTcTelegram()">✈ Telegram @TKPremContractSvcs</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="printActiveView()">🖨 Print / Save PDF</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveInterviewNotes()">💾 Save Notes</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="copyText('interviewNotesBox')">Copy Notes</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearInterviewNotes()">Clear</button>
           </div>
-        </div>
-
-        <div class="card gold-edge">
-          <div class="card-title">Compliance &amp; Transaction Coordinator Handoff — Ms. Bonetta Crews</div>
-          <div class="script-box" id="intTcOutput" style="border-left-color:var(--gold);margin:0;">Fill in the client details above and click "Generate Ms. Bonetta Crews TC Handoff" to create a ready-to-send intake summary for compliance, IABS/representation setup, and transaction coordination.</div>
+          <div id="interviewSavedStatus" style="font-size:11px;color:var(--text-muted);margin-top:8px;">Notes save automatically in your browser.</div>
         </div>
       </section>
 
@@ -1835,62 +1811,44 @@
 
 
 
-  function buildTcHandoff() {
-    const prof = getProfile();
-    const name = (document.getElementById('intName')?.value || '').trim() || '[Client Name]';
-    const contact = (document.getElementById('intContact')?.value || '').trim() || '[Phone / Email]';
-    const role = document.getElementById('intRole')?.value || 'Buyer';
-    const area = (document.getElementById('intArea')?.value || '').trim() || prof.area;
-    const budget = (document.getElementById('intBudget')?.value || '').trim() || '[Timeline / Budget]';
-    const notes = (document.getElementById('intNotes')?.value || '').trim() || 'Initial cold call completed.';
-    const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    const out = document.getElementById('intTcOutput');
-    if (out) {
-      out.textContent =
-`Hi Ms. Bonetta Crews,
+  
 
-Please see the new client intake summary from my initial call (${today}) to get compliance and transaction coordination started:
+  
 
-• Client Name: ${name}
-• Contact: ${contact}
-• Client Type: ${role}
-• Area / Property: ${area}
-• Timeline / Budget: ${budget}
-• Call Notes: ${notes}
+  
 
-Next Steps Requested:
-1. Prepare / verify IABS & ${role === 'Seller' ? 'Listing Agreement' : 'Buyer Representation Agreement'}.
-2. Open compliance folder in Dean & Co. Realty file system.
-3. Confirm any upcoming deadlines (Option Fee, Earnest Money, MUD/HOA disclosures).
 
-Thank you!
-— ${prof.name} | ${prof.brokerage}`;
+
+  // ===== INTERVIEW NOTES (SAVE / COPY / CLEAR) =====
+  function loadInterviewNotes() {
+    const box = document.getElementById('interviewNotesBox');
+    if (box && typeof state.interviewNotes === 'string') {
+      box.value = state.interviewNotes;
     }
-    showToast('TC Handoff ready for Ms. Bonetta Crews');
   }
-
-  function sendTcEmail() {
-    buildTcHandoff();
-    const tcEmail = 'deanandcorealty@trinitykingspremiercontractservices.com';
-    const name = (document.getElementById('intName')?.value || '').trim() || 'New Client';
-    const role = document.getElementById('intRole')?.value || 'Buyer';
-    const subject = encodeURIComponent(`New ${role} Intake & TC Handoff — ${name}`);
-    const body = encodeURIComponent(document.getElementById('intTcOutput').textContent);
-    window.location.href = `mailto:${tcEmail}?subject=${subject}&body=${body}`;
-    showToast('Opening email to Ms. Bonetta Crews...');
+  function saveInterviewNotesAuto() {
+    const box = document.getElementById('interviewNotesBox');
+    if (!box) return;
+    state.interviewNotes = box.value;
+    saveState();
+    const st = document.getElementById('interviewSavedStatus');
+    if (st) st.textContent = 'Auto-saved at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
-
-  function sendTcTelegram() {
-    buildTcHandoff();
-    const text = encodeURIComponent(document.getElementById('intTcOutput').textContent);
-    // Copy to clipboard as a backup so the user can paste easily if Telegram's chat link opens directly
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(document.getElementById('intTcOutput').textContent).catch(() => {});
-    }
-    window.open(`https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${text}`, '_blank');
-    showToast('Summary copied & opening Telegram (@TKPremContractSvcs)');
+  function saveInterviewNotes() {
+    saveInterviewNotesAuto();
+    showToast('Interview notes saved');
   }
-
+  function clearInterviewNotes() {
+    const box = document.getElementById('interviewNotesBox');
+    if (!box) return;
+    box.value = '';
+    state.interviewNotes = '';
+    saveState();
+    const st = document.getElementById('interviewSavedStatus');
+    if (st) st.textContent = 'Notes cleared.';
+    showToast('Interview notes cleared');
+  }
+  loadInterviewNotes();
 
   applyProfileBranding();
     renderCallScript();
@@ -1950,7 +1908,7 @@ Thank you!
   }
   function copyText(id) {
     const el = document.getElementById(id);
-    const txt = el.innerText || el.textContent;
+    const txt = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') ? el.value : (el.innerText || el.textContent);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => showToast('Copied to clipboard'));
     } else {
