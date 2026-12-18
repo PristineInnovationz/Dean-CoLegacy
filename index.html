@@ -302,6 +302,7 @@
       <button type="button" class="nav-btn" data-view="guidance" onclick="switchView('guidance')">🧭 Realtor Guidance</button>
       <button type="button" class="nav-btn" data-view="ai-ops" onclick="switchView('ai-ops')">⚡ AI Ops Command Center</button>
       <button type="button" class="nav-btn" data-view="market" onclick="switchView('market')">📊 Market Intel &amp; Zips</button>
+      <button type="button" class="nav-btn" data-view="matrix" onclick="switchView('matrix')">📥 Matrix CSV &amp; CMA</button>
       <button type="button" class="nav-btn" data-view="crm" onclick="switchView('crm')">🎯 CRM &amp; Speed-to-Lead</button>
       <button type="button" class="nav-btn" data-view="pipeline" onclick="switchView('pipeline')">📋 Pipeline &amp; TREC Dates</button>
       <button type="button" class="nav-btn" data-view="math" onclick="switchView('math')">🧮 Deal Math &amp; CMA</button>
@@ -354,7 +355,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-gold btn-sm" onclick="openProfileModal()">👤 Set Agent / Broker Name</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="switchView('scripts')">📞 Call Scripts</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="switchView('matrix')">📥 Matrix CSV</button>
           </div>
         </div>
 
@@ -390,7 +391,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn btn-primary btn-sm" onclick="switchView('scripts')">📞 Call Scripts</button>
               <button type="button" class="btn btn-gold btn-sm" onclick="switchView('guidance')">🧭 Guidance</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openProfileModal()">👤 Customize Name</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="switchView('matrix')">📥 Matrix CSV</button>
             </div>
           </div>
           <div class="card">
@@ -403,6 +404,97 @@
               <button type="button" class="btn btn-secondary btn-sm" onclick="switchView('crm')">Open CRM</button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- MATRIX CSV & CMA (INTEGRATED DIRECTLY INTO V7) -->
+      <section class="view" id="view-matrix">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">📥 Matrix CSV &amp; CMA Engine</h1>
+            <p class="page-sub">Upload or paste HAR / Matrix CSV exports, filter comps, calculate $/SqFt &amp; DOM, and generate Speed Bar queries.</p>
+          </div>
+          <span class="badge gold" id="mxCountBadge">0 Listings</span>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">Import Matrix / HAR CSV Export</div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label>Upload CSV File</label>
+              <input type="file" class="input" id="mxCsvFile" accept=".csv" />
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="mxLoadSample()">Load Sample Houston Comps</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="mxExportCsv()">Export Filtered CSV</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="mxClear()">Clear</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Or Paste CSV Rows (Headers: MLS, Address, Status, Price, Beds, Baths, SqFt, DOM)</label>
+            <textarea id="mxCsvPaste" placeholder="MLS,Address,Status,Price,Beds,Baths,SqFt,DOM&#10;8824101,7214 Grand Mission Dr Richmond TX,Active,379900,4,2.5,2510,14"></textarea>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="mxParseCsv(document.getElementById('mxCsvPaste').value)">Parse Pasted CSV</button>
+        </div>
+
+        <div class="grid grid-4" style="margin-bottom:16px">
+          <div class="card gold-edge">
+            <div class="card-title">Comps Loaded</div>
+            <div class="kpi-val" id="mxKpiCount">0</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Avg Price</div>
+            <div class="kpi-val" id="mxKpiAvgPrice">$0</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Avg $/SqFt</div>
+            <div class="kpi-val" id="mxKpiAvgPsf">$0</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Avg DOM</div>
+            <div class="kpi-val" id="mxKpiAvgDom">0</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">Loaded Comps</div>
+          <div class="pill-row" id="mxFilterRow">
+            <button type="button" class="pill active" onclick="mxSetFilter('ALL', this)">All</button>
+            <button type="button" class="pill" onclick="mxSetFilter('Active', this)">Active</button>
+            <button type="button" class="pill" onclick="mxSetFilter('Pending', this)">Pending</button>
+            <button type="button" class="pill" onclick="mxSetFilter('Sold', this)">Sold</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>MLS #</th><th>Address</th><th>Status</th><th>Price</th><th>Beds/Baths</th><th>SqFt</th><th>$/SqFt</th><th>DOM</th></tr>
+              </thead>
+              <tbody id="mxTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Matrix Speed Bar &amp; OneHome Auto-Email Generator</div>
+          <div class="grid grid-3">
+            <div class="field"><label>City / Area / Zip</label><input class="input" id="mxSbArea" value="Richmond, TX 77407" /></div>
+            <div class="field"><label>Status</label>
+              <select id="mxSbStatus">
+                <option value="Active">Active</option>
+                <option value="Pending">Pending / Option Pending</option>
+                <option value="Sold">Sold</option>
+              </select>
+            </div>
+            <div class="field"><label>Min Price ($)</label><input type="number" class="input" id="mxSbMin" value="300000" /></div>
+            <div class="field"><label>Max Price ($)</label><input type="number" class="input" id="mxSbMax" value="450000" /></div>
+            <div class="field"><label>Min Beds</label><input type="number" class="input" id="mxSbBeds" value="3" /></div>
+            <div class="field"><label>Min Baths</label><input type="number" class="input" id="mxSbBaths" value="2" /></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <button type="button" class="btn btn-primary btn-sm" onclick="mxGenSpeedBar()">Generate Speed Bar &amp; OneHome Note</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('mxSbOut')">Copy Output</button>
+          </div>
+          <div class="script-box" id="mxSbOut">Click "Generate Speed Bar & OneHome Note" to create your Matrix shorthand query and client intro.</div>
         </div>
       </section>
 
@@ -749,8 +841,8 @@
 <!-- Mobile Bottom Quick Tab Bar -->
 <nav class="quick-tabs" id="quickTabs">
   <button type="button" class="qt-btn active" data-view="dashboard" onclick="switchView('dashboard')"><span class="ico">🏠</span>Home</button>
+  <button type="button" class="qt-btn" data-view="matrix" onclick="switchView('matrix')"><span class="ico">📥</span>Matrix</button>
   <button type="button" class="qt-btn" data-view="scripts" onclick="switchView('scripts')"><span class="ico">📞</span>Scripts</button>
-  <button type="button" class="qt-btn" data-view="guidance" onclick="switchView('guidance')"><span class="ico">🧭</span>Guide</button>
   <button type="button" class="qt-btn" data-view="crm" onclick="switchView('crm')"><span class="ico">🎯</span>CRM</button>
   <button type="button" class="qt-btn" data-view="math" onclick="switchView('math')"><span class="ico">🧮</span>Math</button>
 </nav>
@@ -824,7 +916,7 @@
       <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('deployModal')">✕</button>
     </div>
     <ol style="font-size:13px;line-height:1.7;padding-left:18px;color:#cbd5e1;margin-bottom:14px">
-      <li>Upload all 12 files from this v7 ZIP (including <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, and the PNG icons) to the <strong>root</strong> of your GitHub repository.</li>
+      <li>Upload this <code>index.html</code> (along with your existing <code>manifest.json</code>, <code>sw.js</code>, and PNG icons) to the <strong>root</strong> of your GitHub repository.</li>
       <li>Commit to the <code>main</code> branch.</li>
       <li>Open <strong>Settings → Pages</strong>, choose <strong>Deploy from a branch</strong>, select <code>main</code> / <code>/ (root)</code>, and click <strong>Save</strong>.</li>
     </ol>
@@ -862,24 +954,26 @@
     ],
     leads: [],
     deals: [],
-    mileage: []
+    mileage: [],
+    matrix: []
   };
 
   let state = loadState();
   let activeTag = '[BUYER]';
+  let mxFilter = 'ALL';
 
   function loadState() {
     let s = JSON.parse(JSON.stringify(defaultState));
     try {
-      const raw = localStorage.getItem(STORE_KEY) ;
+      const raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         s = Object.assign({}, defaultState, parsed);
         s.profile = Object.assign({}, defaultProfile, parsed.profile || {});
+        if (!Array.isArray(s.matrix)) s.matrix = [];
       }
     } catch (e) {}
 
-    // Support URL invite links (e.g., ?name=Jasmin+Wilson&handle=@askrealestatejas&area=Houston&role=Managing+Broker)
     try {
       const params = new URLSearchParams(window.location.search);
       const keys = ['name', 'brand', 'role', 'handle', 'phone', 'email', 'license', 'area', 'brokerage'];
@@ -932,6 +1026,102 @@
     });
   });
 
+  // ===== MATRIX CSV & CMA MODULE =====
+  document.getElementById('mxCsvFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => mxParseCsv(ev.target.result);
+    r.readAsText(f);
+  });
+
+  function mxParseCsv(text) {
+    const lines = (text || '').trim().split(/\r?\n/).filter(Boolean);
+    if (lines.length < 2) return showToast('Paste or upload CSV with a header row');
+    const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+    state.matrix = lines.slice(1).map(line => {
+      const cols = line.split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+      const get = (...keys) => {
+        const i = headers.findIndex(h => keys.some(k => h.includes(k)));
+        return i >= 0 ? cols[i] || '' : '';
+      };
+      return {
+        mls: get('mls', 'listing') || 'N/A',
+        address: get('address', 'street') || 'Unknown',
+        status: get('status') || 'Active',
+        price: Number(String(get('price')).replace(/[^0-9.]/g, '')) || 0,
+        beds: get('bed') || '-',
+        baths: get('bath') || '-',
+        sqft: Number(String(get('sqft', 'sq ft', 'area')).replace(/[^0-9.]/g, '')) || 0,
+        dom: Number(String(get('dom', 'days')).replace(/[^0-9.]/g, '')) || 0
+      };
+    });
+    saveState(); mxRender(); showToast(`Loaded ${state.matrix.length} Matrix comps`);
+  }
+
+  function mxLoadSample() {
+    state.matrix = [
+      { mls: '8824101', address: '7214 Grand Mission Dr, Richmond TX', status: 'Active', price: 379900, beds: 4, baths: 2.5, sqft: 2510, dom: 14 },
+      { mls: '8824102', address: '6810 Mason Lakes Pkwy, Richmond TX', status: 'Sold', price: 365000, beds: 4, baths: 2.5, sqft: 2420, dom: 29 },
+      { mls: '8824103', address: '21403 Westheimer Pkwy, Katy TX', status: 'Pending', price: 392000, beds: 4, baths: 3, sqft: 2640, dom: 9 }
+    ];
+    saveState(); mxRender(); showToast('Loaded sample Houston comps');
+  }
+
+  function mxClear() { state.matrix = []; saveState(); mxRender(); showToast('Matrix comps cleared'); }
+
+  function mxSetFilter(s, btn) {
+    mxFilter = s;
+    document.querySelectorAll('#mxFilterRow .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    mxRender();
+  }
+
+  function mxGetFiltered() {
+    return (state.matrix || []).filter(r => mxFilter === 'ALL' || r.status.toLowerCase().includes(mxFilter.toLowerCase()));
+  }
+
+  function mxRender() {
+    const f = mxGetFiltered();
+    document.getElementById('mxCountBadge').textContent = `${(state.matrix || []).length} Listings`;
+    document.getElementById('mxTableBody').innerHTML = f.length ? f.map(r => {
+      const psf = r.sqft ? '$' + Math.round(r.price / r.sqft) : '-';
+      return `<tr><td>${r.mls}</td><td>${r.address}</td><td>${r.status}</td><td>$${r.price.toLocaleString()}</td><td>${r.beds} / ${r.baths}</td><td>${r.sqft.toLocaleString()}</td><td>${psf}</td><td>${r.dom}</td></tr>`;
+    }).join('') : '<tr><td colspan="8" style="color:var(--text-muted)">No Matrix comps loaded yet. Upload a CSV or click Load Sample Houston Comps.</td></tr>';
+
+    const avgP = f.length ? Math.round(f.reduce((a, b) => a + b.price, 0) / f.length) : 0;
+    const ws = f.filter(r => r.sqft > 0);
+    const avgPsf = ws.length ? Math.round(ws.reduce((a, b) => a + (b.price / b.sqft), 0) / ws.length) : 0;
+    const avgDom = f.length ? Math.round(f.reduce((a, b) => a + b.dom, 0) / f.length) : 0;
+    document.getElementById('mxKpiCount').textContent = f.length;
+    document.getElementById('mxKpiAvgPrice').textContent = '$' + avgP.toLocaleString();
+    document.getElementById('mxKpiAvgPsf').textContent = '$' + avgPsf;
+    document.getElementById('mxKpiAvgDom').textContent = avgDom;
+  }
+
+  function mxExportCsv() {
+    const f = mxGetFiltered();
+    if (!f.length) return showToast('No rows to export');
+    const csv = ['MLS,Address,Status,Price,Beds,Baths,SqFt,DOM']
+      .concat(f.map(r => `${r.mls},"${r.address}",${r.status},${r.price},${r.beds},${r.baths},${r.sqft},${r.dom}`))
+      .join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'matrix-comps-filtered.csv'; a.click();
+  }
+
+  function mxGenSpeedBar() {
+    const prof = getProfile();
+    const a = document.getElementById('mxSbArea').value.trim();
+    const s = document.getElementById('mxSbStatus').value;
+    const mn = Math.round((Number(document.getElementById('mxSbMin').value)||0)/1000);
+    const mx = Math.round((Number(document.getElementById('mxSbMax').value)||0)/1000);
+    const bd = document.getElementById('mxSbBeds').value;
+    const ba = document.getElementById('mxSbBaths').value;
+    const sc = s === 'Active' ? 'ACT' : s === 'Pending' ? 'PND,OP' : 'SLD';
+    document.getElementById('mxSbOut').textContent =
+      `Speed Bar Shorthand:\n${sc} RES ${a} $${mn}-${mx} ${bd}+bd ${ba}+ba\n\nOneHome Auto-Email Intro:\nHi! I set up your personalized OneHome portal for ${a} (${s}, $${mn}k–$${mx}k, ${bd}+ bd / ${ba}+ ba). You'll get real-time alerts the moment a match hits the MLS — save your favorites and I'll line up showings.\n— ${prof.name} | ${prof.brokerage}`;
+  }
+
   function openModal(id) {
     if (id === 'apiModal') {
       document.getElementById('cfgApiKey').value = state.apiKey || '';
@@ -978,7 +1168,7 @@
     renderCallScript();
     renderGuidance();
     closeModal('profileModal');
-    showToast('Reset to Default Wilson (@tapinwithjames)');
+    showToast('Reset to Default');
   }
   function copyInviteLink() {
     const p = {
@@ -1258,6 +1448,7 @@ Respond with:
     document.getElementById('mileageTableBody').innerHTML = state.mileage.length
       ? state.mileage.map((m, i) => `<tr><td>${m.date}</td><td>${m.note}</td><td>${m.miles}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="delMileage(${i})">Remove</button></td></tr>`).join('')
       : '<tr><td colspan="4" style="color:var(--text-muted)">No mileage logged yet.</td></tr>';
+    mxRender();
   }
 
   function addLead() {
