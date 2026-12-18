@@ -302,7 +302,7 @@
     }
 
   </style>
-</head>
+<\/head>
 <body>
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
 
@@ -1473,13 +1473,13 @@
     th, td { border-bottom: 1px solid #cbd5e1; padding: 8px; text-align: left; }
     .page-header { border-bottom: 2px solid #d4af37; padding-bottom: 10px; margin-bottom: 16px; }
   </style>
-</head>
+<\/head>
 <body>
   <div style="font-size:12px;font-weight:700;color:#b45309;margin-bottom:8px;">DEAN &amp; CO. REALTY — We Build Legacies</div>
   ${clone.innerHTML}
   <div style="margin-top:24px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:11px;color:#64748b;">Equal Housing Opportunity • Generated from Dean &amp; Co. Realty Back Office</div>
-</body>
-</html>`);
+<\/body>
+<\/html>`);
     w.document.close();
     w.focus();
     setTimeout(() => { w.print(); }, 250);
@@ -1608,62 +1608,7 @@
   renderTrecGates();
   renderConcept();
 
-  function renderAllConcepts() {
-    const container = document.getElementById('allConceptsContainer');
-    if (!container) return;
-    const q = (document.getElementById('conceptSearch')?.value || '').trim().toLowerCase();
-    const entries = [
-      ['buydown', '1. 2-1 Rate Buydown vs. Price Reduction'],
-      ['mud-vs-rate', '2. MUD Tax vs. Interest Rate (Monthly Payment Impact)'],
-      ['seller-credits', '3. Seller Concessions / Closing Cost Credits'],
-      ['option-period', '4. Texas Option Period & Earnest Money'],
-      ['appraisal-gap', '5. Appraisal Gap & Reconsideration of Value (ROV)'],
-      ['hoa-transfer', '6. HOA Transfer Fees, Resale Certs & Special Assessments'],
-      ['dom-drops', '7. DOM (Days on Market) & Price-Drop Leverage'],
-      ['cash-flow', '8. Investor Math: Cap Rate, Cash-on-Cash & 1% Rule']
-    ].filter(([key, title]) => {
-      if (!q) return true;
-      const d = CONCEPTS[key];
-      return (title + ' ' + d.summary + ' ' + d.buyer + ' ' + d.seller + ' ' + d.investor + ' ' + d.pitch).toLowerCase().includes(q);
-    });
 
-    if (!entries.length) {
-      container.innerHTML = '<div class="card"><p style="color:var(--text-muted);font-size:13px">No topics match your search. Clear the filter to view all 8 concepts.</p></div>';
-      return;
-    }
-
-    container.innerHTML = entries.map(([key, title]) => {
-      const d = CONCEPTS[key];
-      const boxId = 'cpitch-' + key;
-      return `
-        <div class="card gold-edge" style="break-inside:avoid">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-            <h3 style="margin:0;font-size:16px;color:var(--gold-light)">${title}</h3>
-            <button type="button" class="btn btn-gold btn-sm no-print" onclick="copyText('${boxId}')">Copy Pitch</button>
-          </div>
-          <p style="font-size:13.5px;line-height:1.6;color:#f8fafc;margin-bottom:12px">${d.summary}</p>
-          <div class="grid grid-3" style="margin-bottom:12px">
-            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px">
-              <div class="card-title" style="color:var(--emerald-light);margin-bottom:6px">For the Buyer</div>
-              <p style="font-size:12.5px;line-height:1.55;color:#cbd5e1;margin:0">${d.buyer}</p>
-            </div>
-            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px">
-              <div class="card-title" style="color:var(--gold-light);margin-bottom:6px">For the Seller</div>
-              <p style="font-size:12.5px;line-height:1.55;color:#cbd5e1;margin:0">${d.seller}</p>
-            </div>
-            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:12px">
-              <div class="card-title" style="color:#a7f3d0;margin-bottom:6px">For the Investor</div>
-              <p style="font-size:12.5px;line-height:1.55;color:#cbd5e1;margin:0">${d.investor}</p>
-            </div>
-          </div>
-          <div class="card-title" style="margin-bottom:4px">Ready-to-Use Pitch / Objection Rebuttal</div>
-          <div class="script-box" id="${boxId}" style="border-left-color:var(--gold);margin:0">${d.pitch}</div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  renderAllConcepts();
 
 
   applyProfileBranding();
@@ -2100,6 +2045,7 @@ Respond with:
   renderGuidance();
   runMath();
   runBuydown();
+  renderConcept();
 </script>
 </body>
 </html>
