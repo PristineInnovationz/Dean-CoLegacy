@@ -328,6 +328,8 @@
       <button type="button" class="nav-btn" data-view="news" onclick="switchView('news')">📰 HAR &amp; U.S. News Hub</button>
       <button type="button" class="nav-btn" data-view="matrix" onclick="switchView('matrix')">📥 Matrix CSV &amp; CMA</button>
       <button type="button" class="nav-btn" data-view="crm" onclick="switchView('crm')">🎯 CRM &amp; Speed-to-Lead</button>
+      <button type="button" class="nav-btn" data-view="campaigns" onclick="switchView('campaigns')">🔁 Smart Campaigns &amp; Tasks</button>
+      <button type="button" class="nav-btn" data-view="recruit" onclick="switchView('recruit')">📈 Recruiting &amp; Cap Tracker</button>
       <button type="button" class="nav-btn" data-view="pipeline" onclick="switchView('pipeline')">📋 Pipeline &amp; TREC Dates</button>
       <button type="button" class="nav-btn" data-view="math" onclick="switchView('math')">🧮 Deal Math &amp; CMA</button>
       <button type="button" class="nav-btn" data-view="studio" onclick="switchView('studio')">🎬 Social &amp; Scripts Vault</button>
@@ -340,6 +342,7 @@
       <input type="file" id="importBackupFile" accept=".json" style="display:none" onchange="importFullBackup(event)" />
       <button type="button" class="foot-btn" onclick="openModal('apiModal')">🔑 API Settings</button>
       <button type="button" class="foot-btn" onclick="printActiveView()">🖨 Print / PDF</button>
+      <button type="button" class="foot-btn full" onclick="openModal('supabaseModal')">☁️ Cloud Sync</button>
       <button type="button" class="foot-btn full" onclick="openModal('deployModal')">🚀 GitHub Deploy</button>
     </div>
   </aside>
@@ -442,7 +445,10 @@
             <h1 class="page-title">📥 Matrix CSV &amp; CMA Engine</h1>
             <p class="page-sub">Upload or paste HAR / Matrix CSV exports, filter comps, calculate $/SqFt &amp; DOM, and generate Speed Bar queries.</p>
           </div>
-          <span class="badge gold" id="mxCountBadge">0 Listings</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn btn-primary btn-sm no-print" onclick="printActiveView()">🖨 Print CMA Presentation (PDF)</button>
+            <span class="badge gold" id="mxCountBadge">0 Listings</span>
+          </div>
         </div>
 
         <div class="card" style="margin-bottom:16px">
@@ -734,12 +740,31 @@
               <select id="leadTier"><option value="A">A — Hot (30d)</option><option value="B">B — Nurture (60-90d)</option><option value="C">C — Long-term</option><option value="D">D — Past</option></select>
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="addLead()">+ Add Lead</button>
+          <div class="grid grid-2">
+            <div class="field"><label>Lead Source (ROI Tracking)</label>
+              <select id="leadSource">
+                <option>HAR / Matrix</option>
+                <option>Open House</option>
+                <option>Social Reels / Video</option>
+                <option>SOI / Past Client</option>
+                <option>Referral</option>
+                <option>Cold Call</option>
+                <option>Online Portal</option>
+              </select>
+            </div>
+            <div class="field"><label>Initial Note / History</label>
+              <input class="input" id="leadNote" placeholder="e.g., Pre-approved $380k, prefers Katy/Richmond" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" onclick="addLead()">+ Add Lead</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportLeadsCsv()">⬇ Export CRM CSV</button>
+          </div>
         </div>
         <div class="card">
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Name</th><th>Contact</th><th>Type</th><th>Tier</th><th>Action</th></tr></thead>
+              <thead><tr><th>Name</th><th>Contact</th><th>Type / Source</th><th>Tier</th><th>Notes / History</th><th>Action</th></tr></thead>
               <tbody id="leadsTableBody"></tbody>
             </table>
           </div>
@@ -1197,6 +1222,99 @@
             <button type="button" class="btn btn-danger btn-sm" onclick="clearInterviewNotes()">Clear</button>
           </div>
           <div id="interviewSavedStatus" style="font-size:11px;color:var(--text-muted);margin-top:8px;">Notes save automatically in your browser.</div>
+        </div>
+      </section>
+
+
+      <!-- 14. SMART CAMPAIGNS & DAILY TASKS (BOLDTRAIL STYLE) -->
+      <section class="view" id="view-campaigns">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">🔁 Smart Campaigns &amp; Daily Tasks</h1>
+            <p class="page-sub">Multi-step Buyer, Seller, Investor &amp; Post-Close drip playbooks plus your personal daily task checklist.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm no-print" onclick="printActiveView()">🖨 Print / Save PDF</button>
+        </div>
+
+        <div class="card gold-edge" style="margin-bottom:16px">
+          <div class="card-title">Daily Action Tasks</div>
+          <div class="grid grid-3" style="margin-bottom:10px">
+            <div class="field" style="margin:0"><input class="input" id="btTaskText" placeholder="e.g., Follow up with Marcus on 2-1 buydown" /></div>
+            <div class="field" style="margin:0"><input type="date" class="input" id="btTaskDue" /></div>
+            <div class="field" style="margin:0"><button type="button" class="btn btn-primary btn-sm" onclick="btAddTask()">+ Add Task</button></div>
+          </div>
+          <div id="btTasksList"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">Buyer 30-Day Speed-to-Lead Drip Sequence</div>
+          <div class="guide-step"><strong>Day 1 (Call + Text):</strong> “Hey [Name], this is [Agent] with Dean &amp; Co. Realty — just sent over homes matching your criteria. Are you looking to move in 30–60 days or just browsing?”</div>
+          <div class="guide-step"><strong>Day 3 (Value Email):</strong> Send 3 active listings + 1 seller-credit / 2-1 buydown payment breakdown in their target zip.</div>
+          <div class="guide-step"><strong>Day 7 (Check-In Text):</strong> “Quick check-in — want me to adjust your OneHome search criteria or pull a few low-MUD options?”</div>
+          <div class="guide-step"><strong>Day 14 (Market Pulse):</strong> Share one recent price drop or HAR update relevant to their budget.</div>
+          <div class="guide-step"><strong>Day 30 (Low-Pressure Pivot):</strong> “Still looking to buy in [Area] this year, or did your timeline shift?”</div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title">Seller Nurture Sequence</div>
+            <div class="guide-step"><strong>Day 1:</strong> Send quick Neighborhood Equity Snapshot (avg DOM + price/sqft).</div>
+            <div class="guide-step"><strong>Day 7:</strong> Share a 2-minute breakdown of Seller-Paid Credits vs. Price Cuts.</div>
+            <div class="guide-step"><strong>Day 21:</strong> Check-in call offering a no-obligation Seller Net Sheet.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Post-Close &amp; Referral Drip</div>
+            <div class="guide-step"><strong>Day 7 Post-Close:</strong> Check-in text + remind to apply for Texas Homestead Exemption (after Jan 1).</div>
+            <div class="guide-step"><strong>Day 30:</strong> Ask for a Google review while the closing win is fresh.</div>
+            <div class="guide-step"><strong>6 Months:</strong> Send a quick home value / equity check-in email.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. RECRUITING & COMMISSION CAP TRACKER (BACKOFFICE LITE) -->
+      <section class="view" id="view-recruit">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">📈 Recruiting &amp; Commission Cap Tracker</h1>
+            <p class="page-sub">Track annual GCI cap progress, commission split estimates, and prospective agents for Dean &amp; Co. Realty.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm no-print" onclick="printActiveView()">🖨 Print / Save PDF</button>
+        </div>
+
+        <div class="card gold-edge" style="margin-bottom:16px">
+          <div class="card-title">Annual Brokerage Cap Progress</div>
+          <div class="grid grid-3">
+            <div class="field"><label>Annual Cap Target ($)</label><input type="number" class="input" id="capTarget" value="16000" oninput="btRenderCap()" /></div>
+            <div class="field"><label>Cap Paid YTD ($)</label><input type="number" class="input" id="capPaid" value="0" oninput="btRenderCap()" /></div>
+            <div class="field"><label>Total GCI YTD ($)</label><input type="number" class="input" id="capGci" value="0" oninput="btRenderCap()" /></div>
+          </div>
+          <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:999px;height:18px;overflow:hidden;margin:8px 0;">
+            <div id="capBarFill" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#d4af37);transition:width 0.3s;"></div>
+          </div>
+          <div id="capStatusText" style="font-size:13px;color:var(--gold-light);font-weight:700;">0% toward annual cap</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Recruiting Pipeline (Prospective Agents)</div>
+          <div class="grid grid-3" style="margin-bottom:10px">
+            <div class="field"><label>Agent Name</label><input class="input" id="recName" placeholder="Full Name" /></div>
+            <div class="field"><label>Current Brokerage / Notes</label><input class="input" id="recBroker" placeholder="Brokerage, phone, or notes" /></div>
+            <div class="field"><label>Stage</label>
+              <select id="recStage">
+                <option>Prospect</option>
+                <option>Coffee / Meeting Set</option>
+                <option>Offer Sent</option>
+                <option>Joined Dean &amp; Co.</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="btAddRecruit()" style="margin-bottom:12px">+ Add Recruit</button>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Agent Name</th><th>Brokerage / Notes</th><th>Stage</th><th>Action</th></tr></thead>
+              <tbody id="recTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -1884,7 +2002,107 @@
         state.profile = Object.assign({}, defaultProfile, incoming.profile || {});
         if (!Array.isArray(state.matrix)) state.matrix = [];
         saveState();
-        applyProfileBranding();
+      
+  // ===== BOLDTRAIL-STYLE TASKS, CAP TRACKER, RECRUITING & CRM CSV =====
+  function exportLeadsCsv() {
+    if (!state.leads.length) return showToast('No leads to export');
+    const csv = ['Name,Contact,Type,Tier,Source,Notes']
+      .concat(state.leads.map(l => `"${(l.name||'').replace(/"/g,'""')}","${(l.contact||'').replace(/"/g,'""')}",${l.type||''},${l.tier||''},"${(l.source||'').replace(/"/g,'""')}","${(l.note||'').replace(/"/g,'""')}"`))
+      .join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'dean-co-crm-leads.csv';
+    a.click();
+    showToast('CRM CSV exported');
+  }
+
+  function btAddTask() {
+    const text = (document.getElementById('btTaskText')?.value || '').trim();
+    if (!text) return showToast('Enter a task');
+    if (!Array.isArray(state.btTasks)) state.btTasks = [];
+    state.btTasks.unshift({ text, due: document.getElementById('btTaskDue')?.value || '', done: false });
+    document.getElementById('btTaskText').value = '';
+    saveState(); btRenderTasks(); showToast('Task added');
+  }
+  function btToggleTask(i) {
+    state.btTasks[i].done = !state.btTasks[i].done;
+    saveState(); btRenderTasks();
+  }
+  function btDelTask(i) {
+    state.btTasks.splice(i, 1);
+    saveState(); btRenderTasks();
+  }
+  function btRenderTasks() {
+    const el = document.getElementById('btTasksList');
+    if (!el) return;
+    const list = Array.isArray(state.btTasks) ? state.btTasks : [];
+    if (!list.length) {
+      el.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted)">No daily tasks yet. Add follow-ups above.</div>';
+      return;
+    }
+    el.innerHTML = list.map((t, i) => `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;margin-bottom:6px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;flex:1;margin:0">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="btToggleTask(${i})" style="width:15px;height:15px" />
+          <span style="${t.done ? 'text-decoration:line-through;color:var(--text-muted)' : ''}">${t.text} ${t.due ? '<span style="font-size:11px;color:var(--gold-light)">('+t.due+')</span>' : ''}</span>
+        </label>
+        <button type="button" class="btn btn-danger btn-sm" style="padding:4px 8px;font-size:11px" onclick="btDelTask(${i})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function btRenderCap() {
+    const target = Number(document.getElementById('capTarget')?.value) || 16000;
+    const paid = Number(document.getElementById('capPaid')?.value) || 0;
+    const gci = Number(document.getElementById('capGci')?.value) || 0;
+    state.capData = { target, paid, gci };
+    saveState();
+    const pct = Math.min(100, Math.round((paid / Math.max(1, target)) * 100));
+    const fill = document.getElementById('capBarFill');
+    const txt = document.getElementById('capStatusText');
+    if (fill) fill.style.width = pct + '%';
+    if (txt) txt.textContent = `${pct}% toward annual cap ($${paid.toLocaleString()} / $${target.toLocaleString()}) • YTD GCI: $${gci.toLocaleString()}`;
+  }
+  function btLoadCap() {
+    if (state.capData) {
+      if (document.getElementById('capTarget')) document.getElementById('capTarget').value = state.capData.target || 16000;
+      if (document.getElementById('capPaid')) document.getElementById('capPaid').value = state.capData.paid || 0;
+      if (document.getElementById('capGci')) document.getElementById('capGci').value = state.capData.gci || 0;
+    }
+    btRenderCap();
+  }
+
+  function btAddRecruit() {
+    const name = (document.getElementById('recName')?.value || '').trim();
+    if (!name) return showToast('Enter recruit name');
+    if (!Array.isArray(state.recruits)) state.recruits = [];
+    state.recruits.unshift({
+      name,
+      broker: (document.getElementById('recBroker')?.value || '').trim(),
+      stage: document.getElementById('recStage')?.value || 'Prospect'
+    });
+    document.getElementById('recName').value = '';
+    document.getElementById('recBroker').value = '';
+    saveState(); btRenderRecruits(); showToast('Recruit added');
+  }
+  function btDelRecruit(i) {
+    state.recruits.splice(i, 1);
+    saveState(); btRenderRecruits();
+  }
+  function btRenderRecruits() {
+    const el = document.getElementById('recTableBody');
+    if (!el) return;
+    const list = Array.isArray(state.recruits) ? state.recruits : [];
+    el.innerHTML = list.length
+      ? list.map((r, i) => `<tr><td><strong>${r.name}</strong></td><td>${r.broker || '—'}</td><td><span class="badge gold">${r.stage}</span></td><td><button type="button" class="btn btn-danger btn-sm" onclick="btDelRecruit(${i})">Remove</button></td></tr>`).join('')
+      : '<tr><td colspan="4" style="color:var(--text-muted)">No recruits added yet.</td></tr>';
+  }
+
+  btRenderTasks();
+  btLoadCap();
+  btRenderRecruits();
+
+  applyProfileBranding();
         renderAll();
         renderCallScript();
         renderGuidance();
@@ -2204,8 +2422,8 @@ Respond with:
       `<tr><td><strong>${z.zip}</strong></td><td>${z.area}</td><td>${z.median}</td><td>${z.dom}</td><td>${z.supply}</td><td>${z.drops}</td></tr>`
     ).join('');
     document.getElementById('leadsTableBody').innerHTML = state.leads.length
-      ? state.leads.map((l, i) => `<tr><td><strong>${l.name}</strong></td><td>${l.contact}</td><td>${l.type}</td><td><span class="badge gold">${l.tier}</span></td><td><button type="button" class="btn btn-danger btn-sm" onclick="delLead(${i})">Remove</button></td></tr>`).join('')
-      : '<tr><td colspan="5" style="color:var(--text-muted)">No leads added yet.</td></tr>';
+      ? state.leads.map((l, i) => `<tr><td><strong>${l.name}</strong></td><td>${l.contact}</td><td>${l.type}<br/><span style="font-size:11px;color:var(--text-muted)">${l.source || 'Direct'}</span></td><td><span class="badge gold">${l.tier}</span></td><td style="font-size:12px;color:#cbd5e1;max-width:200px">${l.note || '—'}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="delLead(${i})">Remove</button></td></tr>`).join('')
+      : '<tr><td colspan="6" style="color:var(--text-muted)">No leads added yet.</td></tr>';
     document.getElementById('dealsTableBody').innerHTML = state.deals.length
       ? state.deals.map((d, i) => `<tr><td><strong>${d.name}</strong></td><td>$${Number(d.price).toLocaleString()}</td><td><span class="badge">${d.stage}</span></td><td><button type="button" class="btn btn-danger btn-sm" onclick="delDeal(${i})">Remove</button></td></tr>`).join('')
       : '<tr><td colspan="4" style="color:var(--text-muted)">No deals tracked yet.</td></tr>';
@@ -2222,10 +2440,13 @@ Respond with:
       name,
       contact: document.getElementById('leadContact').value.trim(),
       type: document.getElementById('leadType').value,
-      tier: document.getElementById('leadTier').value
+      tier: document.getElementById('leadTier').value,
+      source: document.getElementById('leadSource')?.value || 'Direct',
+      note: document.getElementById('leadNote')?.value.trim() || ''
     });
     document.getElementById('leadName').value = '';
     document.getElementById('leadContact').value = '';
+    if (document.getElementById('leadNote')) document.getElementById('leadNote').value = '';
     saveState(); renderAll(); showToast('Lead added');
   }
   function delLead(i) { state.leads.splice(i, 1); saveState(); renderAll(); }
@@ -2355,5 +2576,172 @@ Respond with:
   runBuydown();
   renderConcept();
 </script>
+
+  <!-- SUPABASE CLOUD SYNC MODAL (STEP 2) -->
+  <div class="modal-backdrop" id="supabaseModal">
+    <div class="modal">
+      <h3>☁️ Cloud Sync (Supabase)</h3>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">
+        Connect Dean &amp; Co. Realty Back Office to your Supabase project for multi-agent logins, TC/Broker audits, and cloud backup. Offline <code>localStorage</code> remains active as a fallback.
+      </p>
+      <div class="field"><label>Supabase Project URL</label><input class="input" id="sbUrl" placeholder="https://xxxx.supabase.co" /></div>
+      <div class="field"><label>Supabase Publishable / Anon Key</label><input class="input" id="sbAnonKey" placeholder="sb_publishable_... or anon key" /></div>
+      <div class="grid grid-2">
+        <div class="field"><label>Agent / Staff Email</label><input class="input" id="sbEmail" placeholder="agent@deanandcorealty.com" /></div>
+        <div class="field"><label>Password</label><input type="password" class="input" id="sbPassword" placeholder="••••••••" /></div>
+      </div>
+      <div id="sbStatusLine" style="font-size:12px;color:var(--gold-light);margin-bottom:10px;">Status: Offline (localStorage only)</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('supabaseModal')">Close</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="sbSignIn()">Sign In &amp; Pull</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="sbPushAll()">⬆ Push to Cloud</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="sbSignOut()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Supabase JS v2 SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SB_CFG_KEY = 'deanco_supabase_cfg_v1';
+    let sbClient = null;
+    let sbUser = null;
+
+    function getSbConfig() {
+      try { return JSON.parse(localStorage.getItem(SB_CFG_KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function setSbStatus(msg) {
+      const el = document.getElementById('sbStatusLine');
+      if (el) el.textContent = 'Status: ' + msg;
+    }
+    function initSbClient() {
+      const cfg = getSbConfig();
+      if (document.getElementById('sbUrl')) document.getElementById('sbUrl').value = cfg.url || '';
+      if (document.getElementById('sbAnonKey')) document.getElementById('sbAnonKey').value = cfg.anonKey || '';
+      if (!cfg.url || !cfg.anonKey || !window.supabase) return null;
+      sbClient = window.supabase.createClient(cfg.url, cfg.anonKey);
+      sbClient.auth.getSession().then(({ data }) => {
+        if (data && data.session) {
+          sbUser = data.session.user;
+          setSbStatus('Connected as ' + sbUser.email);
+        }
+      });
+      return sbClient;
+    }
+
+    async function sbSignIn() {
+      const url = (document.getElementById('sbUrl')?.value || '').trim();
+      const anonKey = (document.getElementById('sbAnonKey')?.value || '').trim();
+      const email = (document.getElementById('sbEmail')?.value || '').trim();
+      const password = (document.getElementById('sbPassword')?.value || '').trim();
+      if (!url || !anonKey || !email || !password) return showToast('Enter Supabase URL, key, email, and password');
+      localStorage.setItem(SB_CFG_KEY, JSON.stringify({ url, anonKey }));
+      const client = initSbClient();
+      if (!client) return showToast('Supabase SDK not loaded');
+      setSbStatus('Signing in...');
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (error) { setSbStatus('Sign-in failed'); return showToast(error.message); }
+      sbUser = data.user;
+      setSbStatus('Connected as ' + sbUser.email);
+      showToast('Signed in to Supabase');
+      await sbPullAll();
+    }
+
+    async function sbSignOut() {
+      if (sbClient) await sbClient.auth.signOut();
+      sbUser = null;
+      setSbStatus('Signed out (localStorage only)');
+      showToast('Signed out of cloud sync');
+    }
+
+    async function sbPushAll() {
+      if (!sbClient || !sbUser) return showToast('Sign in to Supabase first');
+      setSbStatus('Pushing leads, deals & tasks...');
+      const uid = sbUser.id;
+
+      if (Array.isArray(state.leads) && state.leads.length) {
+        const rows = state.leads.map(l => ({
+          owner_id: uid,
+          name: l.name,
+          contact: l.contact || '',
+          lead_type: ['Buyer','Seller','Investor'].includes(l.type) ? l.type : 'Buyer',
+          tier: ['A','B','C','D'].includes(l.tier) ? l.tier : 'B',
+          source: l.source || 'Direct',
+          notes: l.note || ''
+        }));
+        await sbClient.from('leads').insert(rows);
+      }
+
+      if (Array.isArray(state.deals) && state.deals.length) {
+        const rows = state.deals.map(d => ({
+          agent_id: uid,
+          property_client: d.name,
+          price: Number(d.price) || 0,
+          stage: d.stage || 'Prospect'
+        }));
+        await sbClient.from('deals').insert(rows);
+      }
+
+      if (Array.isArray(state.btTasks) && state.btTasks.length) {
+        const rows = state.btTasks.map(t => ({
+          owner_id: uid,
+          title: t.text,
+          due_date: t.due || null,
+          done: !!t.done
+        }));
+        await sbClient.from('tasks').insert(rows);
+      }
+
+      setSbStatus('Synced to cloud at ' + new Date().toLocaleTimeString());
+      showToast('Pushed workspace data to Supabase');
+    }
+
+    async function sbPullAll() {
+      if (!sbClient || !sbUser) return showToast('Sign in to Supabase first');
+      setSbStatus('Pulling cloud records...');
+      const [{ data: leads }, { data: deals }, { data: tasks }, { data: profile }] = await Promise.all([
+        sbClient.from('leads').select('*').order('created_at', { ascending: false }),
+        sbClient.from('deals').select('*').order('created_at', { ascending: false }),
+        sbClient.from('tasks').select('*').order('created_at', { ascending: false }),
+        sbClient.from('profiles').select('*').eq('id', sbUser.id).single()
+      ]);
+
+      if (Array.isArray(leads) && leads.length) {
+        state.leads = leads.map(r => ({
+          name: r.name, contact: r.contact || '', type: r.lead_type || 'Buyer',
+          tier: r.tier || 'B', source: r.source || 'Direct', note: r.notes || ''
+        }));
+      }
+      if (Array.isArray(deals) && deals.length) {
+        state.deals = deals.map(r => ({
+          name: r.property_client, price: Number(r.price) || 0, stage: r.stage || 'Prospect'
+        }));
+      }
+      if (Array.isArray(tasks) && tasks.length) {
+        state.btTasks = tasks.map(r => ({
+          text: r.title, due: r.due_date || '', done: !!r.done
+        }));
+      }
+      if (profile) {
+        state.profile = Object.assign({}, defaultProfile, state.profile, {
+          name: profile.full_name || state.profile.name,
+          brand: profile.brand || state.profile.brand,
+          license: profile.trec_license || state.profile.license,
+          area: profile.service_area || state.profile.area,
+          brokerage: profile.brokerage || state.profile.brokerage
+        });
+      }
+      saveState();
+      applyProfileBranding();
+      renderAll();
+      btRenderTasks();
+      setSbStatus('Pulled cloud data for ' + sbUser.email);
+      showToast('Cloud data synced');
+    }
+
+    window.addEventListener('DOMContentLoaded', initSbClient);
+  </script>
+
 </body>
 </html>
