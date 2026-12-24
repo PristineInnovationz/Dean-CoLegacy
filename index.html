@@ -1765,45 +1765,14 @@
 
   // ===== PRINT / SAVE PDF =====
   function printActiveView() {
-    const active = document.querySelector('.view.active');
-    if (!active) { window.print(); return; }
-    const clone = active.cloneNode(true);
-    clone.querySelectorAll('.no-print, button, select, input, textarea').forEach(el => {
-      if (el.tagName === 'BUTTON' || el.classList.contains('no-print')) el.remove();
-    });
-    const w = window.open('', '_blank', 'width=900,height=700');
-    if (!w) {
+    // Call window.print() directly so it works reliably on iOS Safari, Android Chrome, PWAs, and popup-blocked desktop browsers.
+    // The @media print stylesheet automatically formats the active view as a clean white-paper PDF.
+    try {
+      window.focus();
       window.print();
-      return;
+    } catch (e) {
+      showToast('Use your browser Share / Print menu to save as PDF');
     }
-    w.document.write(`<!DOCTYPE html>
-<html>
-<head>
-  <title>Dean &amp; Co. Realty — Print / PDF</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #fff; padding: 28px; line-height: 1.5; }
-    h1, h2, h3 { color: #0f172a; margin-top: 0; }
-    .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 14px; background: #f8fafc; break-inside: avoid; }
-    .card-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin-bottom: 6px; }
-    .script-box { background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid #d4af37; border-radius: 8px; padding: 12px; white-space: pre-wrap; }
-    .grid { display: grid; gap: 12px; }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; background: #e2e8f0; color: #0f172a; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { border-bottom: 1px solid #cbd5e1; padding: 8px; text-align: left; }
-    .page-header { border-bottom: 2px solid #d4af37; padding-bottom: 10px; margin-bottom: 16px; }
-  </style>
-<\/head>
-<body>
-  <div style="font-size:12px;font-weight:700;color:#b45309;margin-bottom:8px;">DEAN &amp; CO. REALTY — We Build Legacies</div>
-  ${clone.innerHTML}
-  <div style="margin-top:24px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:11px;color:#64748b;">Equal Housing Opportunity • Generated from Dean &amp; Co. Realty Back Office</div>
-<\/body>
-<\/html>`);
-    w.document.close();
-    w.focus();
-    setTimeout(() => { w.print(); }, 250);
   }
 
   // ===== TREC COMPLIANCE & STAGE-GATING CHECKLIST =====
