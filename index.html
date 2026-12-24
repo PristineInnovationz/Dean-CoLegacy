@@ -3503,7 +3503,7 @@ Respond with:
         (st.leads || []).forEach((l, i) => lines.push(`${i+1}. ${l.name} | ${l.contact||''} | ${l.type||''} (${l.tier||''}) ${l.note||''}`));
       } else if (kind === 'mileage') {
         let tot = 0;
-        (st.mileage || []).forEach((m, i) => { tot += Number(m.miles||0); lines.push(`${i+1}. ${m.date||''}} — ${m.purpose||''} (${Number(m.miles||0).toFixed(1)} mi)`); });
+        (st.mileage || []).forEach((m, i) => { tot += Number(m.miles||0); lines.push(`${i+1}. ${m.date||''} — ${m.purpose||''} (${Number(m.miles||0).toFixed(1)} mi)`); });
         lines.push('', `Total: ${tot.toFixed(1)} mi`);
       } else if (kind === 'compliance') {
         document.querySelectorAll('#view-compliance input[type="checkbox"]').forEach(cb => {
