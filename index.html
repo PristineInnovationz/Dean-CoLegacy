@@ -306,32 +306,23 @@
 <body>
   <!-- Intro Splash Screen -->
   <div id="legacyIntroOverlay" onclick="dismissLegacyIntro()" role="dialog" aria-label="Dean and Co. Realty Welcome">
-    <div class="li-frame">
+    <div class="li-stage" onclick="event.stopPropagation(); dismissLegacyIntro();">
+      <span class="li-corner li-tl"></span>
+      <span class="li-corner li-tr"></span>
+      <span class="li-corner li-bl"></span>
+      <span class="li-corner li-br"></span>
       <div class="li-logo-wrap">
         <img src="./deanco-icon.png" alt="Dean &amp; Co. Realty" class="li-logo" onerror="this.style.display='none'" />
       </div>
       <div class="li-brand">Dean &amp; Co. Realty</div>
       <div class="li-slogan">We Build Legacies</div>
       <div class="li-rule"></div>
-      <div class="li-sub">Executive Back Office &bull; Houston, TX</div>
+      <div class="li-sub">Executive Command &bull; Houston, Texas</div>
       <div class="li-progress"><div class="li-progress-bar"></div></div>
       <button type="button" class="li-enter-btn" onclick="event.stopPropagation(); dismissLegacyIntro();">Enter Back Office</button>
     </div>
   </div>
 
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
-
-<div class="app-shell">
-  <!-- Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <div class="brand-box">
-      <img src="./deanco-icon.png" alt="TIWJ Icon" class="brand-icon" id="sidebarIcon" />
-      <div>
-        <div class="brand-title" id="sbBrandTitle">Dean &amp; Co. Realty</div>
-        <div class="brand-sub" id="sbRoleTag">Brokerage Back Office</div>
-        <div class="brand-broker" id="sbAgentLine">Your Name • Agent / Broker</div>
-      </div>
-    </div>
     <nav class="nav-list" id="navList">
       <button type="button" class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">🏠 Executive Dashboard</button>
       <button type="button" class="nav-btn" data-view="scripts" onclick="switchView('scripts')">📞 Call Scripts Generator</button>
@@ -3010,16 +3001,19 @@ Respond with:
   <script>
     function dismissLegacyIntro() {
       const el = document.getElementById('legacyIntroOverlay');
+      document.body.classList.add('app-revealed');
       if (!el || el.classList.contains('is-hidden')) return;
       el.classList.add('is-hidden');
       setTimeout(() => {
         if (el.parentNode) el.style.display = 'none';
-      }, 750);
+      }, 800);
     }
-    // Auto-enter smoothly after progress bar finishes (2.5s), or tap anywhere to enter immediately
     window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(dismissLegacyIntro, 2500);
+      // Auto-transition from intro straight into the main command screen
+      setTimeout(dismissLegacyIntro, 2400);
     });
+    // Safety fallback so the main app is never stuck behind the intro
+    setTimeout(dismissLegacyIntro, 3200);
   </script>
 
 </body>
