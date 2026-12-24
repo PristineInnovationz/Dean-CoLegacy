@@ -274,11 +274,11 @@
       z-index: 1;
       display: flex;
       min-height: 100vh;
-      opacity: 0;
-      transform: translateY(10px);
+      opacity: 1;
+      
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    body.app-ready .app-shell { opacity: 1; transform: translateY(0); }
+    body.app-ready .app-shell { opacity: 1;  }
 
     /* Sidebar */
     .sidebar {
@@ -913,7 +913,7 @@
   <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand"><div class="brand-mark" style="overflow:hidden;padding:0;background:none;"><img src="./deanco-icon.png" alt="Dean &amp; Co. Realty" style="width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="brand-mark-inner" style="display:none;">D&amp;C</div></div><div><div class="brand-title">DEAN &amp; CO.</div><div class="brand-sub">We Build Legacies</div></div></div>
+      <div class="sidebar-brand"><div class="brand-mark"><div class="brand-mark-inner">D&amp;C</div></div><div><div class="brand-title">DEAN &amp; CO.</div><div class="brand-sub">We Build Legacies</div></div></div>
       <nav class="nav-scroll">
         <div class="nav-group-label">Command</div>
         <button type="button" class="nav-item active" data-view="dashboard" onclick="switchView('dashboard', this)"><span class="nav-ico">◈</span><span>Dashboard</span></button>
@@ -2750,22 +2750,16 @@
 
   function applyProfileBranding() {
     const p = getProfile();
-    document.title = `${p.brand} — ${p.brokerage} Back Office v7`;
-    document.getElementById('sbBrandTitle').textContent = p.brand;
-    document.getElementById('sbAgentLine').textContent = `${p.name} • ${p.brokerage}`;
-    document.getElementById('tbBrandTitle').textContent = p.brand;
-    document.getElementById('tbBroker').textContent = p.brokerage;
-    document.getElementById('dashSubLine').textContent = `${p.name}${p.handle ? ' (' + p.handle + ')' : ''} • ${p.role} • Sponsored by ${p.brokerage}`;
-    document.getElementById('scriptsAgentBadge').textContent = p.name;
-    const bannerEl = document.getElementById('bannerAgentName');
-    if (bannerEl) bannerEl.textContent = `${p.name} (${p.role})`;
-    document.getElementById('callArea').value = p.area;
-    const licPart = p.license ? ` • TREC #${p.license}` : '';
-    const contactPart = [p.phone, p.email].filter(Boolean).join(' • ');
-    document.getElementById('brokerFooter').innerHTML =
-      `${p.brand} • ${p.name}, ${p.role}${licPart}${contactPart ? ' • ' + contactPart : ''} • Sponsored by <strong>${p.brokerage}</strong> • Equal Housing Opportunity`;
-    document.getElementById('script1').textContent =
-      `"Buying, selling, or investing? Tap in with me, ${p.name} of ${p.brokerage}, and let your home vision come to life!"`;
+    document.title = `${p.brand} — ${p.brokerage}`;
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setTxt('sbBrandTitle', p.brand);
+    setTxt('sbAgentLine', `${p.name} • ${p.brokerage}`);
+    setTxt('tbBrandTitle', p.brand);
+    setTxt('tbBroker', p.brokerage);
+    setTxt('dashSubLine', `${p.name}${p.handle ? ' (' + p.handle + ')' : ''} • ${p.role} • Sponsored by ${p.brokerage}`);
+    setTxt('scriptsAgentBadge', p.name);
+    setTxt('bannerAgentName', `${p.name} (${p.role})`);
+    setTxt('brokerFooter', `${p.brokerage} • ${p.name} • Licensed Texas Real Estate Agent • Equal Housing Opportunity`);
   }
 
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -3149,13 +3143,13 @@ Respond with:
     });
   }
 
-  applyProfileBranding();
-  renderAll();
-  renderCallScript();
-  renderGuidance();
-  runMath();
-  runBuydown();
-  renderConcept();
+  try { applyProfileBranding(); } catch (e) { console.warn('applyProfileBranding:', e); }
+  try { renderAll(); } catch (e) { console.warn('renderAll:', e); }
+  try { renderCallScript(); } catch (e) { console.warn('renderCallScript:', e); }
+  try { renderGuidance(); } catch (e) { console.warn('renderGuidance:', e); }
+  try { runMath(); } catch (e) { console.warn('runMath:', e); }
+  try { runBuydown(); } catch (e) { console.warn('runBuydown:', e); }
+  try { renderConcept(); } catch (e) { console.warn('renderConcept:', e); }
 
 
     const SB_CFG_KEY = 'deanco_supabase_cfg_v1';
@@ -3545,5 +3539,27 @@ Respond with:
       }
     }
   </script>
+
+  <script>
+    (function bootGuard() {
+      function reveal() {
+        document.body.classList.add('app-ready');
+        const shell = document.querySelector('.app-shell');
+        if (shell) { shell.style.opacity = '1'; shell.style.transform = 'none'; }
+        const splash = document.getElementById('introSplash');
+        if (splash) {
+          splash.classList.add('hidden');
+          setTimeout(() => { splash.style.display = 'none'; }, 350);
+        }
+        const activeView = document.querySelector('.view.active');
+        const dash = document.getElementById('view-dashboard');
+        if (!activeView && dash) dash.classList.add('active');
+      }
+      window.addEventListener('error', reveal);
+      window.addEventListener('unhandledrejection', reveal);
+      setTimeout(reveal, 2400);
+    })();
+  </script>
+
 </body>
 </html>
