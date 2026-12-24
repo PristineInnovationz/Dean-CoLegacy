@@ -1,9 +1,58 @@
 {
-  "updated": "Dec 18, 2026",
-  "rate30": 7.15,
+  "updated": "Dec 24, 2026",
+  "rate30": 7.21,
+  "rate15": 6.59,
+  "ratePrev": 7.15,
+  "rateYoY": 6.18,
   "harMedian": 312500,
+  "harAvg": 401865,
   "harSupply": 5.3,
+  "harDom": 61,
+  "harActive": 38497,
+  "harSold": 5517,
+  "harPending": 5845,
+  "harTownMedian": 199000,
+  "harTownSupply": 9.3,
   "usSales": "3.49M",
   "usMedian": 409400,
-  "notes": "Weekly: Freddie Mac 30-Yr Fixed (every Thursday). Monthly: HAR MLS & NAR Existing-Home Sales."
+  "usSupply": 5.2,
+  "usDom": 39,
+  "submarkets": [
+    {
+      "area": "Houston (Citywide)",
+      "median": 312500,
+      "supply": 5.3,
+      "dom": 61,
+      "note": "Single-family Nov 2026 HAR MLS; 6,453 total property sales (-13.1% YoY)"
+    },
+    {
+      "area": "Sugar Land",
+      "median": 442450,
+      "supply": 5.2,
+      "dom": 22,
+      "note": "Faster absorption despite ~5.2 months inventory"
+    },
+    {
+      "area": "Cypress",
+      "median": 437500,
+      "supply": 4.4,
+      "dom": 33,
+      "note": "Tighter supply; moderate timeline"
+    },
+    {
+      "area": "Pearland",
+      "median": 369000,
+      "supply": 4.9,
+      "dom": 31,
+      "note": "Strong South corridor benchmark"
+    },
+    {
+      "area": "Katy",
+      "median": 339495,
+      "supply": 5.0,
+      "dom": 34,
+      "note": "Active new-construction competition"
+    }
+  ],
+  "notes": "Freddie Mac PMMS (Dec 24, 2026): 30-Yr 7.21%, 15-Yr 6.59%. HAR MLS (Nov 2026): Single-family median $312,500 (-3.8% YoY), 5.3 mos supply, 61 DOM. NAR (Nov 2026): 3.49M annual pace, $409,400 median."
 }

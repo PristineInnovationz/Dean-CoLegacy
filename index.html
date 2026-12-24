@@ -405,7 +405,9 @@
         <button type="button" class="nav-btn" data-view="guidance" onclick="go('guidance')"><span class="nav-ico">⛨</span><span>TREC Guidance</span></button>
 
         <div class="nav-group">Scripts &amp; AI Ops</div>
-        <button type="button" class="nav-btn" data-view="scripts" onclick="go('scripts')"><span class="nav-ico">☎</span><span>Call Scripts</span></button>
+        <button type="button" class="nav-btn" data-view="scripts" onclick="go('scripts')"><span class="nav-ico">☎</span><span>Call &amp; Objection Lab</span></button>
+        <button type="button" class="nav-btn" data-view="social" onclick="go('social')"><span class="nav-ico">✦</span><span>Social Media Gen</span></button>
+        <button type="button" class="nav-btn" data-view="mudPlaybook" onclick="go('mudPlaybook')"><span class="nav-ico">⛨</span><span>Rates &amp; MUD Playbook</span></button>
         <button type="button" class="nav-btn" data-view="ai-ops" onclick="go('ai-ops')"><span class="nav-ico">⚡</span><span>AI Ops</span></button>
         <button type="button" class="nav-btn" data-view="campaigns" onclick="go('campaigns')"><span class="nav-ico">⚑</span><span>Campaigns</span></button>
         <button type="button" class="nav-btn" data-view="studio" onclick="go('studio')"><span class="nav-ico">▣</span><span>Media Studio</span></button>
@@ -643,12 +645,208 @@
           </div>
         </section>
 
-        <!-- 9. CALL SCRIPTS -->
+        <!-- 9. CALL SCRIPT, OBJECTION & REBUTTAL GENERATOR -->
         <section class="view" id="view-scripts">
           <div class="page-head">
-            <div><div class="eyebrow">Conversion Playbook</div><h1 class="page-title">Call &amp; Text Scripts</h1><p class="page-sub">Tap copy on any script to paste straight into Messages.</p></div>
+            <div>
+              <div class="eyebrow">Conversion Lab</div>
+              <h1 class="page-title">Call Scripts, Objections &amp; Rebuttals</h1>
+              <p class="page-sub">Generate tailored scripts for every Texas real estate situation, plus instant 4-step objection handling.</p>
+            </div>
           </div>
-          <div class="grid grid-2" id="scriptsGrid"></div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title"><span>1. Situation Call Script Generator</span></div>
+            <div class="grid grid-4">
+              <div class="field">
+                <label>Situation</label>
+                <select class="input" id="csSituation" onchange="genCallScript()">
+                  <option value="buyer_new">New Buyer Inquiry (Online/Reel)</option>
+                  <option value="buyer_open">Open House Follow-Up</option>
+                  <option value="seller_expired">Expired Listing</option>
+                  <option value="seller_fsbo">For Sale By Owner (FSBO)</option>
+                  <option value="seller_circle">Circle Prospecting / Just Sold</option>
+                  <option value="investor_off">Investor / Cash-Flow Outreach</option>
+                  <option value="sphere">Sphere / Past Client Check-In</option>
+                  <option value="lease">Tenant / Lease-to-Buy</option>
+                  <option value="mud_call">MUD Tax / Rate Reality Check Call</option>
+                </select>
+              </div>
+              <div class="field"><label>Lead Name</label><input class="input" id="csLead" value="Jordan" oninput="genCallScript()" /></div>
+              <div class="field"><label>Area / Neighborhood</label><input class="input" id="csArea" value="Richmond / Aliana" oninput="genCallScript()" /></div>
+              <div class="field">
+                <label>Tone</label>
+                <select class="input" id="csTone" onchange="genCallScript()">
+                  <option value="consultative">Consultative &amp; Warm</option>
+                  <option value="direct">Direct &amp; Confident</option>
+                  <option value="luxury">Executive / Luxury</option>
+                </select>
+              </div>
+            </div>
+            <textarea class="input" id="csOutput" rows="7" style="font-size:13px;line-height:1.55;"></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyEl('csOutput','Call script copied!')">Copy Script</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genCallScript()">Regenerate</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>2. Objection &amp; Rebuttal Generator</span><span class="badge">Listen → Acknowledge → Clarify → Reframe</span></div>
+            <div class="grid grid-2" style="margin-bottom:12px;">
+              <div class="field">
+                <label>Pick Objection</label>
+                <select class="input" id="objSelect" onchange="genRebuttal()">
+                  <option value="has_agent">“I already have an agent.”</option>
+                  <option value="not_selling">“I’m not selling right now.”</option>
+                  <option value="fsbo">“I want to sell it myself (FSBO).”</option>
+                  <option value="commission">“Your commission is too high.”</option>
+                  <option value="wait_rates">“We’re waiting for interest rates to drop.”</option>
+                  <option value="online_est">“Zillow / online estimate says it’s worth more.”</option>
+                  <option value="just_looking">“We’re just looking.”</option>
+                  <option value="send_email">“Just send me an email / info.”</option>
+                  <option value="buyer_rep">“Why do I have to sign a buyer agreement?”</option>
+                  <option value="mud_high">“The MUD tax in this neighborhood is too high.”</option>
+                  <option value="dnc">“Take me off your list.”</option>
+                </select>
+              </div>
+              <div class="field"><label>What They Really Mean</label><div id="objMeaning" class="row-card" style="margin:0;min-height:38px;font-size:12.5px;color:var(--text-2);"></div></div>
+            </div>
+            <textarea class="input" id="objOutput" rows="5" style="font-size:13px;line-height:1.55;"></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyEl('objOutput','Rebuttal copied!')">Copy Rebuttal</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9B. SOCIAL MEDIA GENERATOR -->
+        <section class="view" id="view-social">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Content Engine &bull; Tap In With James</div>
+              <h1 class="page-title">Social Media Post &amp; Reel Generator</h1>
+              <p class="page-sub">Generate Fair Housing–safe captions, Reel hooks, hashtags, and CTAs for Instagram, TikTok, Facebook, and LinkedIn.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title"><span>Post Builder</span></div>
+            <div class="grid grid-4">
+              <div class="field">
+                <label>Post Type</label>
+                <select class="input" id="smType" onchange="genSocial()">
+                  <option value="just_listed">Just Listed / Property Spotlight</option>
+                  <option value="rate_edu">Interest Rate &amp; Buydown Education</option>
+                  <option value="mud_edu">Texas MUD Tax Explained</option>
+                  <option value="buyer_tip">Buyer Mistake / Pro Tip</option>
+                  <option value="seller_tip">Seller Equity &amp; Prep Tip</option>
+                  <option value="investor_deal">Investor Cash-Flow Breakdown</option>
+                  <option value="open_house">Open House Invite</option>
+                  <option value="brand_reel">Personal Brand / Tap In With James</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Platform</label>
+                <select class="input" id="smPlat" onchange="genSocial()">
+                  <option value="instagram">Instagram / Reels</option>
+                  <option value="tiktok">TikTok / Shorts</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="linkedin">LinkedIn</option>
+                </select>
+              </div>
+              <div class="field"><label>Area / Address</label><input class="input" id="smArea" value="Richmond, TX" oninput="genSocial()" /></div>
+              <div class="field"><label>Key Detail / Price / Stat</label><input class="input" id="smDetail" value="4 bed • $395,000 • 2-1 buydown available" oninput="genSocial()" /></div>
+            </div>
+            <div class="grid grid-2">
+              <div class="field"><label>Video Hook (First 3 Seconds)</label><input class="input" id="smHook" /></div>
+              <div class="field"><label>What To Show On Screen</label><input class="input" id="smVisual" /></div>
+            </div>
+            <div class="field"><label>Caption + CTA + Hashtags</label><textarea class="input" id="smCaption" rows="7" style="font-size:13px;line-height:1.55;"></textarea></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smCaption','Caption copied!')">Copy Caption</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smHook','Hook copied!')">Copy Hook</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocial()">Regenerate</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Fair Housing &amp; TREC Quick Check</span></div>
+            <p style="font-size:12.5px;color:var(--text-2);line-height:1.55;">
+              Describe the <strong>property, numbers, amenities, and process</strong> — never describe who "should" live in a neighborhood. Include your brokerage name (<strong>Dean &amp; Co. Realty</strong>) and keep TREC advertising rules in mind before hitting publish.
+            </p>
+          </div>
+        </section>
+
+        <!-- 9C. INTEREST RATES, MUD TAX & REALTOR WATCH-OUT PLAYBOOK -->
+        <section class="view" id="view-mudPlaybook">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Texas Advisory Intelligence</div>
+              <h1 class="page-title">Rates, MUD Tax &amp; What To Watch For</h1>
+              <p class="page-sub">Exact marketing angles for Buyers, Sellers, and Investors — plus Texas compliance watch-outs.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-title"><span>For Buyers</span><span class="badge">Affordability</span></div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>Interest Rate Angle</strong>
+                <span style="font-size:12.5px;color:var(--text-2);">Market <em>monthly payment</em>, not headline rate. Pair seller credits with a <strong>2-1 temporary buydown</strong> or permanent rate buydown so buyers compare today’s payment vs. waiting.</span>
+              </div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>MUD Tax Angle</strong>
+                <span style="font-size:12.5px;color:var(--text-2);">Two homes at the same price can have very different PITI payments. Show full tax rate (county + school + <strong>MUD</strong>) upfront so newer master-planned amenities feel transparent, never like a surprise.</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" style="margin-top:8px;width:100%;" onclick="copyPlaybook('buyer')">Copy Buyer Pitch</button>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>For Sellers</span><span class="badge">Net Equity</span></div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>Interest Rate Angle</strong>
+                <span style="font-size:12.5px;color:var(--text-2);">Explain that offering a <strong>seller-paid rate buydown</strong> often costs less than a steep price cut and expands the buyer pool by lowering monthly payments.</span>
+              </div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>MUD Tax Angle</strong>
+                <span style="font-size:12.5px;color:var(--text-2);">Highlight maturing MUD infrastructure (pools, parks, drainage, roads) and declining debt over time as value drivers — while prepping the signed <strong>MUD Notice</strong> before going live.</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" style="margin-top:8px;width:100%;" onclick="copyPlaybook('seller')">Copy Seller Pitch</button>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>For Investors</span><span class="badge">Cash Flow</span></div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>Interest Rate Angle</strong>
+                <span style="font-size:12.5px;color:var(--text-2);">Underwrite on actual DSCR, cap rate, and cash-on-cash at today’s rate — never count on a future refi to save a bad deal. Verify Texas <strong>usury limits</strong> on seller-financed or wrap notes.</span>
+              </div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>MUD Tax Angle</strong>
+                <span style="font-size:12.5px;color:var(--text-2);">High MUD taxes directly compress net rental cash flow. Always model the exact total tax rate (not prior owner’s capped/homestead bill) before submitting an offer.</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" style="margin-top:8px;width:100%;" onclick="copyPlaybook('investor')">Copy Investor Pitch</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>What The Realtor MUST Look Out For (Texas Compliance &amp; Risk)</span><span class="badge badge-hot">Must Check</span></div>
+            <div class="grid grid-2">
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>1. MUD Notice Timing (Texas Water Code § 49.4521)</strong>
+                <span style="font-size:12.5px;color:var(--text-2);">The seller must deliver the signed MUD Notice <strong>before contract execution</strong> (or attach it at execution) and both buyer and seller must sign and date it. Late or missing delivery can give the buyer termination rights or damages. Pull the current copy from the MUD website, county records, or district office.</span>
+              </div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>2. Homestead Exemption Tax Reset</strong>
+                <span style="font-size:12.5px;color:var(--text-2);">Never quote the seller’s current tax bill as the buyer’s future payment. Once a property changes hands (especially for investors or buyers without the prior owner’s cap/exemption), the tax bill can jump significantly.</span>
+              </div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>3. Seller-Financing &amp; Usury Limits</strong>
+                <span style="font-size:12.5px;color:var(--text-2);">In Texas, the Constitution caps most interest rates at <strong>10%/yr</strong> unless a Finance Code exception applies (e.g., certain business/commercial loans over $250k). Always involve a Texas real estate attorney for owner-financed notes and wraps.</span>
+              </div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>4. Full PITI + HOA + MUD Transparency</strong>
+                <span style="font-size:12.5px;color:var(--text-2);">Always double-check whether a master-planned community carries a MUD, PID, LID, or separate HOA transfer/capital fees so buyers don’t get blindsided at loan underwriting or closing.</span>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- 10. AI OPS -->
@@ -690,21 +888,67 @@
           <div class="card" id="studioList"></div>
         </section>
 
-        <!-- 13. MARKET DATA -->
+        <!-- 13. HAR & REAL ESTATE INTEL COMMAND -->
         <section class="view" id="view-market">
           <div class="page-head">
-            <div><div class="eyebrow">Market Snapshot</div><h1 class="page-title">Market Data</h1><p class="page-sub">Loaded from <code>data/market-data.json</code> (editable locally).</p></div>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="loadMarketFile()">Refresh JSON</button>
+            <div>
+              <div class="eyebrow">Live Intel Desk &bull; Updated Dec 24, 2026</div>
+              <h1 class="page-title">HAR &amp; Market Intel</h1>
+              <p class="page-sub">Greater Houston HAR MLS, Freddie Mac mortgage rates, NAR national benchmarks, and quick-launch realtor links.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyMarketBrief()">Copy Market Brief</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="loadMarketFile()">Refresh JSON</button>
+            </div>
           </div>
+
           <div class="grid grid-4" style="margin-bottom:16px;">
-            <div class="card"><div class="kpi-label">30-Yr Fixed</div><div class="kpi-val" id="mkRate">7.15%</div></div>
-            <div class="card"><div class="kpi-label">HAR Median</div><div class="kpi-val" id="mkHar">$312,500</div></div>
-            <div class="card"><div class="kpi-label">Months Supply</div><div class="kpi-val" id="mkSup">5.3</div></div>
-            <div class="card"><div class="kpi-label">US Median</div><div class="kpi-val" id="mkUs">$409,400</div></div>
+            <div class="card"><div class="kpi-label">30-Yr Fixed (Freddie Mac)</div><div class="kpi-val" id="mkRate">7.21%</div><div class="kpi-meta" id="mkRateMeta">Up from 7.15% last wk &bull; 15-Yr: 6.59%</div></div>
+            <div class="card"><div class="kpi-label">HAR Single-Family Median</div><div class="kpi-val" id="mkHar">$312,500</div><div class="kpi-meta">Avg: $401,865 &bull; -3.8% YoY</div></div>
+            <div class="card"><div class="kpi-label">HAR Months Supply</div><div class="kpi-val" id="mkSup">5.3</div><div class="kpi-meta">61 avg DOM &bull; 38,497 active SFH</div></div>
+            <div class="card"><div class="kpi-label">NAR US Median</div><div class="kpi-val" id="mkUs">$409,400</div><div class="kpi-meta">3.49M annual pace &bull; 5.2 mos supply</div></div>
           </div>
-          <div class="card">
-            <div class="card-title"><span>Notes</span><span class="badge" id="mkUpd">Dec 18, 2026</span></div>
-            <p id="mkNotes" style="font-size:13px;color:var(--text-2);line-height:1.5;">Weekly: Freddie Mac 30-Yr Fixed. Monthly: HAR MLS &amp; NAR Existing-Home Sales.</p>
+
+          <div class="grid grid-2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-title"><span>HAR Price-Tier Velocity (Nov 2026 YoY)</span><span class="badge">MLS</span></div>
+              <div class="row-card"><span>$1 – $99,999 (109 sales)</span><span class="badge badge-ok">+22.5%</span></div>
+              <div class="row-card"><span>$100,000 – $149,999 (165 sales)</span><span class="badge badge-ok">+13.0%</span></div>
+              <div class="row-card"><span>$150,000 – $249,999 (1,232 sales)</span><span class="badge">-0.6%</span></div>
+              <div class="row-card"><span>$250,000 – $499,999 (2,980 sales)</span><span class="badge badge-hot">-16.3%</span></div>
+              <div class="row-card"><span>$500,000 – $999,999 (797 sales)</span><span class="badge badge-hot">-21.0%</span></div>
+              <div class="row-card"><span>$1M+ Luxury (233 sales)</span><span class="badge badge-hot">-22.6%</span></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>Townhome / Condo &amp; Quick Links</span><span class="badge">Resources</span></div>
+              <div class="row-card"><span>Townhome / Condo Median</span><strong>$199,000 (-13.5% YoY)</strong></div>
+              <div class="row-card"><span>Townhome / Condo Supply</span><strong>9.3 mos &bull; 63 DOM</strong></div>
+              <div class="row-card"><span>Total HAR Property Sales</span><strong>6,453 (-13.1% YoY &bull; $2.5B vol)</strong></div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+                <a class="btn btn-ghost btn-sm" href="https://www.har.com/content/department/mls" target="_blank" rel="noopener">HAR MLS Report ↗</a>
+                <a class="btn btn-ghost btn-sm" href="https://myhome.freddiemac.com/buying/mortgage-rates" target="_blank" rel="noopener">Freddie Mac Rates ↗</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.nar.realtor/research-and-statistics" target="_blank" rel="noopener">NAR Data ↗</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.trec.texas.gov/" target="_blank" rel="noopener">TREC Portal ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title"><span>Greater Houston Submarket Benchmarks</span><span class="badge" id="mkUpd">Dec 24, 2026</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Submarket</th><th>Median Price</th><th>Months Supply</th><th>Median / Avg DOM</th><th>Context</th></tr></thead>
+                <tbody id="submarketBody">
+                  <tr><td><strong>Houston (Citywide)</strong></td><td>$312,500</td><td>5.3</td><td>61 avg</td><td style="color:var(--text-2);">HAR MLS Nov 2026 single-family</td></tr>
+                  <tr><td><strong>Sugar Land</strong></td><td>$442,450</td><td>5.2</td><td>22 med</td><td style="color:var(--text-2);">Faster absorption vs. citywide</td></tr>
+                  <tr><td><strong>Cypress</strong></td><td>$437,500</td><td>4.4</td><td>33 med</td><td style="color:var(--text-2);">Tighter inventory, steady DOM</td></tr>
+                  <tr><td><strong>Pearland</strong></td><td>$369,000</td><td>—</td><td>—</td><td style="color:var(--text-2);">HAR fall 2026 benchmark</td></tr>
+                  <tr><td><strong>Katy</strong></td><td>$339,495</td><td>—</td><td>—</td><td style="color:var(--text-2);">Strong new-build competition</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p id="mkNotes" style="font-size:12px;color:var(--text-dim);margin-top:12px;line-height:1.5;">Weekly: Freddie Mac 30-Yr Fixed (Thursdays). Monthly: HAR MLS &amp; NAR Existing-Home Sales.</p>
           </div>
         </section>
 
@@ -812,7 +1056,7 @@
     const TITLES = {
       dashboard: 'Dashboard', crm: 'CRM & Leads', pipeline: 'Deals Pipeline', recruit: 'Recruiting & Cap',
       matrix: 'Matrix Comps', math: 'Math & CDA', interview: 'Client Interview', guidance: 'TREC Guidance',
-      scripts: 'Call Scripts', 'ai-ops': 'AI Ops', campaigns: 'Campaigns', studio: 'Media Studio',
+      scripts: 'Call & Objection Lab', social: 'Social Media Gen', mudPlaybook: 'Rates & MUD Playbook', 'ai-ops': 'AI Ops', campaigns: 'Campaigns', studio: 'Media Studio',
       market: 'Market Data', news: 'News & Alerts', ops: 'Brokerage Ops', concepts: 'Concepts', exportHub: 'Export & Import Hub'
     };
     const COMP_DEFAULT = [
@@ -1175,10 +1419,7 @@
       renderCap(); renderRecruits(); renderComps(); renderComp(); renderCamps(); renderNews(); renderStudio();
     }
 
-    // Static cards
-    document.getElementById('scriptsGrid').innerHTML = SCRIPTS.map((s, i) =>
-      `<div class="card"><div class="card-title"><span>${s.t}</span></div><textarea class="input" id="scr${i}" rows="4" readonly>${s.b}</textarea><button class="btn btn-gold btn-sm" style="margin-top:8px;" onclick="copyEl('scr${i}','Script copied!')">Copy Script</button></div>`
-    ).join('');
+    // Dynamic Call Script, Objection & Social generators initialized below
     document.getElementById('conceptsGrid').innerHTML = CONCEPTS.map((c, i) =>
       `<div class="card"><div class="card-title"><span>${c.t}</span></div><textarea class="input" id="cnc${i}" rows="5" readonly>${c.b}</textarea><button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="copyEl('cnc${i}','Pitch copied!')">Copy Pitch</button></div>`
     ).join('');
@@ -1191,6 +1432,148 @@
     document.getElementById('capGoal').value = state.capGoal;
     document.getElementById('capPaid').value = state.capPaid;
     loadIv(); calcCda(); calcMtg(); calcTrec(); renderAll(); loadMarketFile();
+
+    // ===== CALL SCRIPT, OBJECTION & REBUTTAL GENERATOR =====
+    function genCallScript() {
+      const sit = document.getElementById('csSituation').value;
+      const name = (document.getElementById('csLead').value || 'there').trim();
+      const area = (document.getElementById('csArea').value || 'the Houston / Richmond area').trim();
+      const tone = document.getElementById('csTone').value;
+      const opener = tone === 'direct'
+        ? `Hey ${name}, James Wilson with Dean & Co. Realty — I'll keep this under 60 seconds.`
+        : tone === 'luxury'
+          ? `Good afternoon ${name}, this is James Wilson with Dean & Co. Realty. I'm reaching out privately regarding ${area}.`
+          : `Hey ${name}, this is James Wilson with Dean & Co. Realty! Hope your week is going great.`;
+      const body = {
+        buyer_new: `${opener} I saw you were checking out homes around ${area}. Are you planning to move in the next 3–6 months, or just exploring neighborhoods and numbers right now?\n\n[If exploring] Totally smart. Before touring, I send buyers a quick payment breakdown including total tax/MUD rates and current builder credits so there are zero surprises. Want me to text that over?`,
+        buyer_open: `${opener} Thanks for stopping by our open house near ${area}! What stood out most to you — the layout, the location, or the yard?\n\nIf you'd like, I can pull 2–3 similar homes (including any with seller-paid rate buydowns) and send them over tonight.`,
+        seller_expired: `${opener} I noticed your home in ${area} recently came off the market, and I'm sorry it didn't sell the way you planned. Honest question: looking back, do you feel it came down to pricing, marketing reach, or timing?\n\nI'm not calling to bash your last agent — I just put together a clean relaunch game plan and seller-paid buydown option that buyers respond to right now. Worth a 10-minute look?`,
+        seller_fsbo: `${opener} I saw you're selling your home in ${area} yourself — respect for taking that on. Two quick questions: what's your plan to get serious exposure beyond online portals, and are you open to cooperating with a buyer's agent if I bring a pre-approved client?\n\nAlso, if you want a blank Texas seller's checklist (including the MUD Notice rules so you stay protected), happy to text it over free.`,
+        seller_circle: `${opener} We're seeing real movement right now around ${area}, and a lot of homeowners haven't seen an updated market value in the last 12 months. Not asking you to list — just curious if you'd like a free, neighborhood-specific value snapshot sent to your email or text?`,
+        investor_off: `${opener} I work with buyers and investors tracking cash flow in ${area}. Right now we're running deals strictly on actual total tax rates (including MUD), realistic rents, and today's financing — no fluff. Are you actively looking to add another door this quarter?`,
+        sphere: `${opener} Just checking in! No sales pitch — if you or anyone in your circle is thinking about buying, selling, or checking their home's equity in ${area} this year, I'm always here to run clean numbers.`,
+        lease: `${opener} Quick question for you: if we could compare what you're paying in rent right now near ${area} against owning with seller-paid closing credits or a 2-1 rate buydown, would you be open to seeing those side-by-side numbers?`,
+        mud_call: `${opener} A lot of buyers looking in ${area} focus only on sticker price, then get hit with a higher payment because of MUD and property taxes. Before we write an offer, let's walk through the full PITI + MUD + HOA breakdown together so your monthly budget is locked tight.`
+      };
+      document.getElementById('csOutput').value = body[sit] || '';
+    }
+
+    function genRebuttal() {
+      const k = document.getElementById('objSelect').value;
+      const map = {
+        has_agent: { m: 'Polite brush-off or genuine loyalty — test engagement.', r: '“That’s great — you should definitely stay loyal to someone who’s working hard for you. Quick question: are they actively marketing properties/off-market leads to you, or just sending automated MLS alerts? If you ever want a second opinion on numbers, you’ve got my contact.”' },
+        not_selling: { m: 'They aren’t ready to list, but usually curious about equity.', r: '“Totally understand — I’m not asking you to sell. Quick question: when was the last time you saw a real market value for your home? Most owners around here are surprised where prices landed this year. Want me to send a quick snapshot?”' },
+        fsbo: { m: 'Trying to save commission — don’t argue, provide clarity.', r: '“Smart, FSBO works for some sellers. Two quick questions: what’s your marketing plan beyond a yard sign and online portals, and do you have your Texas disclosures and MUD Notice ready? If it ever gets overwhelming, keep my number handy.”' },
+        commission: { m: 'Doesn’t yet see the value tied to net proceeds.', r: '“Fair question — fees are negotiable, so let me show you exactly what I do to protect your equity and negotiate repairs, credits, and timelines. What matters more to you: your final net payout or how fast and smoothly it closes?”' },
+        wait_rates: { m: 'Fear of overpaying monthly or buying at the wrong time.', r: '“A lot of buyers feel that way. Would it help to see today’s payment with a seller-paid 2-1 buydown next to a lower rate later? That way you can compare real numbers instead of guessing.”' },
+        online_est: { m: 'Anchored to an algorithm that hasn’t walked the property.', r: '“Online estimates can’t see upgrades, condition, or street-level comps inside your home. Let me walk through it and show you the three closest sales an appraiser will actually use.”' },
+        just_looking: { m: 'Early-stage browser who doesn’t want pressure.', r: '“Perfect — that’s where almost everyone starts. Would it help if I sent you a custom list of homes matching your budget (with estimated total tax/MUD rates) so you can browse on your own time?”' },
+        send_email: { m: 'Usually a polite exit — isolate one useful question.', r: '“Happy to send that over. So it’s actually useful and not a generic brochure, what’s the one thing you most want to know about your home or neighborhood right now?”' },
+        buyer_rep: { m: 'Concerned about being locked in without clarity.', r: '“Great question. Written buyer agreements spell out exactly what I do for you and how I’m compensated — and every term is negotiable before you sign. Let’s read through it together so you’re 100% comfortable.”' },
+        mud_high: { m: 'Worried about monthly payment vs. value received.', r: '“I’m glad you caught that — most buyers miss it. Let’s compare the full monthly payment (P&I + MUD + HOA) against a non-MUD resale nearby that might need a new roof or HVAC. Then you can see the true total cost.”' },
+        dnc: { m: 'Federally protected Do Not Call request — STOP IMMEDIATELY.', r: '“Absolutely. I’m placing you on our internal Do Not Call list right now, and you won’t hear from us again. Sorry for the interruption, and have a great day.”\n[ACTION: Document request & scrub from all campaigns within 24 hours.]' }
+      };
+      const item = map[k];
+      document.getElementById('objMeaning').textContent = item.m;
+      document.getElementById('objOutput').value = item.r;
+    }
+
+    // ===== SOCIAL MEDIA GENERATOR =====
+    function genSocial() {
+      const t = document.getElementById('smType').value;
+      const plat = document.getElementById('smPlat').value;
+      const area = (document.getElementById('smArea').value || 'Richmond, TX').trim();
+      const det = (document.getElementById('smDetail').value || '4 bed • $395,000').trim();
+      const tagMap = {
+        instagram: '#HoustonRealEstate #RichmondTX #TapInWithJames #DeanAndCoRealty #WeBuildLegacies',
+        tiktok: '#HoustonHomes #TexasRealEstate #FirstTimeBuyer #TapInWithJames',
+        facebook: '#HoustonTX #TexasRealtor #DeanAndCoRealty #RealEstateTips',
+        linkedin: '#TexasRealEstate #HoustonMarket #RealEstateAdvisory #DeanAndCoRealty'
+      };
+      const presets = {
+        just_listed: {
+          h: `“You need to see what ${det} gets you in ${area} right now...”`,
+          v: `Quick 3-second curb appeal pan → bright kitchen island → covered patio.`,
+          c: `Just hit the market in ${area}! 🏡\n\nHighlights: ${det}\nClean layout, strong location, and ready for private tours.\n\nWant the full photo gallery, total tax/MUD rate breakdown, and payment estimate? Comment "TOUR" or DM me directly.\n\nJames Wilson | Dean & Co. Realty\nWe Build Legacies.\n\n${tagMap[plat]}`
+        },
+        rate_edu: {
+          h: `“Stop waiting for rates to drop before running THIS number.”`,
+          v: `Split-screen whiteboard or phone screen showing 2-1 buydown monthly savings.`,
+          c: `Everyone talks about interest rates — almost nobody talks about how seller credits + a 2-1 buydown can lower your monthly payment TODAY.\n\nIn ${area} (${det}), negotiating smart credits often beats waiting on headlines.\n\nDM "NUMBERS" and I’ll run a side-by-side payment comparison for your budget.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
+        },
+        mud_edu: {
+          h: `“Why two $400K homes in ${area} can have a $400/mo payment gap.”`,
+          v: `Walk past a neighborhood pool/trail → overlay PITI + MUD graphic on screen.`,
+          c: `Texas MUD Tax Explained in 15 Seconds:\n\nMUD stands for Municipal Utility District — it helps fund water, sewer, roads, drainage, and amenities in developing communities around ${area}.\n\nAlways check the FULL tax rate (not just the home price!) before writing an offer.\n\nNeed a clear payment sheet before touring? Comment "MUD" and I’ll send it.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
+        },
+        buyer_tip: {
+          h: `“3 mistakes buyers in ${area} make before signing a contract.”`,
+          v: `Talking-head walking shot with clean captions popping up 1-2-3.`,
+          c: `Buying in ${area}? Watch out for these 3 costly surprises:\n1. Focusing on sticker price instead of full PITI + MUD + HOA.\n2. Using the seller’s homestead-exempt tax bill as your future payment.\n3. Skipping seller-paid closing credits or rate buydown negotiations.\n\nSave this post before your next showing & DM "BUYER" for my checklist.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
+        },
+        seller_tip: {
+          h: `“Before you cut your price by $15K in ${area}, try THIS first.”`,
+          v: `Simple text overlay comparing a $15K price cut vs. a buyer rate buydown credit.`,
+          c: `Sellers in ${area} — a strategic seller credit toward a buyer’s rate buydown often lowers their monthly payment FAR more than a price drop of the same amount.\n\nPlus, having your signed Texas disclosures and MUD Notice ready upfront keeps deals from falling apart during option period.\n\nThinking about listing? DM "EQUITY" for a custom net sheet.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
+        },
+        investor_deal: {
+          h: `“How I underwrite a rental in ${area} so it actually cash-flows.”`,
+          v: `B-roll of exterior + clean spreadsheet/calculator overlay.`,
+          c: `Investor reality check in ${area} (${det}):\n• Model the REAL un-exempted total tax rate (including MUD)\n• Underwrite on today’s rate — never gamble on a future refi\n• Double-check HOA rules and roof/HVAC age before option expires\n\nWant off-market or cash-flow deal sheets? DM "INVEST".\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
+        },
+        open_house: {
+          h: `“Come tour this home in ${area} with me this weekend!”`,
+          v: `Door-opening transition shot into the living room.`,
+          c: `OPEN HOUSE ALERT — ${area}!\n\n${det}\nCome walk the floor plan in person, grab a full payment/tax breakdown sheet, and ask any questions about buying or selling in Texas.\n\nDM "OPEN" for address & times.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
+        },
+        brand_reel: {
+          h: `“Real People. Real Property. Real Moves.”`,
+          v: `Cinematic b-roll in Houston/Richmond, sharp blazer/casual fit, confident pacing.`,
+          c: `Whether you’re buying your first home, moving up in ${area}, or building a rental portfolio, you deserve clear numbers — not hype.\n\nNo pressure. Just strategy, transparency, and execution.\n\nTap In With James | Dean & Co. Realty\nWe Build Legacies.\n\n${tagMap[plat]}`
+        }
+      };
+      const p = presets[t];
+      document.getElementById('smHook').value = p.h;
+      document.getElementById('smVisual').value = p.v;
+      document.getElementById('smCaption').value = p.c;
+    }
+
+    function copyPlaybook(who) {
+      const texts = {
+        buyer: 'BUYER ADVISORY — RATES & MUD TAX (Dean & Co. Realty)\n• We compare full monthly PITI (Principal, Interest, Property Taxes, MUD, Insurance, HOA) before touring.\n• Ask me about negotiating seller credits for a 2-1 rate buydown to lower your monthly payment right now.\n• Every Texas MUD property includes a signed MUD Notice so there are zero surprises at closing.',
+        seller: 'SELLER ADVISORY — RATES & MUD TAX (Dean & Co. Realty)\n• Offering a seller-paid rate buydown often attracts more buyers than a steep price cut.\n• Having your signed Texas MUD Notice ready before listing protects your contract timeline.\n• Let’s run a custom net sheet so you see exact take-home equity.',
+        investor: 'INVESTOR ADVISORY — RATES & MUD TAX (Dean & Co. Realty)\n• Underwrite strictly on the full un-exempted total tax rate (including MUD) — never the prior owner’s capped bill.\n• Run DSCR and cash flow at today’s rate without banking on a future refinance.\n• Always confirm Texas usury rules with an attorney on any owner-financed or wrap transaction.'
+      };
+      document.getElementById('summaryBox').value = texts[who] || '';
+      go('exportHub');
+      copyEl('summaryBox', 'Copied ' + who + ' pitch!');
+    }
+
+    genCallScript();
+    genRebuttal();
+    genSocial();
+
+
+    function copyMarketBrief() {
+      const rate = document.getElementById('mkRate')?.textContent || '7.21%';
+      const har = document.getElementById('mkHar')?.textContent || '$312,500';
+      const sup = document.getElementById('mkSup')?.textContent || '5.3';
+      const us = document.getElementById('mkUs')?.textContent || '$409,400';
+      const upd = document.getElementById('mkUpd')?.textContent || 'Dec 24, 2026';
+      const brief = [
+        `DEAN & CO. REALTY — HOUSTON MARKET INTEL (${upd})`,
+        `• Freddie Mac 30-Yr Fixed: ${rate} (15-Yr: 6.59%)`,
+        `• HAR Single-Family Median: ${har} | Supply: ${sup} mos | Avg DOM: 61`,
+        `• Townhome/Condo Median: $199,000 | Supply: 9.3 mos`,
+        `• NAR U.S. Median: ${us} | 3.49M annual sales pace`,
+        ``,
+        `Realtor Takeaway: Market monthly payments (2-1 buydown / seller credits) + full PITI/MUD transparency. Buyers have more choices and negotiation leverage.`
+      ].join('\n');
+      document.getElementById('summaryBox').value = brief;
+      go('exportHub');
+      copyEl('summaryBox', 'Market brief copied!');
+    }
+
   </script>
 </body>
 </html>
