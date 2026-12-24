@@ -344,7 +344,6 @@
       <button type="button" class="foot-btn" onclick="document.getElementById('importBackupFile').click()">📥 Restore JSON</button>
       <input type="file" id="importBackupFile" accept=".json" style="display:none" onchange="importFullBackup(event)" />
       <button type="button" class="foot-btn" onclick="openModal('apiModal')">🔑 API Settings</button>
-      <button type="button" class="foot-btn" onclick="printActiveView()">🖨 Print / PDF</button>
       <button type="button" class="foot-btn full" onclick="openModal('supabaseModal')">☁️ Cloud Sync</button>
       <button type="button" class="foot-btn full" onclick="openModal('deployModal')">🚀 GitHub Deploy</button>
     </div>
@@ -449,7 +448,6 @@
             <p class="page-sub">Upload or paste HAR / Matrix CSV exports, filter comps, calculate $/SqFt &amp; DOM, and generate Speed Bar queries.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <button type="button" class="btn btn-primary btn-sm no-print" onclick="printActiveView()">🖨 Print CMA Presentation (PDF)</button>
             <span class="badge gold" id="mxCountBadge">0 Listings</span>
           </div>
         </div>
@@ -800,7 +798,6 @@
             <div class="card-title" style="margin:0">TREC Compliance &amp; Stage-Gating Checklist</div>
             <div style="display:flex;gap:8px;align-items:center">
               <span class="badge gold" id="trecGateBadge">0% Complete</span>
-              <button type="button" class="btn btn-secondary btn-sm no-print" onclick="printActiveView()">🖨 Print / Save PDF</button>
             </div>
           </div>
           <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px">
@@ -1175,7 +1172,6 @@
             <h1 class="page-title">📝 Initial Client Interview</h1>
             <p class="page-sub">First cold-call discovery questions for Buyers, Sellers &amp; Investors — pure HTML, instant on-screen reference, no API key needed.</p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm no-print" onclick="printActiveView()">🖨 Print / Save PDF</button>
         </div>
 
         <div class="card gold-edge" style="margin-bottom:16px">
@@ -1236,7 +1232,6 @@
             <h1 class="page-title">🔁 Smart Campaigns &amp; Daily Tasks</h1>
             <p class="page-sub">Multi-step Buyer, Seller, Investor &amp; Post-Close drip playbooks plus your personal daily task checklist.</p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm no-print" onclick="printActiveView()">🖨 Print / Save PDF</button>
         </div>
 
         <div class="card gold-edge" style="margin-bottom:16px">
@@ -1281,7 +1276,6 @@
             <h1 class="page-title">📈 Recruiting &amp; Commission Cap Tracker</h1>
             <p class="page-sub">Track annual GCI cap progress, commission split estimates, and prospective agents for Dean &amp; Co. Realty.</p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm no-print" onclick="printActiveView()">🖨 Print / Save PDF</button>
         </div>
 
         <div class="card gold-edge" style="margin-bottom:16px">
@@ -1339,7 +1333,7 @@
               Generate clean, shareable reports formatted for clients, title companies, or TC review — no popup blocks or dark-mode clipping.
             </p>
             <div style="display:flex;flex-direction:column;gap:8px;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPrintableHtml('interview')">📋 Export Client Interview Summary (HTML / Print)</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPrintableHtml('interview')">📋 Export Client Interview Summary (.html)</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="ehCopyFormattedText('interview')">📑 Copy Client Interview Text (Telegram / Email)</button>
               <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPrintableHtml('compliance')">✅ Export TREC Compliance &amp; Pipeline Report</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="ehCopyFormattedText('deals')">📑 Copy Deal Pipeline Summary</button>
@@ -1358,20 +1352,6 @@
               <button type="button" class="btn btn-primary btn-sm" onclick="ehExportCSV('tasks')">⬇ Export Daily Tasks (.csv)</button>
               <button type="button" class="btn btn-primary btn-sm" onclick="ehExportCSV('mileage')">⬇ Export Mileage Log (.csv)</button>
             </div>
-          </div>
-        </div>
-
-        
-        <div class="card" style="margin-top:14px;">
-          <h3 class="card-title">🖨️ Print / Save PDF (Direct Action)</h3>
-          <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-            Print or save the currently active tab—or any formatted summary—directly to PDF. On iPhone Safari, tap Print &rarr; pinch outward on the preview &rarr; Share &rarr; Save to Files.
-          </p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPDF('interview')">📄 Save Real PDF: Client Interview</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPDF('compliance')">📄 Save Real PDF: Pipeline &amp; Compliance</button>
-            <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPDF('mileage')">📄 Save Real PDF: Mileage Log</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="printActiveView()">🖨️ Print Active View (Direct)</button>
           </div>
         </div>
 
@@ -1849,37 +1829,7 @@
 
 
   // ===== PRINT / SAVE PDF =====
-  function printActiveView() {
-    const active = document.querySelector('.view.active');
-    if (!active) return;
-
-    // Fallback to native print if html2pdf didn't load
-    if (typeof html2pdf === 'undefined') {
-      try {
-        if (!document.execCommand('print', false, null)) window.print();
-      } catch {
-        window.print();
-      }
-      return;
-    }
-
-    const title = (active.querySelector('.page-title')?.textContent || 'dean-co-report')
-      .replace(/[^a-z0-9]+/gi, '-')
-      .toLowerCase();
-
-    if (typeof showToast === 'function') showToast('Generating PDF...');
-
-    html2pdf()
-      .set({
-        margin: 8,
-        filename: `${title}.pdf`,
-        image: { type: 'jpeg', quality: 0.96 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait' }
-      })
-      .from(active)
-      .save();
-  }
+  
 
   // ===== TREC COMPLIANCE & STAGE-GATING CHECKLIST =====
   const DEFAULT_TREC_GATES = [
