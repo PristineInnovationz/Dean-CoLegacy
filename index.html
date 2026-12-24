@@ -304,6 +304,21 @@
   </style>
 <\/head>
 <body>
+  <!-- Intro Splash Screen -->
+  <div id="legacyIntroOverlay" onclick="dismissLegacyIntro()" role="dialog" aria-label="Dean and Co. Realty Welcome">
+    <div class="li-frame">
+      <div class="li-logo-wrap">
+        <img src="./deanco-icon.png" alt="Dean &amp; Co. Realty" class="li-logo" onerror="this.style.display='none'" />
+      </div>
+      <div class="li-brand">Dean &amp; Co. Realty</div>
+      <div class="li-slogan">We Build Legacies</div>
+      <div class="li-rule"></div>
+      <div class="li-sub">Executive Back Office &bull; Houston, TX</div>
+      <div class="li-progress"><div class="li-progress-bar"></div></div>
+      <button type="button" class="li-enter-btn" onclick="event.stopPropagation(); dismissLegacyIntro();">Enter Back Office</button>
+    </div>
+  </div>
+
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
 
 <div class="app-shell">
@@ -2990,6 +3005,21 @@ Respond with:
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       applyAppTheme(isLight ? 'dark' : 'light');
     }
+  </script>
+
+  <script>
+    function dismissLegacyIntro() {
+      const el = document.getElementById('legacyIntroOverlay');
+      if (!el || el.classList.contains('is-hidden')) return;
+      el.classList.add('is-hidden');
+      setTimeout(() => {
+        if (el.parentNode) el.style.display = 'none';
+      }, 750);
+    }
+    // Auto-enter smoothly after progress bar finishes (2.5s), or tap anywhere to enter immediately
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(dismissLegacyIntro, 2500);
+    });
   </script>
 
 </body>
