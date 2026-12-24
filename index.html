@@ -2947,8 +2947,8 @@ Respond with:
       });
 
       const filename = `dean-co-${kind}-${stamp}.pdf`;
-      const blob = doc.output('blob');
-      ehShareOrDownload(filename, blob, 'application/pdf');
+      doc.save(filename);
+      if (typeof ehSetStatus === 'function') ehSetStatus('Opened ' + filename + ' — tap Safari Share > Save to Files');
     }
 
     // Upgrade ehShareOrDownload to handle Blob objects directly as well as strings
