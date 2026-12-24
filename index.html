@@ -1765,14 +1765,35 @@
 
   // ===== PRINT / SAVE PDF =====
   function printActiveView() {
-    // Call window.print() directly so it works reliably on iOS Safari, Android Chrome, PWAs, and popup-blocked desktop browsers.
-    // The @media print stylesheet automatically formats the active view as a clean white-paper PDF.
-    try {
-      window.focus();
-      window.print();
-    } catch (e) {
-      showToast('Use your browser Share / Print menu to save as PDF');
+    const active = document.querySelector('.view.active');
+    if (!active) return;
+
+    // Fallback to native print if html2pdf didn't load
+    if (typeof html2pdf === 'undefined') {
+      try {
+        if (!document.execCommand('print', false, null)) window.print();
+      } catch {
+        window.print();
+      }
+      return;
     }
+
+    const title = (active.querySelector('.page-title')?.textContent || 'dean-co-report')
+      .replace(/[^a-z0-9]+/gi, '-')
+      .toLowerCase();
+
+    if (typeof showToast === 'function') showToast('Generating PDF...');
+
+    html2pdf()
+      .set({
+        margin: 8,
+        filename: `${title}.pdf`,
+        image: { type: 'jpeg', quality: 0.96 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait' }
+      })
+      .from(active)
+      .save();
   }
 
   // ===== TREC COMPLIANCE & STAGE-GATING CHECKLIST =====
