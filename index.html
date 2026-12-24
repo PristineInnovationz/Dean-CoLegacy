@@ -1314,73 +1314,69 @@
           </div>
         </div>
       </section>
-
-    
       <!-- EXPORT & IMPORT HUB -->
       <section class="view" id="view-exportHub">
         <div class="page-head">
           <div>
             <h1 class="page-title">📦 Export &amp; Import Hub</h1>
-            <p class="page-sub">Mobile-first exports, native iPhone Share sheet, clean white-paper summaries, CSV spreadsheets &amp; JSON backups.</p>
+            <p class="page-sub">Zero-failure Copy/Paste backups, formatted summaries for Telegram &amp; Email, and direct Supabase Cloud Sync — built to work reliably on iPhone.</p>
           </div>
         </div>
 
         <div class="grid grid-2">
-          <!-- Client & Deal Documents -->
+          <!-- Send / Copy Formatted Summaries -->
           <div class="card">
-            <h3 class="card-title">📄 Client &amp; Deal Documents</h3>
+            <h3 class="card-title">📲 Formatted Summaries (Copy &amp; Share)</h3>
             <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-              Generate clean, shareable reports formatted for clients, title companies, or TC review — no popup blocks or dark-mode clipping.
+              Generate clean text summaries directly into the box below. Tap <strong>Copy Text</strong> to paste straight into Telegram (<code>@TKPremContractSvcs</code>), Email, or Apple Notes.
             </p>
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPDF('interview')">📄 Download PDF: Client Interview</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="ehCopyFormattedText('interview')">📑 Copy Client Interview Text (Telegram / Email)</button>
-              <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPDF('compliance')">📄 Download PDF: Pipeline &amp; Compliance</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="ehCopyFormattedText('deals')">📑 Copy Deal Pipeline Summary</button>
-              <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPDF('mileage')">📄 Download PDF: Mileage Log</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="ehLoadSummary('interview')">📋 Client Interview</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="ehLoadSummary('deals')">🏠 Deal Pipeline</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="ehLoadSummary('leads')">👥 CRM Leads</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="ehLoadSummary('mileage')">🚗 Mileage Log</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="ehLoadSummary('tasks')">✅ Daily Tasks</button>
+            </div>
+            <div class="field">
+              <textarea id="ehSummaryBox" class="input" rows="8" placeholder="Tap any button above to generate a formatted summary ready to copy..." style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.45;"></textarea>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="ehCopyBox('ehSummaryBox', 'Formatted summary copied!')">📑 Copy Summary</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="ehShareSummaryText()">📤 Open iPhone Share</button>
             </div>
           </div>
 
-          <!-- Spreadsheets & Tax Logs (CSV) -->
+          <!-- Cloud-First Sync (Supabase) -->
           <div class="card">
-            <h3 class="card-title">📊 Spreadsheets &amp; Tax Logs (CSV)</h3>
+            <h3 class="card-title">☁️ Cloud Sync (Supabase)</h3>
             <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-              Download clean CSV files ready for Excel, Apple Numbers, or Google Sheets. Uses the native Share sheet on iPhone when supported.
+              The cleanest way to move data between your iPhone and desktop is automatic cloud sync. Sign in once to keep your Leads, Deals, Tasks, and Mileage updated everywhere.
             </p>
             <div style="display:flex;flex-direction:column;gap:8px;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="ehExportCSV('leads')">⬇ Export CRM Leads (.csv)</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="ehExportCSV('deals')">⬇ Export Deals Pipeline (.csv)</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="ehExportCSV('tasks')">⬇ Export Daily Tasks (.csv)</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="ehExportCSV('mileage')">⬇ Export Mileage Log (.csv)</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="if(typeof openModal==='function'){openModal('supabaseModal');}else{ehSetStatus('Cloud Sync modal not found');}">☁️ Open Supabase Cloud Sync</button>
+            </div>
+            <div style="margin-top:14px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);font-size:12px;color:var(--text-muted);line-height:1.5;">
+              <strong style="color:var(--gold-light);">Pro Tip:</strong> For official brokerage PDFs (CDAs, executed checklists, and client packets), paste any summary above into Telegram or send it to your Supabase Edge Function so the server handles the PDF cleanly.
             </div>
           </div>
         </div>
 
-        <div class="grid grid-2" style="margin-top:14px;">
-          <!-- Full Workspace Backup (JSON) -->
-          <div class="card">
-            <h3 class="card-title">💾 Full Workspace Backup (JSON)</h3>
-            <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-              Save a complete snapshot of your Dean &amp; Co. Realty Back Office (leads, deals, tasks, profile, and settings) to Files or iCloud.
-            </p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="ehExportJSON()">⬇ Download Full Backup (.json)</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="ehCopyJSON()">📋 Copy Backup JSON</button>
-            </div>
+        <!-- Copy/Paste Workspace Backup & Restore -->
+        <div class="card" style="margin-top:14px;">
+          <h3 class="card-title">💾 Copy / Paste Workspace Backup &amp; Restore</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+            No file downloads or pickers required. Generate a full JSON snapshot of your workspace to save in Apple Notes or iCloud—or paste an older backup here to restore instantly.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="ehLoadJsonBackup()">📤 Load Current Backup JSON</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="ehCopyBox('ehJsonBox', 'Full backup JSON copied!')">📑 Copy Backup JSON</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="ehRestoreFromBox()">📥 Restore From Text Box</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('ehJsonBox').value=''; ehSetStatus('Cleared backup text box.');">🧹 Clear Box</button>
           </div>
-
-          <!-- Import Backup / Restore -->
-          <div class="card">
-            <h3 class="card-title">📥 Import &amp; Restore</h3>
-            <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-              Restore from a saved <code>.json</code> backup file or import a CSV lead list.
-            </p>
-            <div class="field">
-              <label>Upload Workspace Backup (.json)</label>
-              <input type="file" accept=".json,application/json" class="input" id="ehImportJsonFile" onchange="ehImportJSON(this)" />
-            </div>
-            <div id="ehStatus" style="font-size:12px;color:var(--gold-light);margin-top:8px;">Ready for export or import.</div>
+          <div class="field">
+            <textarea id="ehJsonBox" class="input" rows="7" placeholder='Tap "Load Current Backup JSON" to export, or paste a saved JSON backup here and tap "Restore From Text Box"...' style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.4;"></textarea>
           </div>
+          <div id="ehStatus" style="font-size:12px;color:var(--gold-light);margin-top:8px;">Ready — Copy/Paste mode active.</div>
         </div>
       </section>
 
@@ -2770,368 +2766,192 @@ Respond with:
   </script>
 
 
-  <script>
+    <script>
     function ehSetStatus(msg) {
       const el = document.getElementById('ehStatus');
       if (el) el.textContent = msg;
       if (typeof showToast === 'function') showToast(msg);
     }
 
-    async function ehShareOrDownload(filename, content, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const file = new File([blob], filename, { type: mimeType });
-
-      // On iPhone Safari / mobile PWAs, navigator.canShare({ files }) opens the native Share sheet (Save to Files, Mail, Telegram)
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: filename });
-          ehSetStatus('Shared/saved ' + filename);
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 250);
-      ehSetStatus('Downloaded ' + filename);
-    }
-
-    function ehEscapeCSV(val) {
-      const s = String(val ?? '');
-      if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
-      return s;
-    }
-
-    function ehExportCSV(kind) {
-      let headers = [];
-      let rows = [];
-      const st = (typeof state === 'object' && state) ? state : {};
-
-      if (kind === 'leads') {
-        headers = ['Name', 'Contact', 'Type', 'Tier', 'Source', 'Notes'];
-        rows = (st.leads || []).map(l => [l.name, l.contact, l.type, l.tier, l.source, l.note]);
-      } else if (kind === 'deals') {
-        headers = ['Property / Client', 'Price', 'Stage'];
-        rows = (st.deals || []).map(d => [d.name, d.price, d.stage]);
-      } else if (kind === 'tasks') {
-        headers = ['Task', 'Due Date', 'Done'];
-        rows = (st.btTasks || []).map(t => [t.text, t.due, t.done ? 'Yes' : 'No']);
-      } else if (kind === 'mileage') {
-        headers = ['Date', 'Purpose', 'Miles'];
-        rows = (st.mileage || []).map(m => [m.date, m.purpose, m.miles]);
-      }
-
-      const csv = [headers, ...rows].map(r => r.map(ehEscapeCSV).join(',')).join('\r\n');
-      const stamp = new Date().toISOString().slice(0, 10);
-      ehShareOrDownload(`dean-co-${kind}-${stamp}.csv`, csv, 'text/csv;charset=utf-8;');
-    }
-
     function ehBuildInterviewText() {
-      const view = document.getElementById('view-interview') || document.querySelector('.view.active');
-      if (!view) return 'No client interview data found.';
-      const lines = ['DEAN & CO. REALTY — CLIENT INTERVIEW SUMMARY', 'Date: ' + new Date().toLocaleString(), ''];
+      const view = document.getElementById('view-interview');
+      const lines = [
+        'DEAN & CO. REALTY — CLIENT INTERVIEW SUMMARY',
+        'Date: ' + new Date().toLocaleString(),
+        ''
+      ];
+      if (!view) {
+        lines.push('(Client Interview tab not found.)');
+        return lines.join('\n');
+      }
+      let count = 0;
       view.querySelectorAll('input, textarea, select').forEach(el => {
         const val = (el.value || '').trim();
         if (!val) return;
         const field = el.closest('.field');
         const label = field?.querySelector('label')?.textContent?.trim() || el.placeholder || el.id || 'Field';
         lines.push(`${label}: ${val}`);
+        count++;
       });
-      if (lines.length <= 3) lines.push('(No filled fields detected — fill out the Initial Client Interview tab first.)');
+      if (!count) lines.push('(No filled fields detected yet — complete the Initial Client Interview tab first.)');
       return lines.join('\n');
     }
 
     function ehBuildDealsText() {
       const st = (typeof state === 'object' && state) ? state : {};
-      const lines = ['DEAN & CO. REALTY — PIPELINE & COMPLIANCE SUMMARY', 'Date: ' + new Date().toLocaleString(), ''];
       const deals = st.deals || [];
+      const lines = [
+        'DEAN & CO. REALTY — DEAL PIPELINE',
+        'Date: ' + new Date().toLocaleString(),
+        ''
+      ];
       if (!deals.length) {
         lines.push('(No deals in pipeline yet.)');
       } else {
         deals.forEach((d, i) => {
-          lines.push(`${i + 1}. ${d.name} — $${Number(d.price || 0).toLocaleString()} [${d.stage || 'Prospect'}]`);
+          lines.push(`${i + 1}. ${d.name || 'Unnamed Deal'} — $${Number(d.price || 0).toLocaleString()} [${d.stage || 'Prospect'}]`);
         });
       }
       return lines.join('\n');
     }
 
-    async function ehCopyFormattedText(kind) {
-      const text = kind === 'interview' ? ehBuildInterviewText() : ehBuildDealsText();
-      try {
-        await navigator.clipboard.writeText(text);
-        ehSetStatus('Copied formatted ' + kind + ' summary to clipboard');
-      } catch (e) {
-        ehShareOrDownload(`dean-co-${kind}.txt`, text, 'text/plain;charset=utf-8;');
+    function ehBuildLeadsText() {
+      const st = (typeof state === 'object' && state) ? state : {};
+      const leads = st.leads || [];
+      const lines = [
+        'DEAN & CO. REALTY — CRM LEADS',
+        'Date: ' + new Date().toLocaleString(),
+        ''
+      ];
+      if (!leads.length) {
+        lines.push('(No leads logged yet.)');
+      } else {
+        leads.forEach((l, i) => {
+          lines.push(`${i + 1}. ${l.name || 'Lead'} | ${l.contact || 'No contact'} | ${l.type || ''} ${l.tier ? '(' + l.tier + ')' : ''}${l.note ? ' — ' + l.note : ''}`);
+        });
       }
+      return lines.join('\n');
     }
 
-    const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ unit: 'pt', format: 'letter' });
-      const pageW = doc.internal.pageSize.getWidth();
-      const pageH = doc.internal.pageSize.getHeight();
-      const margin = 44;
-      const maxW = pageW - margin * 2;
-      let y = 52;
-
-      const stamp = new Date().toISOString().slice(0, 10);
-      const titles = {
-        interview: 'Client Interview Summary',
-        compliance: 'Pipeline & TREC Compliance Report',
-        mileage: 'Mileage & Tax Log'
-      };
-      const title = titles[kind] || 'Back Office Report';
-
-      // Brand Header
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(16);
-      doc.setTextColor(15, 23, 42);
-      doc.text('Dean & Co. Realty — ' + title, margin, y);
-      y += 18;
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(100, 116, 139);
-      doc.text('Generated: ' + new Date().toLocaleString() + '  |  Tap In With James / Back Office', margin, y);
-      y += 10;
-
-      // Gold accent rule
-      doc.setDrawColor(181, 148, 73);
-      doc.setLineWidth(1.5);
-      doc.line(margin, y, pageW - margin, y);
-      y += 22;
-
-      // Body text
-      let bodyText = '';
-      if (kind === 'interview') {
-        bodyText = ehBuildInterviewText();
-      } else if (kind === 'compliance') {
-        bodyText = ehBuildDealsText();
-      } else if (kind === 'mileage') {
-        const st = (typeof state === 'object' && state) ? state : {};
-        const logs = st.mileage || [];
-        if (!logs.length) {
-          bodyText = '(No mileage entries logged yet.)';
-        } else {
-          let total = 0;
-          const lines = logs.map((m, i) => {
-            const mi = Number(m.miles || 0);
-            total += mi;
-            return `${i + 1}. ${m.date || ''} — ${m.purpose || 'Business trip'} (${mi.toFixed(1)} mi)`;
-          });
-          lines.push('', `Total Logged Miles: ${total.toFixed(1)} mi`);
-          bodyText = lines.join('\n');
-        }
+    function ehBuildMileageText() {
+      const st = (typeof state === 'object' && state) ? state : {};
+      const logs = st.mileage || [];
+      const lines = [
+        'DEAN & CO. REALTY — MILEAGE LOG',
+        'Date: ' + new Date().toLocaleString(),
+        ''
+      ];
+      if (!logs.length) {
+        lines.push('(No mileage entries logged yet.)');
+      } else {
+        let total = 0;
+        logs.forEach((m, i) => {
+          const mi = Number(m.miles || 0);
+          total += mi;
+          lines.push(`${i + 1}. ${m.date || ''} — ${m.purpose || 'Business trip'} (${mi.toFixed(1)} mi)`);
+        });
+        lines.push('', `TOTAL MILES: ${total.toFixed(1)} mi`);
       }
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10.5);
-      doc.setTextColor(15, 23, 42);
-
-      const wrapped = doc.splitTextToSize(bodyText, maxW);
-      wrapped.forEach(line => {
-        if (y > pageH - 48) {
-          doc.addPage();
-          y = 52;
-        }
-        doc.text(line, margin, y);
-        y += 15;
-      });
-
-      const filename = `dean-co-${kind}-${stamp}.pdf`;
-      doc.save(filename);
-      if (typeof ehSetStatus === 'function') ehSetStatus('Opened ' + filename + ' — tap Safari Share > Save to Files');
+      return lines.join('\n');
     }
 
-    // Upgrade ehShareOrDownload to handle Blob objects directly as well as strings
-    const _origEhShareOrDownload = ehShareOrDownload;
-    ehShareOrDownload = async function(filename, content, mimeType) {
-      const blob = (content instanceof Blob) ? content : new Blob([content], { type: mimeType });
-      const file = new File([blob], filename, { type: mimeType });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: filename });
-          ehSetStatus('Shared/saved ' + filename);
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
+    function ehBuildTasksText() {
+      const st = (typeof state === 'object' && state) ? state : {};
+      const tasks = st.btTasks || [];
+      const lines = [
+        'DEAN & CO. REALTY — DAILY TASKS',
+        'Date: ' + new Date().toLocaleString(),
+        ''
+      ];
+      if (!tasks.length) {
+        lines.push('(No tasks logged yet.)');
+      } else {
+        tasks.forEach((t, i) => {
+          lines.push(`${t.done ? '[x]' : '[ ]'} ${t.text || 'Task'}${t.due ? ' (Due: ' + t.due + ')' : ''}`);
+        });
       }
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 250);
-      ehSetStatus('Downloaded ' + filename);
-    };
-  </script>
-
-
-  <script>
-    async function ehShareOrDownload(filename, content, mimeType) {
-      const blob = (content instanceof Blob) ? content : new Blob([content], { type: mimeType });
-      const file = new File([blob], filename, { type: mimeType });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: filename });
-          if (typeof ehSetStatus === 'function') ehSetStatus('Shared/saved ' + filename);
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 250);
-      if (typeof ehSetStatus === 'function') ehSetStatus('Downloaded ' + filename);
+      return lines.join('\n');
     }
 
-    function ehExportPDF(kind) {
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        if (typeof showToast === 'function') showToast('PDF library still loading — try Copy Text');
+    function ehLoadSummary(kind) {
+      const box = document.getElementById('ehSummaryBox');
+      if (!box) return;
+      let text = '';
+      if (kind === 'interview') text = ehBuildInterviewText();
+      else if (kind === 'deals') text = ehBuildDealsText();
+      else if (kind === 'leads') text = ehBuildLeadsText();
+      else if (kind === 'mileage') text = ehBuildMileageText();
+      else if (kind === 'tasks') text = ehBuildTasksText();
+      box.value = text;
+      ehSetStatus('Loaded ' + kind + ' summary — ready to copy or share.');
+    }
+
+    async function ehCopyBox(id, successMsg) {
+      const box = document.getElementById(id);
+      if (!box || !box.value.trim()) {
+        ehSetStatus('Nothing to copy yet — tap a Load button first.');
         return;
       }
-
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ unit: 'pt', format: 'letter' });
-      const pageW = doc.internal.pageSize.getWidth();
-      const pageH = doc.internal.pageSize.getHeight();
-      const margin = 44;
-      const maxW = pageW - margin * 2;
-      let y = 52;
-
-      const stamp = new Date().toISOString().slice(0, 10);
-      const titles = {
-        interview: 'Client Interview Summary',
-        compliance: 'Pipeline & TREC Compliance Report',
-        mileage: 'Mileage & Tax Log'
-      };
-      const title = titles[kind] || 'Back Office Report';
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(16);
-      doc.setTextColor(15, 23, 42);
-      doc.text('Dean & Co. Realty — ' + title, margin, y);
-      y += 18;
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(100, 116, 139);
-      doc.text('Generated: ' + new Date().toLocaleString() + '  |  Dean & Co. Realty Back Office', margin, y);
-      y += 10;
-
-      doc.setDrawColor(181, 148, 73);
-      doc.setLineWidth(1.5);
-      doc.line(margin, y, pageW - margin, y);
-      y += 22;
-
-      let bodyText = '';
-      if (kind === 'interview') {
-        bodyText = (typeof ehBuildInterviewText === 'function') ? ehBuildInterviewText() : '';
-      } else if (kind === 'compliance') {
-        bodyText = (typeof ehBuildDealsText === 'function') ? ehBuildDealsText() : '';
-      } else if (kind === 'mileage') {
-        const st = (typeof state === 'object' && state) ? state : {};
-        const logs = st.mileage || [];
-        if (!logs.length) {
-          bodyText = '(No mileage entries logged yet.)';
-        } else {
-          let total = 0;
-          const lines = logs.map((m, i) => {
-            const mi = Number(m.miles || 0);
-            total += mi;
-            return `${i + 1}. ${m.date || ''} — ${m.purpose || 'Business trip'} (${mi.toFixed(1)} mi)`;
-          });
-          lines.push('', `Total Logged Miles: ${total.toFixed(1)} mi`);
-          bodyText = lines.join('\n');
-        }
-      }
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10.5);
-      doc.setTextColor(15, 23, 42);
-
-      const wrapped = doc.splitTextToSize(bodyText || '(No records found.)', maxW);
-      wrapped.forEach(line => {
-        if (y > pageH - 48) {
-          doc.addPage();
-          y = 52;
-        }
-        doc.text(line, margin, y);
-        y += 15;
-      });
-
-      const filename = `dean-co-${kind}-${stamp}.pdf`;
-      const blob = doc.output('blob');
-      ehShareOrDownload(filename, blob, 'application/pdf');
-    }
-  </script>
-
-</body>
-</html>`;
-      const stamp = new Date().toISOString().slice(0, 10);
-      ehShareOrDownload(`dean-co-${kind}-${stamp}.html`, doc, 'text/html;charset=utf-8;');
-    }
-
-    
-    function ehExportJSON() {
-      const payload = JSON.stringify((typeof state === 'object' && state) ? state : {}, null, 2);
-      const stamp = new Date().toISOString().slice(0, 10);
-      ehShareOrDownload(`dean-co-backup-${stamp}.json`, payload, 'application/json;charset=utf-8;');
-    }
-
-    async function ehCopyJSON() {
-      const payload = JSON.stringify((typeof state === 'object' && state) ? state : {}, null, 2);
       try {
-        await navigator.clipboard.writeText(payload);
-        ehSetStatus('Copied full backup JSON to clipboard');
+        await navigator.clipboard.writeText(box.value);
+        ehSetStatus(successMsg || 'Copied to clipboard!');
       } catch (e) {
-        ehExportJSON();
+        // Fallback for older iOS Safari clipboard restrictions
+        box.focus();
+        box.select();
+        box.setSelectionRange(0, 999999);
+        try {
+          document.execCommand('copy');
+          ehSetStatus(successMsg || 'Copied to clipboard!');
+        } catch (err) {
+          ehSetStatus('Text selected — tap Copy on your keyboard.');
+        }
       }
     }
 
-    function ehImportJSON(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
+    async function ehShareSummaryText() {
+      const box = document.getElementById('ehSummaryBox');
+      if (!box || !box.value.trim()) {
+        ehSetStatus('Tap a summary button first to generate text.');
+        return;
+      }
+      if (navigator.share) {
         try {
-          const parsed = JSON.parse(String(ev.target.result || '{}'));
-          if (typeof parsed !== 'object' || parsed === null) throw new Error('Invalid JSON structure');
-          state = Object.assign({}, state, parsed);
-          if (typeof saveState === 'function') saveState();
-          if (typeof renderAll === 'function') renderAll();
-          if (typeof btRenderTasks === 'function') btRenderTasks();
-          ehSetStatus('Restored backup from ' + file.name);
+          await navigator.share({ title: 'Dean & Co. Realty Summary', text: box.value });
+          ehSetStatus('Opened Share sheet.');
+          return;
         } catch (err) {
-          ehSetStatus('Import failed: ' + err.message);
+          if (err && err.name === 'AbortError') return;
         }
-      };
-      reader.readAsText(file);
+      }
+      ehCopyBox('ehSummaryBox', 'Share sheet unavailable — copied summary instead!');
+    }
+
+    function ehLoadJsonBackup() {
+      const box = document.getElementById('ehJsonBox');
+      if (!box) return;
+      const payload = JSON.stringify((typeof state === 'object' && state) ? state : {}, null, 2);
+      box.value = payload;
+      ehSetStatus('Full workspace JSON loaded into box — tap Copy Backup JSON.');
+    }
+
+    function ehRestoreFromBox() {
+      const box = document.getElementById('ehJsonBox');
+      if (!box || !box.value.trim()) {
+        ehSetStatus('Paste a saved JSON backup into the box first.');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(box.value);
+        if (typeof parsed !== 'object' || parsed === null) throw new Error('Backup must be a JSON object.');
+        state = Object.assign({}, state, parsed);
+        if (typeof saveState === 'function') saveState();
+        if (typeof renderAll === 'function') renderAll();
+        if (typeof btRenderTasks === 'function') btRenderTasks();
+        ehSetStatus('Workspace restored from pasted JSON backup!');
+      } catch (err) {
+        ehSetStatus('Restore failed: ' + err.message);
+      }
     }
   </script>
 
