@@ -1361,6 +1361,20 @@
           </div>
         </div>
 
+        
+        <div class="card" style="margin-top:14px;">
+          <h3 class="card-title">🖨️ Print / Save PDF (Direct Action)</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+            Print or save the currently active tab—or any formatted summary—directly to PDF. On iPhone Safari, tap Print &rarr; pinch outward on the preview &rarr; Share &rarr; Save to Files.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPDF('interview')">📄 Save Real PDF: Client Interview</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPDF('compliance')">📄 Save Real PDF: Pipeline &amp; Compliance</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="ehExportPDF('mileage')">📄 Save Real PDF: Mileage Log</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="printActiveView()">🖨️ Print Active View (Direct)</button>
+          </div>
+        </div>
+
         <div class="grid grid-2" style="margin-top:14px;">
           <!-- Full Workspace Backup (JSON) -->
           <div class="card">
@@ -2926,15 +2940,138 @@ Respond with:
   .print-btn { margin-top: 16px; padding: 10px 16px; background: #0f172a; color: #fff; border: 0; border-radius: 6px; font-weight: 600; cursor: pointer; }
   @media print { .print-btn { display: none; } }
 </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
   <h1>Dean &amp; Co. Realty — ${title}</h1>
   <pre>${safe}</pre>
   <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+  <script>
+    function ehExportPDF(kind) {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        ehSetStatus('jsPDF not loaded — falling back to HTML report');
+        ehExportPrintableHtml(kind === 'mileage' ? 'compliance' : kind);
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      const margin = 44;
+      const maxW = pageW - margin * 2;
+      let y = 52;
+
+      const stamp = new Date().toISOString().slice(0, 10);
+      const titles = {
+        interview: 'Client Interview Summary',
+        compliance: 'Pipeline & TREC Compliance Report',
+        mileage: 'Mileage & Tax Log'
+      };
+      const title = titles[kind] || 'Back Office Report';
+
+      // Brand Header
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(16);
+      doc.setTextColor(15, 23, 42);
+      doc.text('Dean & Co. Realty — ' + title, margin, y);
+      y += 18;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text('Generated: ' + new Date().toLocaleString() + '  |  Tap In With James / Back Office', margin, y);
+      y += 10;
+
+      // Gold accent rule
+      doc.setDrawColor(181, 148, 73);
+      doc.setLineWidth(1.5);
+      doc.line(margin, y, pageW - margin, y);
+      y += 22;
+
+      // Body text
+      let bodyText = '';
+      if (kind === 'interview') {
+        bodyText = ehBuildInterviewText();
+      } else if (kind === 'compliance') {
+        bodyText = ehBuildDealsText();
+      } else if (kind === 'mileage') {
+        const st = (typeof state === 'object' && state) ? state : {};
+        const logs = st.mileage || [];
+        if (!logs.length) {
+          bodyText = '(No mileage entries logged yet.)';
+        } else {
+          let total = 0;
+          const lines = logs.map((m, i) => {
+            const mi = Number(m.miles || 0);
+            total += mi;
+            return `${i + 1}. ${m.date || ''} — ${m.purpose || 'Business trip'} (${mi.toFixed(1)} mi)`;
+          });
+          lines.push('', `Total Logged Miles: ${total.toFixed(1)} mi`);
+          bodyText = lines.join('\n');
+        }
+      }
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10.5);
+      doc.setTextColor(15, 23, 42);
+
+      const wrapped = doc.splitTextToSize(bodyText, maxW);
+      wrapped.forEach(line => {
+        if (y > pageH - 48) {
+          doc.addPage();
+          y = 52;
+        }
+        doc.text(line, margin, y);
+        y += 15;
+      });
+
+      const filename = `dean-co-${kind}-${stamp}.pdf`;
+      const blob = doc.output('blob');
+      ehShareOrDownload(filename, blob, 'application/pdf');
+    }
+
+    // Upgrade ehShareOrDownload to handle Blob objects directly as well as strings
+    const _origEhShareOrDownload = ehShareOrDownload;
+    ehShareOrDownload = async function(filename, content, mimeType) {
+      const blob = (content instanceof Blob) ? content : new Blob([content], { type: mimeType });
+      const file = new File([blob], filename, { type: mimeType });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: filename });
+          ehSetStatus('Shared/saved ' + filename);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 250);
+      ehSetStatus('Downloaded ' + filename);
+    };
+  </script>
+
 </body>
 </html>`;
       const stamp = new Date().toISOString().slice(0, 10);
       ehShareOrDownload(`dean-co-${kind}-${stamp}.html`, doc, 'text/html;charset=utf-8;');
+    }
+
+    
+    function ehPrintCurrentOrSummary(kind) {
+      // Directly generate the clean white-paper HTML and open/print or share on mobile
+      ehExportPrintableHtml(kind);
     }
 
     function ehExportJSON() {
