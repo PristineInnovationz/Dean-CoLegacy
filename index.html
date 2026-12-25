@@ -2661,6 +2661,8 @@ ${tagMap[plat]}`
         renderAll();
         if (typeof loadIv === 'function') loadIv();
         if (typeof renderSuite === 'function') renderSuite();
+        if (typeof renderDealRoomMilestones === 'function') renderDealRoomMilestones();
+        if (typeof renderLaunchPreview === 'function') renderLaunchPreview();
         if (typeof loadDealRoomUI === 'function') loadDealRoomUI();
         if (typeof renderLaunchPreview === 'function') renderLaunchPreview();
         const stamp = new Date().toLocaleString();
@@ -2698,6 +2700,11 @@ ${tagMap[plat]}`
     }
 
     loadR2UI();
+
+
+    window.addEventListener('error', function(ev) {
+      if (ev && ev.message) console.warn('DeanCo UI notice:', ev.message);
+    });
 
   </script>
 </body>
