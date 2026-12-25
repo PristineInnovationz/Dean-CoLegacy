@@ -386,8 +386,8 @@
       <div class="brand">
         <img src="./deanco-icon.png" alt="Dean &amp; Co. Realty" class="brand-icon" onerror="this.style.visibility='hidden'" />
         <div>
-          <div class="brand-name">DEAN &amp; CO.</div>
-          <div class="brand-tag">We Build Legacies</div>
+          <div class="brand-name" id="brandNameEl">DEAN &amp; CO.</div>
+          <div class="brand-tag" id="brandTagEl">We Build Legacies</div>
         </div>
       </div>
 
@@ -429,13 +429,14 @@
         <button type="button" class="nav-btn" data-view="news" onclick="go('news')"><span class="nav-ico">◉</span><span>News &amp; Alerts</span></button>
         <button type="button" class="nav-btn" data-view="ops" onclick="go('ops')"><span class="nav-ico">⚙</span><span>Brokerage Ops</span></button>
         <button type="button" class="nav-btn" data-view="concepts" onclick="go('concepts')"><span class="nav-ico">❖</span><span>Concepts</span></button>
+        <button type="button" class="nav-btn" data-view="agentSettings" onclick="go('agentSettings')"><span class="nav-ico">⚙</span><span>Agent &amp; Tab Settings</span></button>
         <button type="button" class="nav-btn" data-view="exportHub" onclick="go('exportHub')"><span class="nav-ico">⟠</span><span>Export &amp; Import Hub</span></button>
         <button type="button" class="nav-btn" data-view="cloudR2" onclick="go('cloudR2')"><span class="nav-ico">☁</span><span>Cloudflare R2 Sync</span></button>
       </nav>
 
       <div class="sidebar-foot">
         <div class="agent-pill">
-          <span>James Wilson &bull; TX</span>
+          <span id="agentPillEl">James Wilson &bull; TX</span>
           <span class="dot-ok" title="Saved locally"></span>
         </div>
         <button type="button" class="btn btn-ghost btn-sm" onclick="go('exportHub')">Backup &amp; Share</button>
@@ -460,9 +461,9 @@
         <section class="view active" id="view-dashboard">
           <div class="hero">
             <div>
-              <div class="eyebrow">Dean &amp; Co. Realty &bull; Tap In With James</div>
-              <div class="hero-slogan">We Build Legacies.</div>
-              <div class="page-sub">Real People. Real Property. Real Moves. &mdash; Houston &amp; Richmond, TX</div>
+              <div class="eyebrow" id="heroEyebrowEl">Dean &amp; Co. Realty &bull; Tap In With James</div>
+              <div class="hero-slogan" id="heroSloganEl">We Build Legacies.</div>
+              <div class="page-sub" id="heroSubEl">Real People. Real Property. Real Moves. &mdash; Houston &amp; Richmond, TX</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-gold" onclick="go('crm')">+ Add Lead</button>
@@ -1524,9 +1525,67 @@
           </div>
         </section>
 
+
+        <!-- 29. AGENT / BROKER PROFILE & TAB CUSTOMIZER -->
+        <section class="view" id="view-agentSettings">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">White-Label &amp; Personalization</div>
+              <h1 class="page-title">Agent &amp; Tab Settings</h1>
+              <p class="page-sub">Switch who runs this app, customize branding for any agent or broker, and toggle which tabs appear in the sidebar.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="saveAgentProfile()">Save &amp; Apply Changes</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="resetAgentProfile()">Reset to Default</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-title"><span>1. Agent / Broker Profile</span><span class="badge">Auto-Updates Scripts &amp; UI</span></div>
+              <div class="grid grid-2">
+                <div class="field"><label>Agent / Broker Full Name</label><input class="input" id="cfgName" placeholder="James Wilson" /></div>
+                <div class="field"><label>Personal Brand / Handle</label><input class="input" id="cfgBrand" placeholder="Tap In With James" /></div>
+                <div class="field"><label>Brokerage Name</label><input class="input" id="cfgBrokerage" placeholder="Dean &amp; Co. Realty" /></div>
+                <div class="field"><label>Market / Territory</label><input class="input" id="cfgMarket" placeholder="Houston &amp; Richmond, TX" /></div>
+                <div class="field"><label>Role / License Title</label><input class="input" id="cfgRole" placeholder="Licensed Texas Real Estate Agent" /></div>
+                <div class="field"><label>Phone / Contact</label><input class="input" id="cfgPhone" placeholder="(281) 555-0194" /></div>
+              </div>
+              <div class="field"><label>Slogan / Tagline</label><input class="input" id="cfgSlogan" placeholder="We Build Legacies." /></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button type="button" class="btn btn-gold btn-sm" onclick="saveAgentProfile()">Save Profile</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>2. Quick Role Presets</span><span class="badge">1-Tap Setup</span></div>
+              <p style="font-size:12.5px;color:var(--text-2);margin-bottom:12px;line-height:1.5;">
+                Instantly show or hide tabs tailored to how the agent or broker uses the app:
+              </p>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <button type="button" class="btn btn-ghost" style="justify-content:flex-start;" onclick="applyTabPreset('all')"><strong>Show All Tabs</strong> &nbsp;&mdash;&nbsp; Full Brokerage OS (All 29 Modules)</button>
+                <button type="button" class="btn btn-ghost" style="justify-content:flex-start;" onclick="applyTabPreset('agent')"><strong>Solo Agent Focus</strong> &nbsp;&mdash;&nbsp; CRM, Deals, Scripts, Social, Math &amp; Deal Room</button>
+                <button type="button" class="btn btn-ghost" style="justify-content:flex-start;" onclick="applyTabPreset('broker')"><strong>Broker / Manager</strong> &nbsp;&mdash;&nbsp; Recruiting, Pipeline, Compliance Audit &amp; Market Intel</button>
+                <button type="button" class="btn btn-ghost" style="justify-content:flex-start;" onclick="applyTabPreset('investor')"><strong>Investor / Buyer Desk</strong> &nbsp;&mdash;&nbsp; Comps, PITI+MUD, Net Sheet, Repairs &amp; Watchlist</button>
+              </div>
+              <p style="font-size:11.5px;color:var(--text-dim);margin-top:10px;">
+                Note: <strong>Agent &amp; Tab Settings</strong> always stays visible so you can turn tabs back on anytime.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>3. Show / Hide Individual Tabs</span><span class="badge" id="tabVisCount">All Visible</span></div>
+            <p style="font-size:12.5px;color:var(--text-2);margin-bottom:12px;">
+              Uncheck any tab you want removed from the sidebar for this agent or broker. Settings are saved automatically with your workspace and included in Cloudflare R2 sync.
+            </p>
+            <div class="grid grid-3" id="tabToggleGrid"></div>
+          </div>
+        </section>
+
       </main>
 
-      <footer class="footer">Dean &amp; Co. Realty &bull; We Build Legacies &bull; James Wilson, Licensed Texas Real Estate Agent &bull; Equal Housing Opportunity</footer>
+      <footer class="footer" id="footerEl">Dean &amp; Co. Realty &bull; We Build Legacies &bull; James Wilson, Licensed Texas Real Estate Agent &bull; Equal Housing Opportunity</footer>
     </div>
   </div>
 
@@ -1548,7 +1607,7 @@
       dashboard: 'Dashboard', crm: 'CRM & Leads', pipeline: 'Deals Pipeline', recruit: 'Recruiting & Cap',
       matrix: 'Matrix Comps', math: 'Math & CDA', interview: 'Client Interview', guidance: 'TREC Guidance', refresher: 'Process Refresher',
       scripts: 'Call & Objection Lab', social: 'Social Media Gen', mudPlaybook: 'Rates & MUD Playbook', 'ai-ops': 'AI Ops', campaigns: 'Campaigns', studio: 'Media Studio',
-      market: 'Market Data', news: 'News & Alerts', ops: 'Brokerage Ops', concepts: 'Concepts', netSheet: 'Seller Net & Offers', pitiMud: 'PITI + MUD Simulator', repairs: 'Repair Negotiator', openHouse: 'Open House Sign-In', equityRadar: 'Equity & Referral Radar', aiAudit: 'Compliance & AI Audit', watchlist: 'Submarket Watchlist', dealRoom: 'Client Deal Room', launchPacket: 'Listing Launch Packet', exportHub: 'Export & Import Hub', cloudR2: 'Cloudflare R2 Sync'
+      market: 'Market Data', news: 'News & Alerts', ops: 'Brokerage Ops', concepts: 'Concepts', netSheet: 'Seller Net & Offers', pitiMud: 'PITI + MUD Simulator', repairs: 'Repair Negotiator', openHouse: 'Open House Sign-In', equityRadar: 'Equity & Referral Radar', aiAudit: 'Compliance & AI Audit', watchlist: 'Submarket Watchlist', dealRoom: 'Client Deal Room', launchPacket: 'Listing Launch Packet', agentSettings: 'Agent & Tab Settings', exportHub: 'Export & Import Hub', cloudR2: 'Cloudflare R2 Sync'
     };
     const COMP_DEFAULT = [
       'Executed TREC Contract & Addenda', 'Information About Brokerage Services (IABS)',
@@ -2715,6 +2774,170 @@ ${tagMap[plat]}`
     window.copyRepairs = copyRepairs;
     window.copyDealRoom = copyDealRoom;
     window.copyLaunchPacket = copyLaunchPacket;
+
+
+    // ===== AGENT / BROKER PROFILE & TAB CUSTOMIZER =====
+    const DEFAULT_PROFILE = {
+      name: 'James Wilson',
+      brand: 'Tap In With James',
+      brokerage: 'Dean & Co. Realty',
+      market: 'Houston & Richmond, TX',
+      role: 'Licensed Texas Real Estate Agent',
+      phone: '',
+      slogan: 'We Build Legacies.'
+    };
+    const ALL_TOGGLEABLE_TABS = [
+      { id: 'dashboard', label: 'Dashboard' },
+      { id: 'crm', label: 'CRM & Leads' },
+      { id: 'pipeline', label: 'Deals Pipeline' },
+      { id: 'recruit', label: 'Recruiting & Cap' },
+      { id: 'matrix', label: 'Matrix Comps' },
+      { id: 'math', label: 'Math & CDA' },
+      { id: 'interview', label: 'Client Interview' },
+      { id: 'guidance', label: 'TREC Guidance' },
+      { id: 'refresher', label: 'Process Refresher' },
+      { id: 'scripts', label: 'Call & Objection Lab' },
+      { id: 'social', label: 'Social Media & Reels' },
+      { id: 'mudPlaybook', label: 'Rates & MUD Playbook' },
+      { id: 'ai-ops', label: 'AI Ops' },
+      { id: 'campaigns', label: 'Campaigns' },
+      { id: 'studio', label: 'Media Studio' },
+      { id: 'market', label: 'HAR & Market Intel' },
+      { id: 'news', label: 'News & Alerts' },
+      { id: 'ops', label: 'Brokerage Ops' },
+      { id: 'concepts', label: 'Concepts' },
+      { id: 'netSheet', label: 'Seller Net & Offers' },
+      { id: 'pitiMud', label: 'PITI + MUD Simulator' },
+      { id: 'repairs', label: 'Repair Negotiator' },
+      { id: 'openHouse', label: 'Open House Sign-In' },
+      { id: 'equityRadar', label: 'Equity & Referral Radar' },
+      { id: 'aiAudit', label: 'Compliance & AI Audit' },
+      { id: 'watchlist', label: 'Submarket Watchlist' },
+      { id: 'dealRoom', label: 'Client Deal Room' },
+      { id: 'launchPacket', label: 'Listing Launch Packet' },
+      { id: 'exportHub', label: 'Export & Import Hub' },
+      { id: 'cloudR2', label: 'Cloudflare R2 Sync' }
+    ];
+
+    if (!state.profile || typeof state.profile !== 'object') {
+      state.profile = Object.assign({}, DEFAULT_PROFILE);
+    }
+    if (!Array.isArray(state.hiddenTabs)) {
+      state.hiddenTabs = [];
+    }
+
+    function applyAgentProfile() {
+      const p = Object.assign({}, DEFAULT_PROFILE, state.profile || {});
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('brandNameEl', p.brokerage.toUpperCase());
+      setTxt('brandTagEl', p.slogan.replace(/\.$/, ''));
+      setTxt('agentPillEl', p.name + ' • TX');
+      setTxt('heroEyebrowEl', p.brokerage + ' • ' + p.brand);
+      setTxt('heroSloganEl', p.slogan);
+      setTxt('heroSubEl', 'Real People. Real Property. Real Moves. — ' + p.market);
+      setTxt('footerEl', p.brokerage + ' • ' + p.slogan.replace(/\.$/, '') + ' • ' + p.name + ', ' + p.role + ' • Equal Housing Opportunity');
+      document.title = p.brokerage + ' — ' + p.slogan.replace(/\.$/, '');
+      applyTabVisibility();
+    }
+
+    function applyTabVisibility() {
+      const hidden = new Set(Array.isArray(state.hiddenTabs) ? state.hiddenTabs : []);
+      document.querySelectorAll('.nav-btn[data-view], .dock-btn[data-view]').forEach(btn => {
+        const dv = btn.getAttribute('data-view');
+        if (dv === 'agentSettings') {
+          btn.style.display = '';
+          return;
+        }
+        btn.style.display = hidden.has(dv) ? 'none' : '';
+      });
+      const visibleCount = ALL_TOGGLEABLE_TABS.length - hidden.size;
+      const badge = document.getElementById('tabVisCount');
+      if (badge) badge.textContent = visibleCount + ' / ' + ALL_TOGGLEABLE_TABS.length + ' Visible';
+    }
+
+    function loadAgentSettingsUI() {
+      const p = Object.assign({}, DEFAULT_PROFILE, state.profile || {});
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setV('cfgName', p.name);
+      setV('cfgBrand', p.brand);
+      setV('cfgBrokerage', p.brokerage);
+      setV('cfgMarket', p.market);
+      setV('cfgRole', p.role);
+      setV('cfgPhone', p.phone);
+      setV('cfgSlogan', p.slogan);
+      renderTabToggles();
+    }
+
+    function renderTabToggles() {
+      const wrap = document.getElementById('tabToggleGrid');
+      if (!wrap) return;
+      const hidden = new Set(Array.isArray(state.hiddenTabs) ? state.hiddenTabs : []);
+      wrap.innerHTML = ALL_TOGGLEABLE_TABS.map(t =>
+        `<div class="row-card" style="margin:0;"><label><input type="checkbox" ${!hidden.has(t.id) ? 'checked' : ''} onchange="toggleTabVis('${t.id}', this.checked)" /><span>${t.label}</span></label></div>`
+      ).join('');
+      applyTabVisibility();
+    }
+
+    function toggleTabVis(id, show) {
+      const hidden = new Set(Array.isArray(state.hiddenTabs) ? state.hiddenTabs : []);
+      if (show) hidden.delete(id);
+      else hidden.add(id);
+      state.hiddenTabs = Array.from(hidden);
+      save();
+      applyTabVisibility();
+    }
+
+    function applyTabPreset(preset) {
+      const allIds = ALL_TOGGLEABLE_TABS.map(t => t.id);
+      if (preset === 'all') {
+        state.hiddenTabs = [];
+      } else if (preset === 'agent') {
+        const keep = new Set(['dashboard', 'crm', 'pipeline', 'math', 'interview', 'scripts', 'social', 'mudPlaybook', 'market', 'openHouse', 'dealRoom', 'launchPacket', 'exportHub', 'cloudR2']);
+        state.hiddenTabs = allIds.filter(id => !keep.has(id));
+      } else if (preset === 'broker') {
+        const keep = new Set(['dashboard', 'pipeline', 'recruit', 'guidance', 'refresher', 'market', 'news', 'ops', 'aiAudit', 'dealRoom', 'exportHub', 'cloudR2']);
+        state.hiddenTabs = allIds.filter(id => !keep.has(id));
+      } else if (preset === 'investor') {
+        const keep = new Set(['dashboard', 'matrix', 'math', 'netSheet', 'pitiMud', 'repairs', 'watchlist', 'market', 'mudPlaybook', 'exportHub']);
+        state.hiddenTabs = allIds.filter(id => !keep.has(id));
+      }
+      save();
+      renderTabToggles();
+      toast('Applied "' + preset + '" tab preset');
+    }
+
+    function saveAgentProfile() {
+      const getV = (id, fallback) => { const v = (document.getElementById(id)?.value || '').trim(); return v || fallback; };
+      state.profile = {
+        name: getV('cfgName', DEFAULT_PROFILE.name),
+        brand: getV('cfgBrand', DEFAULT_PROFILE.brand),
+        brokerage: getV('cfgBrokerage', DEFAULT_PROFILE.brokerage),
+        market: getV('cfgMarket', DEFAULT_PROFILE.market),
+        role: getV('cfgRole', DEFAULT_PROFILE.role),
+        phone: (document.getElementById('cfgPhone')?.value || '').trim(),
+        slogan: getV('cfgSlogan', DEFAULT_PROFILE.slogan)
+      };
+      save();
+      applyAgentProfile();
+      toast('Agent profile & branding updated!');
+    }
+
+    function resetAgentProfile() {
+      state.profile = Object.assign({}, DEFAULT_PROFILE);
+      state.hiddenTabs = [];
+      save();
+      loadAgentSettingsUI();
+      applyAgentProfile();
+      toast('Reset to default profile & all tabs visible');
+    }
+
+    window.saveAgentProfile = saveAgentProfile;
+    window.resetAgentProfile = resetAgentProfile;
+    window.applyTabPreset = applyTabPreset;
+    window.toggleTabVis = toggleTabVis;
+
+    loadAgentSettingsUI();
+    applyAgentProfile();
 
   </script>
 
