@@ -412,6 +412,17 @@
         <button type="button" class="nav-btn" data-view="campaigns" onclick="go('campaigns')"><span class="nav-ico">⚑</span><span>Campaigns</span></button>
         <button type="button" class="nav-btn" data-view="studio" onclick="go('studio')"><span class="nav-ico">▣</span><span>Media Studio</span></button>
 
+        <div class="nav-group">Power Suite (v10.3)</div>
+        <button type="button" class="nav-btn" data-view="netSheet" onclick="go('netSheet')"><span class="nav-ico">⚖</span><span>Seller Net &amp; Offers</span></button>
+        <button type="button" class="nav-btn" data-view="pitiMud" onclick="go('pitiMud')"><span class="nav-ico">⌂</span><span>PITI + MUD Simulator</span></button>
+        <button type="button" class="nav-btn" data-view="repairs" onclick="go('repairs')"><span class="nav-ico">🛠</span><span>Repair Negotiator</span></button>
+        <button type="button" class="nav-btn" data-view="openHouse" onclick="go('openHouse')"><span class="nav-ico">⬒</span><span>Open House Sign-In</span></button>
+        <button type="button" class="nav-btn" data-view="equityRadar" onclick="go('equityRadar')"><span class="nav-ico">◎</span><span>Equity &amp; Referral Radar</span></button>
+        <button type="button" class="nav-btn" data-view="aiAudit" onclick="go('aiAudit')"><span class="nav-ico">✓</span><span>Compliance &amp; AI Audit</span></button>
+        <button type="button" class="nav-btn" data-view="watchlist" onclick="go('watchlist')"><span class="nav-ico">★</span><span>Submarket Watchlist</span></button>
+        <button type="button" class="nav-btn" data-view="dealRoom" onclick="go('dealRoom')"><span class="nav-ico">⛨</span><span>Client Deal Room</span></button>
+        <button type="button" class="nav-btn" data-view="launchPacket" onclick="go('launchPacket')"><span class="nav-ico">▣</span><span>Listing Launch Packet</span></button>
+
         <div class="nav-group">Market &amp; System</div>
         <button type="button" class="nav-btn" data-view="market" onclick="go('market')"><span class="nav-ico">◫</span><span>Market Data</span></button>
         <button type="button" class="nav-btn" data-view="news" onclick="go('news')"><span class="nav-ico">◉</span><span>News &amp; Alerts</span></button>
@@ -1033,6 +1044,273 @@
             </div>
           </div>
         </section>
+
+        <!-- 18. SELLER NET SHEET & OFFER COMPARISON MATRIX -->
+        <section class="view" id="view-netSheet">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Deal Desk &bull; Seller Advisory</div>
+              <h1 class="page-title">Seller Net Sheet &amp; Offer Matrix</h1>
+              <p class="page-sub">Compare Cash vs. Financed vs. Seller-Credit/Buydown offers side-by-side with exact estimated net proceeds.</p>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" onclick="copyNetSheet()">Copy Comparison</button>
+          </div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title"><span>Base Seller Costs</span></div>
+            <div class="grid grid-4">
+              <div class="field"><label>Mortgage Payoff ($)</label><input class="input" type="number" id="nsPayoff" value="220000" oninput="calcNetSheet()" /></div>
+              <div class="field"><label>Total Comm. (%)</label><input class="input" type="number" step="0.1" id="nsComm" value="6.0" oninput="calcNetSheet()" /></div>
+              <div class="field"><label>Title / Escrow / HOA ($)</label><input class="input" type="number" id="nsTitle" value="4200" oninput="calcNetSheet()" /></div>
+              <div class="field"><label>Tax / MUD Proration ($)</label><input class="input" type="number" id="nsTax" value="3100" oninput="calcNetSheet()" /></div>
+            </div>
+          </div>
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-title"><span>Offer A: Cash</span><span class="badge badge-ok">Fast Close</span></div>
+              <div class="field"><label>Offer Price ($)</label><input class="input" type="number" id="nsPriceA" value="385000" oninput="calcNetSheet()" /></div>
+              <div class="field"><label>Seller Credit / Repairs ($)</label><input class="input" type="number" id="nsCredA" value="0" oninput="calcNetSheet()" /></div>
+              <div class="row-card"><span>Est. Seller Net</span><strong id="nsNetA" style="color:var(--gold-light);font-size:17px;">$0</strong></div>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>Offer B: Financed</span><span class="badge">Standard</span></div>
+              <div class="field"><label>Offer Price ($)</label><input class="input" type="number" id="nsPriceB" value="400000" oninput="calcNetSheet()" /></div>
+              <div class="field"><label>Seller Credit / Repairs ($)</label><input class="input" type="number" id="nsCredB" value="2500" oninput="calcNetSheet()" /></div>
+              <div class="row-card"><span>Est. Seller Net</span><strong id="nsNetB" style="color:var(--gold-light);font-size:17px;">$0</strong></div>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>Offer C: 2-1 Buydown</span><span class="badge">Credit Offer</span></div>
+              <div class="field"><label>Offer Price ($)</label><input class="input" type="number" id="nsPriceC" value="405000" oninput="calcNetSheet()" /></div>
+              <div class="field"><label>Seller Credit / Buydown ($)</label><input class="input" type="number" id="nsCredC" value="9500" oninput="calcNetSheet()" /></div>
+              <div class="row-card"><span>Est. Seller Net</span><strong id="nsNetC" style="color:var(--gold-light);font-size:17px;">$0</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 19. TRUE PITI + MUD + TAX RESET SIMULATOR -->
+        <section class="view" id="view-pitiMud">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Texas Payment Reality</div>
+              <h1 class="page-title">True PITI + MUD Simulator</h1>
+              <p class="page-sub">Show buyers and investors the real monthly payment including county, school, MUD tax, insurance, and HOA.</p>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" onclick="copyPiti()">Copy Payment Sheet</button>
+          </div>
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-title"><span>Property &amp; Tax Inputs</span></div>
+              <div class="grid grid-2">
+                <div class="field"><label>Purchase Price ($)</label><input class="input" type="number" id="pmPrice" value="395000" oninput="calcPiti()" /></div>
+                <div class="field"><label>Down Payment (%)</label><input class="input" type="number" id="pmDown" value="5" oninput="calcPiti()" /></div>
+                <div class="field"><label>Interest Rate (%)</label><input class="input" type="number" step="0.125" id="pmRate" value="7.21" oninput="calcPiti()" /></div>
+                <div class="field"><label>Homestead Exemption ($)</label><input class="input" type="number" id="pmHs" value="100000" oninput="calcPiti()" /></div>
+                <div class="field"><label>Base Tax Rate (%)</label><input class="input" type="number" step="0.01" id="pmBaseTax" value="1.85" oninput="calcPiti()" /></div>
+                <div class="field"><label>MUD Tax Rate (%)</label><input class="input" type="number" step="0.01" id="pmMudTax" value="0.95" oninput="calcPiti()" /></div>
+                <div class="field"><label>Annual Insurance ($)</label><input class="input" type="number" id="pmIns" value="3200" oninput="calcPiti()" /></div>
+                <div class="field"><label>Annual HOA ($)</label><input class="input" type="number" id="pmHoa" value="1200" oninput="calcPiti()" /></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>True Monthly Breakdown</span></div>
+              <div class="row-card"><span>Principal &amp; Interest (30-Yr)</span><strong id="pmPiOut">$0/mo</strong></div>
+              <div class="row-card"><span>Base Property Tax</span><strong id="pmBaseOut">$0/mo</strong></div>
+              <div class="row-card"><span>MUD Tax Component</span><strong id="pmMudOut">$0/mo</strong></div>
+              <div class="row-card"><span>Insurance &amp; HOA</span><strong id="pmInsHoaOut">$0/mo</strong></div>
+              <div class="row-card" style="border-color:var(--border-strong);"><span style="font-weight:700;">Total Monthly PITI + MUD + HOA</span><strong id="pmTotalOut" style="color:var(--gold-light);font-size:20px;">$0/mo</strong></div>
+              <p style="font-size:12px;color:var(--text-dim);margin-top:10px;">Set Homestead Exemption to <strong>$0</strong> when modeling an investment property or non-owner-occupied tax reset.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 20. REPAIR & CONCESSION NEGOTIATOR -->
+        <section class="view" id="view-repairs">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Option Period Strategy</div>
+              <h1 class="page-title">Repair &amp; Concession Negotiator</h1>
+              <p class="page-sub">Log inspection items, track estimated costs, and export clean amendment talking points.</p>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" onclick="copyRepairs()">Copy Amendment List</button>
+          </div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="grid grid-4">
+              <div class="field"><label>Inspection Item</label><input class="input" id="repItem" placeholder="HVAC compressor / roof flashing" /></div>
+              <div class="field"><label>Est. Cost ($)</label><input class="input" type="number" id="repCost" placeholder="1800" /></div>
+              <div class="field"><label>Priority</label><select class="input" id="repPri"><option>Safety / Lender</option><option>Major System</option><option>Cosmetic</option></select></div>
+              <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-gold" onclick="addRepair()">Add Item</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Inspection Ledger</span><span class="badge" id="repTotalBadge">$0 est. credit</span></div>
+            <div id="repList"></div>
+          </div>
+        </section>
+
+        <!-- 21. OPEN HOUSE SIGN-IN & FOLLOW-UP PACK -->
+        <section class="view" id="view-openHouse">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Field Capture</div>
+              <h1 class="page-title">Open House Sign-In</h1>
+              <p class="page-sub">Saves visitors directly to your local CRM and builds instant follow-up texts.</p>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title"><span>Visitor Check-In</span></div>
+            <div class="grid grid-3">
+              <div class="field"><label>Visitor Name</label><input class="input" id="ohName" placeholder="Full Name" /></div>
+              <div class="field"><label>Phone / Email</label><input class="input" id="ohContact" placeholder="(281) 555-0144" /></div>
+              <div class="field"><label>Working With An Agent?</label><select class="input" id="ohAgent"><option>No — Unrepresented</option><option>Yes — Represented</option></select></div>
+              <div class="field"><label>Timeline</label><select class="input" id="ohTime"><option>0–3 Months</option><option>3–6 Months</option><option>6+ Months / Browsing</option></select></div>
+              <div class="field"><label>Pre-Approved?</label><select class="input" id="ohPre"><option>Yes</option><option>Need Lender Intro</option><option>Cash Buyer</option></select></div>
+              <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-gold" onclick="addOpenHouse()">Check In &amp; Sync CRM</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Checked-In Guests</span><span class="badge" id="ohCount">0 guests</span></div>
+            <div id="ohList"></div>
+          </div>
+        </section>
+
+        <!-- 22. PAST-CLIENT EQUITY & REFERRAL RADAR -->
+        <section class="view" id="view-equityRadar">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Retention Engine</div>
+              <h1 class="page-title">Equity &amp; Referral Radar</h1>
+              <p class="page-sub">Track past closings, estimated equity gains, and annual check-in touches.</p>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="grid grid-4">
+              <div class="field"><label>Client Name</label><input class="input" id="eqName" placeholder="Marcus &amp; Nia" /></div>
+              <div class="field"><label>Purchase Price ($)</label><input class="input" type="number" id="eqBuy" placeholder="320000" /></div>
+              <div class="field"><label>Est. Current Value ($)</label><input class="input" type="number" id="eqNow" placeholder="375000" /></div>
+              <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-gold" onclick="addEquity()">Add Client</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Past Client Equity Tracker</span></div>
+            <div id="eqList"></div>
+          </div>
+        </section>
+
+        <!-- 23. COMPLIANCE & AI APPROVAL AUDIT -->
+        <section class="view" id="view-aiAudit">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Brokerage Governance</div>
+              <h1 class="page-title">Compliance &amp; AI Approval Audit</h1>
+              <p class="page-sub">Verify brokerage branding, Fair Housing compliance, and photo/AI disclosures before publishing or sending to TC.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetAudit()">Reset Audit</button>
+          </div>
+          <div class="card" id="auditList"></div>
+        </section>
+
+        <!-- 24. SUBMARKET & PRICE-BAND WATCHLIST -->
+        <section class="view" id="view-watchlist">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Hyper-Local Intel</div>
+              <h1 class="page-title">Submarket Watchlist</h1>
+              <p class="page-sub">Pin target ZIP codes, price bands, builder incentives, and absorption notes.</p>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:16px;">
+            <div class="grid grid-4">
+              <div class="field"><label>ZIP / Submarket</label><input class="input" id="wlArea" placeholder="77407 — Richmond / Aliana" /></div>
+              <div class="field"><label>Price Band</label><input class="input" id="wlBand" placeholder="$350k – $450k" /></div>
+              <div class="field"><label>Notes / Incentives</label><input class="input" id="wlNote" placeholder="Builders offering 2-1 buydown + $10k closing" /></div>
+              <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-gold" onclick="addWatch()">Pin Market</button></div>
+            </div>
+          </div>
+          <div class="card" id="wlList"></div>
+        </section>
+
+
+        <!-- 25. CLIENT & LENDER DEAL ROOM -->
+        <section class="view" id="view-dealRoom">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Transaction Portal &bull; Shareable Snapshot</div>
+              <h1 class="page-title">Client &amp; Lender Deal Room</h1>
+              <p class="page-sub">Track milestones, lender/title contacts, and copy a clean status update for buyers, sellers, or TC partners.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyDealRoom()">Copy Status Snapshot</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="printDealRoom()">Print / Save PDF</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-title"><span>Deal Header &amp; Contacts</span><span class="badge" id="drStatusBadge">Active</span></div>
+              <div class="grid grid-2">
+                <div class="field"><label>Property Address</label><input class="input dr-in" id="drAddr" placeholder="1402 Grand Mission Blvd, Richmond, TX" oninput="saveDealRoom()" /></div>
+                <div class="field"><label>Deal Status</label><select class="input dr-in" id="drStatus" onchange="saveDealRoom()"><option>Draft</option><option>Under Contract</option><option>Option Period</option><option>Pending / Clear To Close</option><option>Funded / Closed</option></select></div>
+                <div class="field"><label>Client Name(s)</label><input class="input dr-in" id="drClient" placeholder="Jordan Brooks" oninput="saveDealRoom()" /></div>
+                <div class="field"><label>Contract Price ($)</label><input class="input dr-in" type="number" id="drPrice" placeholder="395000" oninput="saveDealRoom()" /></div>
+                <div class="field"><label>Lender Contact</label><input class="input dr-in" id="drLender" placeholder="Name / Phone / Email" oninput="saveDealRoom()" /></div>
+                <div class="field"><label>Title / TC Contact</label><input class="input dr-in" id="drTitle" placeholder="Name / Escrow # / Email" oninput="saveDealRoom()" /></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>Key Dates &amp; Deadlines</span></div>
+              <div class="grid grid-2">
+                <div class="field"><label>Executed Date</label><input class="input dr-in" type="date" id="drExec" oninput="saveDealRoom()" /></div>
+                <div class="field"><label>Option Period Ends</label><input class="input dr-in" type="date" id="drOpt" oninput="saveDealRoom()" /></div>
+                <div class="field"><label>Financing Deadline</label><input class="input dr-in" type="date" id="drFin" oninput="saveDealRoom()" /></div>
+                <div class="field"><label>Closing Date</label><input class="input dr-in" type="date" id="drClose" oninput="saveDealRoom()" /></div>
+              </div>
+              <div class="field"><label>Next Step / Client Update Note</label><textarea class="input dr-in" id="drNote" rows="3" placeholder="Inspection scheduled for Friday 10 AM CST; appraisal ordered." oninput="saveDealRoom()"></textarea></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title"><span>Deal Milestone Checklist</span><span class="badge" id="drProgBadge">0% Complete</span></div>
+            <div class="prog-track" style="margin-bottom:12px;"><div class="prog-fill" id="drProgBar" style="width:0%;"></div></div>
+            <div id="drMilestones"></div>
+          </div>
+        </section>
+
+        <!-- 26. LISTING LAUNCH & SHOWING PACKET BUILDER -->
+        <section class="view" id="view-launchPacket">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Go-To-Market Builder &bull; Tap In With James</div>
+              <h1 class="page-title">Listing Launch &amp; Showing Packet</h1>
+              <p class="page-sub">Combine property specs, HAR/submarket context, tax/MUD transparency, and showing notes into one client-ready packet.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyLaunchPacket()">Copy Full Packet</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">Print / Save PDF</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-title"><span>Property &amp; Positioning</span></div>
+              <div class="grid grid-2">
+                <div class="field"><label>Property Address</label><input class="input lp-in" id="lpAddr" placeholder="1402 Grand Mission Blvd, Richmond, TX" oninput="renderLaunchPreview()" /></div>
+                <div class="field"><label>List Price ($)</label><input class="input lp-in" type="number" id="lpPrice" placeholder="399000" oninput="renderLaunchPreview()" /></div>
+                <div class="field"><label>Beds / Baths / SqFt</label><input class="input lp-in" id="lpSpecs" placeholder="4 bed / 2.5 bath / 2,520 sqft" oninput="renderLaunchPreview()" /></div>
+                <div class="field"><label>Total Tax / MUD Rate</label><input class="input lp-in" id="lpTax" placeholder="2.80% (incl. 0.95% MUD)" oninput="renderLaunchPreview()" /></div>
+                <div class="field"><label>HOA Dues &amp; Amenities</label><input class="input lp-in" id="lpHoa" placeholder="$1,200/yr • Pool, trails, parks" oninput="renderLaunchPreview()" /></div>
+                <div class="field"><label>Seller Credit / Buydown</label><input class="input lp-in" id="lpCredit" placeholder="2-1 buydown / up to $8,000 credit" oninput="renderLaunchPreview()" /></div>
+              </div>
+              <div class="field"><label>Key Upgrades &amp; Selling Points</label><textarea class="input lp-in" id="lpUpgrades" rows="3" placeholder="2024 roof, covered patio, island kitchen, granite counters, no back neighbors" oninput="renderLaunchPreview()"></textarea></div>
+              <div class="field"><label>Showing Instructions / Access</label><textarea class="input lp-in" id="lpShowing" rows="2" placeholder="Vacant on Supra lockbox. Schedule via ShowingTime. Please turn off lights & lock deadbolt." oninput="renderLaunchPreview()"></textarea></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>Client-Ready Packet Preview</span><span class="badge">Ready To Share</span></div>
+              <textarea class="input" id="lpPreview" rows="16" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.55;" readonly></textarea>
+            </div>
+          </div>
+        </section>
+
       </main>
 
       <footer class="footer">Dean &amp; Co. Realty &bull; We Build Legacies &bull; James Wilson, Licensed Texas Real Estate Agent &bull; Equal Housing Opportunity</footer>
@@ -1057,7 +1335,7 @@
       dashboard: 'Dashboard', crm: 'CRM & Leads', pipeline: 'Deals Pipeline', recruit: 'Recruiting & Cap',
       matrix: 'Matrix Comps', math: 'Math & CDA', interview: 'Client Interview', guidance: 'TREC Guidance',
       scripts: 'Call & Objection Lab', social: 'Social Media Gen', mudPlaybook: 'Rates & MUD Playbook', 'ai-ops': 'AI Ops', campaigns: 'Campaigns', studio: 'Media Studio',
-      market: 'Market Data', news: 'News & Alerts', ops: 'Brokerage Ops', concepts: 'Concepts', exportHub: 'Export & Import Hub'
+      market: 'Market Data', news: 'News & Alerts', ops: 'Brokerage Ops', concepts: 'Concepts', netSheet: 'Seller Net & Offers', pitiMud: 'PITI + MUD Simulator', repairs: 'Repair Negotiator', openHouse: 'Open House Sign-In', equityRadar: 'Equity & Referral Radar', aiAudit: 'Compliance & AI Audit', watchlist: 'Submarket Watchlist', dealRoom: 'Client Deal Room', launchPacket: 'Listing Launch Packet', exportHub: 'Export & Import Hub'
     };
     const COMP_DEFAULT = [
       'Executed TREC Contract & Addenda', 'Information About Brokerage Services (IABS)',
@@ -1573,6 +1851,278 @@
       go('exportHub');
       copyEl('summaryBox', 'Market brief copied!');
     }
+
+
+    const AUDIT_DEFAULT = [
+      'Dean & Co. Realty brokerage name clearly displayed on all ads',
+      'Fair Housing–compliant language verified (property/numbers only)',
+      'Any AI-edited or virtually staged photos clearly disclosed',
+      'Texas MUD Notice signed & dated prior to contract execution',
+      'Homestead tax reset disclaimer noted on buyer payment estimates',
+      'Human agent sign-off completed before TC / client delivery'
+    ];
+    if (!Array.isArray(state.repairs)) state.repairs = [];
+    if (!Array.isArray(state.openHouse)) state.openHouse = [];
+    if (!Array.isArray(state.equity)) state.equity = [];
+    if (!Array.isArray(state.watchlist)) state.watchlist = [];
+    if (!Array.isArray(state.audit)) state.audit = AUDIT_DEFAULT.map(text => ({ text, done: false }));
+
+    function calcNetSheet() {
+      const payoff = Number(document.getElementById('nsPayoff').value || 0);
+      const commPct = Number(document.getElementById('nsComm').value || 0) / 100;
+      const title = Number(document.getElementById('nsTitle').value || 0);
+      const tax = Number(document.getElementById('nsTax').value || 0);
+      ['A', 'B', 'C'].forEach(k => {
+        const price = Number(document.getElementById('nsPrice' + k).value || 0);
+        const cred = Number(document.getElementById('nsCred' + k).value || 0);
+        const net = price - (price * commPct) - payoff - title - tax - cred;
+        document.getElementById('nsNet' + k).textContent = fmt(net);
+      });
+    }
+    function copyNetSheet() {
+      const txt = `DEAN & CO. REALTY — SELLER NET COMPARISON\nOffer A (Cash ${fmt(document.getElementById('nsPriceA').value)}): Est. Net ${document.getElementById('nsNetA').textContent}\nOffer B (Financed ${fmt(document.getElementById('nsPriceB').value)}): Est. Net ${document.getElementById('nsNetB').textContent}\nOffer C (Buydown ${fmt(document.getElementById('nsPriceC').value)}): Est. Net ${document.getElementById('nsNetC').textContent}`;
+      document.getElementById('summaryBox').value = txt; go('exportHub'); copyEl('summaryBox', 'Net sheet copied!');
+    }
+
+    function calcPiti() {
+      const price = Number(document.getElementById('pmPrice').value || 0);
+      const down = Number(document.getElementById('pmDown').value || 0) / 100;
+      const rate = Number(document.getElementById('pmRate').value || 0) / 100 / 12;
+      const hs = Number(document.getElementById('pmHs').value || 0);
+      const baseTax = Number(document.getElementById('pmBaseTax').value || 0) / 100;
+      const mudTax = Number(document.getElementById('pmMudTax').value || 0) / 100;
+      const ins = Number(document.getElementById('pmIns').value || 0) / 12;
+      const hoa = Number(document.getElementById('pmHoa').value || 0) / 12;
+      const loan = price * (1 - down);
+      const n = 360;
+      const pi = rate > 0 ? loan * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1) : loan / n;
+      const taxable = Math.max(0, price - hs);
+      const mBase = (taxable * baseTax) / 12;
+      const mMud = (price * mudTax) / 12;
+      const tot = pi + mBase + mMud + ins + hoa;
+      document.getElementById('pmPiOut').textContent = fmt(pi) + '/mo';
+      document.getElementById('pmBaseOut').textContent = fmt(mBase) + '/mo';
+      document.getElementById('pmMudOut').textContent = fmt(mMud) + '/mo';
+      document.getElementById('pmInsHoaOut').textContent = fmt(ins + hoa) + '/mo';
+      document.getElementById('pmTotalOut').textContent = fmt(tot) + '/mo';
+    }
+    function copyPiti() {
+      const txt = `DEAN & CO. REALTY — TRUE PITI + MUD ESTIMATE\nPurchase Price: ${fmt(document.getElementById('pmPrice').value)}\nP&I: ${document.getElementById('pmPiOut').textContent}\nBase Tax: ${document.getElementById('pmBaseOut').textContent}\nMUD Tax: ${document.getElementById('pmMudOut').textContent}\nInsurance + HOA: ${document.getElementById('pmInsHoaOut').textContent}\nEST. TOTAL: ${document.getElementById('pmTotalOut').textContent}`;
+      document.getElementById('summaryBox').value = txt; go('exportHub'); copyEl('summaryBox', 'PITI + MUD copied!');
+    }
+
+    function addRepair() {
+      const item = document.getElementById('repItem').value.trim(); if (!item) return;
+      state.repairs.unshift({ item, cost: Number(document.getElementById('repCost').value || 0), pri: document.getElementById('repPri').value });
+      document.getElementById('repItem').value = ''; document.getElementById('repCost').value = '';
+      save(); renderSuite();
+    }
+    function delRepair(i) { state.repairs.splice(i, 1); save(); renderSuite(); }
+    function copyRepairs() {
+      let tot = 0; const lines = ['DEAN & CO. REALTY — REPAIR / CREDIT NEGOTIATION'];
+      state.repairs.forEach((r, i) => { tot += r.cost; lines.push(`${i+1}. ${r.item} [${r.pri}] — Est. ${fmt(r.cost)}`); });
+      lines.push('', `Total Estimated Credit Ask: ${fmt(tot)}`);
+      document.getElementById('summaryBox').value = lines.join('\n'); go('exportHub'); copyEl('summaryBox', 'Repair list copied!');
+    }
+
+    function addOpenHouse() {
+      const name = document.getElementById('ohName').value.trim(); if (!name) return toast('Enter guest name');
+      const contact = document.getElementById('ohContact').value.trim();
+      const agent = document.getElementById('ohAgent').value;
+      const time = document.getElementById('ohTime').value;
+      const pre = document.getElementById('ohPre').value;
+      state.openHouse.unshift({ name, contact, agent, time, pre });
+      state.leads.unshift({ name, contact, type: 'Buyer', tier: time === '0–3 Months' ? 'Hot' : 'Warm', source: 'Open House', note: `${agent} | ${pre} | ${time}` });
+      document.getElementById('ohName').value = ''; document.getElementById('ohContact').value = '';
+      save(); renderAll(); renderSuite(); toast('Guest checked in & synced to CRM!');
+    }
+    function delOh(i) { state.openHouse.splice(i, 1); save(); renderSuite(); }
+
+    function addEquity() {
+      const name = document.getElementById('eqName').value.trim(); if (!name) return;
+      state.equity.unshift({ name, buy: Number(document.getElementById('eqBuy').value || 0), now: Number(document.getElementById('eqNow').value || 0) });
+      document.getElementById('eqName').value = ''; document.getElementById('eqBuy').value = ''; document.getElementById('eqNow').value = '';
+      save(); renderSuite();
+    }
+    function delEq(i) { state.equity.splice(i, 1); save(); renderSuite(); }
+
+    function toggleAudit(i) { state.audit[i].done = !state.audit[i].done; save(); renderSuite(); }
+    function resetAudit() { state.audit = AUDIT_DEFAULT.map(text => ({ text, done: false })); save(); renderSuite(); }
+
+    function addWatch() {
+      const area = document.getElementById('wlArea').value.trim(); if (!area) return;
+      state.watchlist.unshift({ area, band: document.getElementById('wlBand').value.trim(), note: document.getElementById('wlNote').value.trim() });
+      document.getElementById('wlArea').value = ''; document.getElementById('wlBand').value = ''; document.getElementById('wlNote').value = '';
+      save(); renderSuite();
+    }
+    function delWatch(i) { state.watchlist.splice(i, 1); save(); renderSuite(); }
+
+    function renderSuite() {
+      const repTot = state.repairs.reduce((s, r) => s + Number(r.cost || 0), 0);
+      document.getElementById('repTotalBadge').textContent = fmt(repTot) + ' est. credit';
+      document.getElementById('repList').innerHTML = state.repairs.map((r, i) =>
+        `<div class="row-card"><span><strong>${r.item}</strong> &bull; <span class="badge">${r.pri}</span></span><div style="display:flex;gap:6px;align-items:center;"><strong>${fmt(r.cost)}</strong><button class="btn btn-danger btn-sm" onclick="delRepair(${i})">×</button></div></div>`
+      ).join('') || '<div style="font-size:13px;color:var(--text-2);">No inspection items logged yet.</div>';
+
+      document.getElementById('ohCount').textContent = state.openHouse.length + ' guest' + (state.openHouse.length === 1 ? '' : 's');
+      document.getElementById('ohList').innerHTML = state.openHouse.map((o, i) =>
+        `<div class="row-card"><span><strong>${o.name}</strong> (${o.contact || '—'}) &bull; <span class="badge">${o.time}</span> ${o.pre}</span><button class="btn btn-danger btn-sm" onclick="delOh(${i})">×</button></div>`
+      ).join('') || '<div style="font-size:13px;color:var(--text-2);">No guests checked in yet.</div>';
+
+      document.getElementById('eqList').innerHTML = state.equity.map((e, i) => {
+        const gain = e.now - e.buy;
+        return `<div class="row-card"><span><strong>${e.name}</strong> &bull; Bought ${fmt(e.buy)} → Est. ${fmt(e.now)}</span><div style="display:flex;gap:6px;align-items:center;"><span class="badge ${gain >= 0 ? 'badge-ok' : 'badge-hot'}">${gain >= 0 ? '+' : ''}${fmt(gain)} eq.</span><button class="btn btn-danger btn-sm" onclick="delEq(${i})">×</button></div></div>`;
+      }).join('') || '<div style="font-size:13px;color:var(--text-2);">No past clients logged yet.</div>';
+
+      document.getElementById('auditList').innerHTML = state.audit.map((a, i) =>
+        `<div class="row-card"><label><input type="checkbox" ${a.done ? 'checked' : ''} onchange="toggleAudit(${i})" /><span>${a.text}</span></label><span class="badge ${a.done ? 'badge-ok' : ''}">${a.done ? 'Verified' : 'Pending'}</span></div>`
+      ).join('');
+
+      document.getElementById('wlList').innerHTML = state.watchlist.map((w, i) =>
+        `<div class="row-card"><div><strong>${w.area}</strong> <span class="badge">${w.band || 'All'}</span><div style="font-size:12px;color:var(--text-2);margin-top:2px;">${w.note || ''}</div></div><button class="btn btn-danger btn-sm" onclick="delWatch(${i})">×</button></div>`
+      ).join('') || '<div style="font-size:13px;color:var(--text-2);">No submarkets pinned yet.</div>';
+    }
+
+    calcNetSheet(); calcPiti(); renderSuite();
+
+
+    // ===== CLIENT & LENDER DEAL ROOM =====
+    const DR_MILES_DEFAULT = [
+      'Executed TREC Contract & Addenda Delivered',
+      'Earnest Money & Option Fee Receipts Logged',
+      'Seller Disclosure, HOA & Signed MUD Notice Verified',
+      'Inspection Completed & Repair Amendment Signed',
+      'Appraisal Ordered & Cleared',
+      'Title Commitment & Survey / T-47 Reviewed',
+      'Clear To Close (CTC) & Closing Disclosure Issued',
+      'Funded, Recorded & Keys Delivered'
+    ];
+    if (!state.dealRoom || typeof state.dealRoom !== 'object') {
+      state.dealRoom = {
+        addr: '', status: 'Under Contract', client: '', price: '',
+        lender: '', title: '', exec: '', opt: '', fin: '', close: '', note: '',
+        milestones: DR_MILES_DEFAULT.map(text => ({ text, done: false }))
+      };
+    }
+    if (!Array.isArray(state.dealRoom.milestones)) {
+      state.dealRoom.milestones = DR_MILES_DEFAULT.map(text => ({ text, done: false }));
+    }
+
+    function loadDealRoomUI() {
+      const dr = state.dealRoom;
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setV('drAddr', dr.addr); setV('drStatus', dr.status); setV('drClient', dr.client);
+      setV('drPrice', dr.price); setV('drLender', dr.lender); setV('drTitle', dr.title);
+      setV('drExec', dr.exec); setV('drOpt', dr.opt); setV('drFin', dr.fin);
+      setV('drClose', dr.close); setV('drNote', dr.note);
+      renderDealRoomMilestones();
+    }
+    function saveDealRoom() {
+      const dr = state.dealRoom;
+      const getV = id => (document.getElementById(id)?.value || '').trim();
+      dr.addr = getV('drAddr'); dr.status = getV('drStatus'); dr.client = getV('drClient');
+      dr.price = getV('drPrice'); dr.lender = getV('drLender'); dr.title = getV('drTitle');
+      dr.exec = getV('drExec'); dr.opt = getV('drOpt'); dr.fin = getV('drFin');
+      dr.close = getV('drClose'); dr.note = getV('drNote');
+      const sb = document.getElementById('drStatusBadge');
+      if (sb) sb.textContent = dr.status || 'Active';
+      save();
+    }
+    function toggleDrMilestone(i) {
+      state.dealRoom.milestones[i].done = !state.dealRoom.milestones[i].done;
+      save(); renderDealRoomMilestones();
+    }
+    function renderDealRoomMilestones() {
+      const list = state.dealRoom.milestones;
+      const done = list.filter(m => m.done).length;
+      const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+      const bar = document.getElementById('drProgBar');
+      const badge = document.getElementById('drProgBadge');
+      const sb = document.getElementById('drStatusBadge');
+      if (bar) bar.style.width = pct + '%';
+      if (badge) badge.textContent = `${pct}% Complete (${done}/${list.length})`;
+      if (sb) sb.textContent = state.dealRoom.status || 'Active';
+      const wrap = document.getElementById('drMilestones');
+      if (wrap) {
+        wrap.innerHTML = list.map((m, i) =>
+          `<div class="row-card"><label><input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleDrMilestone(${i})" /><span style="${m.done ? 'text-decoration:line-through;opacity:.65;' : ''}">${m.text}</span></label><span class="badge ${m.done ? 'badge-ok' : ''}">${m.done ? 'Done' : 'Open'}</span></div>`
+        ).join('');
+      }
+    }
+    function copyDealRoom() {
+      saveDealRoom();
+      const dr = state.dealRoom;
+      const lines = [
+        'DEAN & CO. REALTY — CLIENT & LENDER DEAL ROOM',
+        `Property: ${dr.addr || 'TBD'}`,
+        `Status: ${dr.status || 'Active'}`,
+        `Client: ${dr.client || '—'} | Price: ${dr.price ? fmt(dr.price) : '—'}`,
+        `Lender: ${dr.lender || '—'}`,
+        `Title / TC: ${dr.title || '—'}`,
+        '',
+        'KEY DATES:',
+        `• Executed: ${dr.exec || '—'}`,
+        `• Option Ends: ${dr.opt || '—'}`,
+        `• Financing Deadline: ${dr.fin || '—'}`,
+        `• Target Closing: ${dr.close || '—'}`,
+        '',
+        `UPDATE: ${dr.note || 'On track.'}`,
+        '',
+        'MILESTONES:',
+        ...dr.milestones.map(m => `${m.done ? '[x]' : '[ ]'} ${m.text}`),
+        '',
+        'James Wilson | Dean & Co. Realty — We Build Legacies.'
+      ];
+      document.getElementById('summaryBox').value = lines.join('\n');
+      go('exportHub');
+      copyEl('summaryBox', 'Deal Room status copied!');
+    }
+    function printDealRoom() { window.print(); }
+
+    // ===== LISTING LAUNCH & SHOWING PACKET BUILDER =====
+    function renderLaunchPreview() {
+      const getV = id => (document.getElementById(id)?.value || '').trim();
+      const addr = getV('lpAddr') || '[Property Address]';
+      const price = getV('lpPrice') ? fmt(getV('lpPrice')) : '[List Price]';
+      const specs = getV('lpSpecs') || '[Beds / Baths / SqFt]';
+      const tax = getV('lpTax') || '[Total Tax / MUD Rate]';
+      const hoa = getV('lpHoa') || '[HOA Dues & Amenities]';
+      const credit = getV('lpCredit') || 'Ask about seller credit / rate buydown options';
+      const upgrades = getV('lpUpgrades') || '—';
+      const showing = getV('lpShowing') || 'Schedule showing with James Wilson.';
+      const txt = [
+        'DEAN & CO. REALTY — LISTING & SHOWING PACKET',
+        'We Build Legacies | Tap In With James',
+        '============================================',
+        `PROPERTY: ${addr}`,
+        `LIST PRICE: ${price}`,
+        `SPECS: ${specs}`,
+        `TAX / MUD: ${tax}`,
+        `HOA: ${hoa}`,
+        `FINANCING INCENTIVE: ${credit}`,
+        '',
+        'KEY UPGRADES & HIGHLIGHTS:',
+        upgrades,
+        '',
+        'SHOWING INSTRUCTIONS:',
+        showing,
+        '',
+        'NOTE: Verify current MUD Notice & un-exempted tax rate prior to offer.',
+        'Contact: James Wilson | Licensed Texas Real Estate Agent | Dean & Co. Realty'
+      ].join('\n');
+      const el = document.getElementById('lpPreview');
+      if (el) el.value = txt;
+    }
+    function copyLaunchPacket() {
+      renderLaunchPreview();
+      const val = document.getElementById('lpPreview')?.value || '';
+      document.getElementById('summaryBox').value = val;
+      go('exportHub');
+      copyEl('summaryBox', 'Listing Packet copied!');
+    }
+
+    loadDealRoomUI();
+    renderLaunchPreview();
 
   </script>
 </body>
