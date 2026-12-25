@@ -403,6 +403,7 @@
         <button type="button" class="nav-btn" data-view="math" onclick="go('math')"><span class="nav-ico">◇</span><span>Math &amp; CDA</span></button>
         <button type="button" class="nav-btn" data-view="interview" onclick="go('interview')"><span class="nav-ico">▤</span><span>Client Interview</span></button>
         <button type="button" class="nav-btn" data-view="guidance" onclick="go('guidance')"><span class="nav-ico">⛨</span><span>TREC Guidance</span></button>
+        <button type="button" class="nav-btn" data-view="refresher" onclick="go('refresher')"><span class="nav-ico">◈</span><span>Process Refresher</span></button>
 
         <div class="nav-group">Scripts &amp; AI Ops</div>
         <button type="button" class="nav-btn" data-view="scripts" onclick="go('scripts')"><span class="nav-ico">☎</span><span>Call &amp; Objection Lab</span></button>
@@ -429,6 +430,7 @@
         <button type="button" class="nav-btn" data-view="ops" onclick="go('ops')"><span class="nav-ico">⚙</span><span>Brokerage Ops</span></button>
         <button type="button" class="nav-btn" data-view="concepts" onclick="go('concepts')"><span class="nav-ico">❖</span><span>Concepts</span></button>
         <button type="button" class="nav-btn" data-view="exportHub" onclick="go('exportHub')"><span class="nav-ico">⟠</span><span>Export &amp; Import Hub</span></button>
+        <button type="button" class="nav-btn" data-view="cloudR2" onclick="go('cloudR2')"><span class="nav-ico">☁</span><span>Cloudflare R2 Sync</span></button>
       </nav>
 
       <div class="sidebar-foot">
@@ -729,60 +731,108 @@
           </div>
         </section>
 
-        <!-- 9B. SOCIAL MEDIA GENERATOR -->
+        <!-- 9B. ELITE SOCIAL MEDIA & REELS CONTENT STUDIO -->
         <section class="view" id="view-social">
           <div class="page-head">
             <div>
               <div class="eyebrow">Content Engine &bull; Tap In With James</div>
-              <h1 class="page-title">Social Media Post &amp; Reel Generator</h1>
-              <p class="page-sub">Generate Fair Housing–safe captions, Reel hooks, hashtags, and CTAs for Instagram, TikTok, Facebook, and LinkedIn.</p>
+              <h1 class="page-title">Social Media &amp; Reels Studio</h1>
+              <p class="page-sub">Generate full teleprompter-ready 30–60s Reels, visual shot lists, A/B hooks, AI video prompts, captions, and Fair Housing–safe CTAs.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyAllSocial()">Copy Full Shoot Pack</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocial()">Regenerate Pack</button>
             </div>
           </div>
 
           <div class="card" style="margin-bottom:16px;">
-            <div class="card-title"><span>Post Builder</span></div>
+            <div class="card-title"><span>1. Reel &amp; Post Blueprint</span><span class="badge">Hook &rarr; Retention &rarr; CTA</span></div>
             <div class="grid grid-4">
               <div class="field">
-                <label>Post Type</label>
+                <label>Content Pillar</label>
                 <select class="input" id="smType" onchange="genSocial()">
                   <option value="just_listed">Just Listed / Property Spotlight</option>
-                  <option value="rate_edu">Interest Rate &amp; Buydown Education</option>
+                  <option value="rate_edu">Interest Rate &amp; 2-1 Buydown</option>
                   <option value="mud_edu">Texas MUD Tax Explained</option>
                   <option value="buyer_tip">Buyer Mistake / Pro Tip</option>
                   <option value="seller_tip">Seller Equity &amp; Prep Tip</option>
                   <option value="investor_deal">Investor Cash-Flow Breakdown</option>
-                  <option value="open_house">Open House Invite</option>
+                  <option value="open_house">Open House / Tour Invite</option>
+                  <option value="price_compare">What $X Gets You Comparison</option>
+                  <option value="myth_bust">Real Estate Myth Buster</option>
                   <option value="brand_reel">Personal Brand / Tap In With James</option>
                 </select>
               </div>
               <div class="field">
                 <label>Platform</label>
                 <select class="input" id="smPlat" onchange="genSocial()">
-                  <option value="instagram">Instagram / Reels</option>
-                  <option value="tiktok">TikTok / Shorts</option>
-                  <option value="facebook">Facebook</option>
-                  <option value="linkedin">LinkedIn</option>
+                  <option value="instagram">Instagram Reels (9:16)</option>
+                  <option value="tiktok">TikTok / Shorts (9:16)</option>
+                  <option value="facebook">Facebook Video / Feed</option>
+                  <option value="linkedin">LinkedIn Authority Post</option>
                 </select>
               </div>
-              <div class="field"><label>Area / Address</label><input class="input" id="smArea" value="Richmond, TX" oninput="genSocial()" /></div>
-              <div class="field"><label>Key Detail / Price / Stat</label><input class="input" id="smDetail" value="4 bed • $395,000 • 2-1 buydown available" oninput="genSocial()" /></div>
+              <div class="field">
+                <label>Hook Psychology</label>
+                <select class="input" id="smHookStyle" onchange="genSocial()">
+                  <option value="insider">Insider / Contrarian</option>
+                  <option value="value">Value Reveal / Numbers</option>
+                  <option value="question">Direct Question</option>
+                  <option value="mistake">Mistake / Warning</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Target Length</label>
+                <select class="input" id="smLen" onchange="genSocial()">
+                  <option value="15s">15 sec (Fast Loop)</option>
+                  <option value="30s" selected>30 sec (High Retention)</option>
+                  <option value="45s">45 sec (Teleprompter Deep Dive)</option>
+                  <option value="60s">60 sec (Full Story + Proof)</option>
+                </select>
+              </div>
             </div>
             <div class="grid grid-2">
-              <div class="field"><label>Video Hook (First 3 Seconds)</label><input class="input" id="smHook" /></div>
-              <div class="field"><label>What To Show On Screen</label><input class="input" id="smVisual" /></div>
-            </div>
-            <div class="field"><label>Caption + CTA + Hashtags</label><textarea class="input" id="smCaption" rows="7" style="font-size:13px;line-height:1.55;"></textarea></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smCaption','Caption copied!')">Copy Caption</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smHook','Hook copied!')">Copy Hook</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocial()">Regenerate</button>
+              <div class="field"><label>Area / Neighborhood / Address</label><input class="input" id="smArea" value="Richmond, TX" oninput="genSocial()" /></div>
+              <div class="field"><label>Key Detail / Price / Stat</label><input class="input" id="smDetail" value="4 bed • $395,000 • 2-1 buydown available" oninput="genSocial()" /></div>
             </div>
           </div>
-          <div class="card">
-            <div class="card-title"><span>Fair Housing &amp; TREC Quick Check</span></div>
-            <p style="font-size:12.5px;color:var(--text-2);line-height:1.55;">
-              Describe the <strong>property, numbers, amenities, and process</strong> — never describe who "should" live in a neighborhood. Include your brokerage name (<strong>Dean &amp; Co. Realty</strong>) and keep TREC advertising rules in mind before hitting publish.
-            </p>
+
+          <div class="grid grid-2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-title"><span>2. Scroll-Stopping Hooks (A/B Test)</span><button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smHook','Primary hook copied!')">Copy Hook</button></div>
+              <div class="field"><label>Primary Hook (0–3s Spoken + On-Screen)</label><input class="input" id="smHook" /></div>
+              <div class="field"><label>Alternate B-Test Hook</label><input class="input" id="smHookAlt" /></div>
+              <div class="field"><label>Visual Action &amp; B-Roll Direction</label><textarea class="input" id="smVisual" rows="3"></textarea></div>
+              <div class="field"><label>AI Video / B-Roll Prompt (Flow, Kling, HeyGen)</label><textarea class="input" id="smAiPrompt" rows="3" style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;"></textarea></div>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smAiPrompt','AI video prompt copied!')">Copy AI Prompt</button>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>3. Full Teleprompter Reel Script</span><button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smScript','Teleprompter script copied!')">Copy Script</button></div>
+              <textarea class="input" id="smScript" rows="12" style="font-size:13px;line-height:1.6;"></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-title"><span>4. Caption, CTA &amp; Hashtags</span><button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smCaption','Caption copied!')">Copy Caption</button></div>
+              <textarea class="input" id="smCaption" rows="8" style="font-size:13px;line-height:1.55;"></textarea>
+            </div>
+            <div class="card">
+              <div class="card-title"><span>5. Viral Hook Bank &amp; Compliance Check</span></div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>On-Screen Caption Rule</strong>
+                <span style="font-size:12px;color:var(--text-2);">Keep hooks under 10 words on screen for Instagram/TikTok since many viewers scroll muted. Pair your opening line with movement or a pattern-interrupt framing.</span>
+              </div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>Deliver On The Promise</strong>
+                <span style="font-size:12px;color:var(--text-2);">Never clickbait without answering the hook within 10–15 seconds. Lead with hyper-local numbers (HAR median, MUD tax, payment deltas).</span>
+              </div>
+              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <strong>Fair Housing &amp; TREC Sign-Off</strong>
+                <span style="font-size:12px;color:var(--text-2);">Describe property features, math, and process — never who "should" live in a neighborhood. Always display <strong>Dean &amp; Co. Realty</strong> clearly.</span>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1311,6 +1361,169 @@
           </div>
         </section>
 
+
+        <!-- 27. CLOUDFLARE R2 CLOUD SYNC & FILE VAULT (10 GB FREE) -->
+        <section class="view" id="view-cloudR2">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Cross-Device Storage &bull; 10 GB Free Tier</div>
+              <h1 class="page-title">Cloudflare R2 Cloud Sync</h1>
+              <p class="page-sub">Push &amp; pull your entire Dean &amp; Co. workspace across iPhone and desktop, and upload listing photos or PDFs straight to your R2 bucket via your Worker.</p>
+            </div>
+            <span class="badge" id="r2Badge">Not Configured</span>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="card-title"><span>1. Worker Connection</span><span class="badge">Zero Exposed Keys</span></div>
+              <div class="field"><label>Cloudflare Worker URL</label><input class="input" id="r2Url" placeholder="https://deanco-sync.yourname.workers.dev" /></div>
+              <div class="field"><label>Sync PIN (X-Sync-Pin)</label><input class="input" type="password" id="r2Pin" placeholder="Your private Worker secret PIN" /></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button type="button" class="btn btn-gold btn-sm" onclick="r2SaveConfig()">Save Connection</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="r2TestConnection()">Test Status</button>
+              </div>
+              <p style="font-size:11.5px;color:var(--text-dim);margin-top:10px;line-height:1.45;">
+                Your Worker URL and PIN are saved only in this browser&rsquo;s <code>localStorage</code>. Your R2 Secret Access Key never touches your HTML.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>2. Workspace Sync (state.json)</span></div>
+              <p style="font-size:12.5px;color:var(--text-2);margin-bottom:12px;line-height:1.5;">
+                <strong>Push</strong> saves all 26 modules (CRM, deals, tasks, mileage, Deal Room, Packet Builder, equity radar, repairs, watchlist) to R2. <strong>Pull</strong> loads the latest cloud copy onto this device.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <button type="button" class="btn btn-gold" onclick="r2PushState()">↑ Push To R2</button>
+                <button type="button" class="btn btn-ghost" onclick="r2PullState()">↓ Pull From R2</button>
+              </div>
+              <div class="row-card" style="font-size:12px;"><span>Last Sync</span><strong id="r2LastSync">Never</strong></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>3. Upload Listing Photo / Contract PDF to R2</span><span class="badge">10 GB Free &bull; $0 Egress</span></div>
+            <div class="grid grid-3">
+              <div class="field"><label>Select File (PDF, JPG, PNG, MP4)</label><input class="input" type="file" id="r2File" /></div>
+              <div class="field"><label>Optional Folder / Key Prefix</label><input class="input" id="r2Prefix" value="deals/" placeholder="deals/ or listings/" /></div>
+              <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-gold" onclick="r2UploadFile()">Upload File To R2</button></div>
+            </div>
+            <div id="r2UploadOut" style="margin-top:10px;font-size:12.5px;color:var(--text-2);"></div>
+          </div>
+        </section>
+
+
+        <!-- 28. REAL ESTATE PROCESS REFRESHER (BUYER / SELLER / INVESTOR + WATCH-OUTS) -->
+        <section class="view" id="view-refresher">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Texas Advisory Field Manual &bull; Quick Refresher</div>
+              <h1 class="page-title">Real Estate Process Refresher</h1>
+              <p class="page-sub">Step-by-step lifecycle for Buyers, Sellers, and Investors — plus red flags, fraud checks, and advisor tips to protect every deal.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyRefresher()">Copy Current Playbook</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+            <button type="button" class="btn btn-gold btn-sm ref-tab" id="rtBuyer" onclick="showRefTab('buyer')">1. Buyer Process</button>
+            <button type="button" class="btn btn-ghost btn-sm ref-tab" id="rtSeller" onclick="showRefTab('seller')">2. Seller Process</button>
+            <button type="button" class="btn btn-ghost btn-sm ref-tab" id="rtInvestor" onclick="showRefTab('investor')">3. Investor Process</button>
+            <button type="button" class="btn btn-ghost btn-sm ref-tab" id="rtWatch" onclick="showRefTab('watch')">4. Watch-Outs &amp; Advisor Tips</button>
+          </div>
+
+          <!-- BUYER TAB -->
+          <div id="ref-buyer" class="ref-pane">
+            <div class="card">
+              <div class="card-title"><span>Buyer Transaction Lifecycle (Texas)</span><span class="badge">10 Steps</span></div>
+              <div class="row-card"><div><strong>1. Consultation, Pre-Approval &amp; Buyer Agreement</strong><div style="font-size:12px;color:var(--text-2);">Verify loan readiness, down payment funds, and sign IABS + written Buyer Representation Agreement before touring.</div></div><span class="badge">Start</span></div>
+              <div class="row-card"><div><strong>2. Home Search &amp; Total Payment Check</strong><div style="font-size:12px;color:var(--text-2);">Evaluate full PITI + MUD + HOA + un-exempted tax reset before getting emotionally attached to a sticker price.</div></div><span class="badge">Discovery</span></div>
+              <div class="row-card"><div><strong>3. Make Offer &amp; Negotiate Terms</strong><div style="font-size:12px;color:var(--text-2);">Structure price, seller-paid closing credits / 2-1 buydown, option days, financing contingency, and closing date.</div></div><span class="badge">Offer</span></div>
+              <div class="row-card"><div><strong>4. Executed Contract (Effective Date)</strong><div style="font-size:12px;color:var(--text-2);">The day the last party signs &amp; notice is delivered sets the Effective Date — every contract deadline counts from here.</div></div><span class="badge badge-ok">Clock Starts</span></div>
+              <div class="row-card"><div><strong>5. Open Escrow, Earnest Money &amp; Option Fee</strong><div style="font-size:12px;color:var(--text-2);">Deliver earnest money and option fee on time; verify wire instructions by phone using a known number to prevent wire fraud.</div></div><span class="badge">Escrow</span></div>
+              <div class="row-card"><div><strong>6. Inspections &amp; Due Diligence (Option Period)</strong><div style="font-size:12px;color:var(--text-2);">Inspect roof, foundation, HVAC, plumbing, electrical, sewer, and pests. Review Seller Disclosure, HOA, and signed MUD Notice.</div></div><span class="badge">Diligence</span></div>
+              <div class="row-card"><div><strong>7. Negotiate Repairs or Credits</strong><div style="font-size:12px;color:var(--text-2);">Submit clean repair amendment before 5 PM CST on the last option day — credits often beat seller-rushed repairs.</div></div><span class="badge">Negotiate</span></div>
+              <div class="row-card"><div><strong>8. Appraisal &amp; Final Underwriting</strong><div style="font-size:12px;color:var(--text-2);">Lender orders appraisal and verifies income/assets. Remind buyers: no new cars, credit cards, or job changes before closing!</div></div><span class="badge">Lender</span></div>
+              <div class="row-card"><div><strong>9. Title Review, Survey / T-47 &amp; Insurance</strong><div style="font-size:12px;color:var(--text-2);">Clear liens/encumbrances, confirm homeowner’s insurance quote (watch roof age &amp; wind/hail), and receive Closing Disclosure (CD).</div></div><span class="badge">Title</span></div>
+              <div class="row-card"><div><strong>10. Final Walkthrough, Sign, Fund &amp; Keys</strong><div style="font-size:12px;color:var(--text-2);">Confirm agreed repairs and property condition, sign closing docs, fund loan, record deed, and hand over keys.</div></div><span class="badge badge-ok">Closed</span></div>
+            </div>
+          </div>
+
+          <!-- SELLER TAB -->
+          <div id="ref-seller" class="ref-pane" style="display:none;">
+            <div class="card">
+              <div class="card-title"><span>Seller Transaction Lifecycle (Texas)</span><span class="badge">9 Steps</span></div>
+              <div class="row-card"><div><strong>1. Listing Consult, Comps &amp; Net Sheet</strong><div style="font-size:12px;color:var(--text-2);">Present HAR/Matrix comps, Days on Market reality, and exact Seller Net Sheet showing payoff, fees, and tax prorations.</div></div><span class="badge">Strategy</span></div>
+              <div class="row-card"><div><strong>2. Verify Ownership &amp; Prep Disclosures</strong><div style="font-size:12px;color:var(--text-2);">Confirm legal owner identity, gather prior survey/T-47, HOA info, Seller Disclosure, and signed Texas MUD Notice upfront.</div></div><span class="badge">Compliance</span></div>
+              <div class="row-card"><div><strong>3. Make-Ready, Staging &amp; Media Production</strong><div style="font-size:12px;color:var(--text-2);">Declutter, handle minor repairs, shoot pro photos/Reels, and disclose any virtual staging or AI photo edits clearly.</div></div><span class="badge">Launch</span></div>
+              <div class="row-card"><div><strong>4. Go Live on HAR / MLS &amp; Marketing Push</strong><div style="font-size:12px;color:var(--text-2);">Syndicate listing, host open house, run Reels/DM campaign, and highlight seller-paid rate buydown options if traffic slows.</div></div><span class="badge">Active</span></div>
+              <div class="row-card"><div><strong>5. Review &amp; Compare Offers</strong><div style="font-size:12px;color:var(--text-2);">Compare net proceeds, financing strength, pre-approval letter, option days, and closing timeline — not just top-line price.</div></div><span class="badge">Offers</span></div>
+              <div class="row-card"><div><strong>6. Execute Contract &amp; Track Deadlines</strong><div style="font-size:12px;color:var(--text-2);">Calendar option end, financing deadline, and confirm buyer’s earnest money and option fee receipts immediately.</div></div><span class="badge badge-ok">Contract</span></div>
+              <div class="row-card"><div><strong>7. Inspections, Repairs &amp; Appraisal Access</strong><div style="font-size:12px;color:var(--text-2);">Maintain utilities for inspections; evaluate repair asks objectively and provide comps/upgrades list for the appraiser.</div></div><span class="badge">Diligence</span></div>
+              <div class="row-card"><div><strong>8. Title Clear, Payoff &amp; Closing Prep</strong><div style="font-size:12px;color:var(--text-2);">Title pulls mortgage payoff, HOA resale certificate, and clears any liens; confirm seller moving/cleaning schedule.</div></div><span class="badge">Escrow</span></div>
+              <div class="row-card"><div><strong>9. Closing, Funding &amp; Equity Payout</strong><div style="font-size:12px;color:var(--text-2);">Sign closing packet, cancel hazard insurance after funding, transfer utilities, and receive net proceeds via wire/check.</div></div><span class="badge badge-ok">Funded</span></div>
+            </div>
+          </div>
+
+          <!-- INVESTOR TAB -->
+          <div id="ref-investor" class="ref-pane" style="display:none;">
+            <div class="card">
+              <div class="card-title"><span>Investor Acquisition Lifecycle</span><span class="badge">6 Phases</span></div>
+              <div class="row-card"><div><strong>1. Deal Sourcing &amp; Buy-Box Filter</strong><div style="font-size:12px;color:var(--text-2);">Target properties matching cash-flow, neighborhood, tax rate, and rehab/exit criteria across on-market and off-market pipelines.</div></div><span class="badge">Source</span></div>
+              <div class="row-card"><div><strong>2. Underwriting &amp; Un-Exempted Tax Math</strong><div style="font-size:12px;color:var(--text-2);">Model realistic rents, vacancy, maintenance, CapEx, HOA, insurance, and FULL un-exempted county + school + MUD taxes.</div></div><span class="badge">Numbers</span></div>
+              <div class="row-card"><div><strong>3. Offer / Letter of Intent (LOI)</strong><div style="font-size:12px;color:var(--text-2);">Submit terms outlining price, earnest money, inspection window, financing type (DSCR / hard money / cash), and closing date.</div></div><span class="badge">LOI / PSA</span></div>
+              <div class="row-card"><div><strong>4. Deep Due Diligence &amp; Lease Audit</strong><div style="font-size:12px;color:var(--text-2);">Verify existing leases, rent rolls, security deposits, foundation/roof/MEP costs, city permits, and municipal code liens.</div></div><span class="badge">Audit</span></div>
+              <div class="row-card"><div><strong>5. Financing, Entity &amp; Title Close</strong><div style="font-size:12px;color:var(--text-2);">Align LLC/entity docs, lender draw schedules, landlord insurance, and Texas attorney review on any owner-financed/wrap notes.</div></div><span class="badge">Close</span></div>
+              <div class="row-card"><div><strong>6. Rehab, Make-Ready &amp; Asset Transition</strong><div style="font-size:12px;color:var(--text-2);">Onboard property management or contractor scope, collect deposits, lease up, and track ROI / refinance equity targets.</div></div><span class="badge badge-ok">Stabilize</span></div>
+            </div>
+          </div>
+
+          <!-- WATCH-OUTS & ADVISOR TIPS TAB -->
+          <div id="ref-watch" class="ref-pane" style="display:none;">
+            <div class="grid grid-2">
+              <div class="card">
+                <div class="card-title"><span>High-Alert Red Flags</span><span class="badge badge-hot">Protect Clients</span></div>
+                <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:3px;">
+                  <strong>Seller Impersonation / Title Fraud</strong>
+                  <span style="font-size:12px;color:var(--text-2);">Vacant home/land, remote-only seller, refuses video call, below-market quick cash demand, or pushes own notary/unknown title company. Always cross-check owner records on the appraisal district site.</span>
+                </div>
+                <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:3px;">
+                  <strong>Wire Fraud Attempts</strong>
+                  <span style="font-size:12px;color:var(--text-2);">Any last-minute email changing wiring instructions is a massive red flag. Advise clients to call the title officer at a verified phone number before sending a single dollar.</span>
+                </div>
+                <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:3px;">
+                  <strong>Cosmetic Flips Hiding Major Defects</strong>
+                  <span style="font-size:12px;color:var(--text-2);">Fresh paint and LVP can mask foundation cracks, roof leaks, mold/water stains, outdated wiring, or unpermitted renovations. Put inspection recommendations in writing.</span>
+                </div>
+                <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:3px;">
+                  <strong>Sight-Unseen &amp; Missing Record Liability</strong>
+                  <span style="font-size:12px;color:var(--text-2);">If a buyer buys remotely or waives inspections, document your recommendation and their informed decision in writing. Report defects objectively — never guess or minimize.</span>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title"><span>Elite Texas Advisor Tips</span><span class="badge badge-ok">Win Deals</span></div>
+                <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:3px;">
+                  <strong>Verify MUD Notice Timing First</strong>
+                  <span style="font-size:12px;color:var(--text-2);">Deliver the current signed Texas MUD Notice <em>before</em> contract execution whenever possible so the buyer doesn’t gain late termination rights.</span>
+                </div>
+                <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:3px;">
+                  <strong>Sell Monthly Payment, Not Just Price</strong>
+                  <span style="font-size:12px;color:var(--text-2);">Pair a seller-paid 2-1 buydown with clear PITI + MUD + HOA math so both buyers and sellers see why a credit can beat a steep price cut.</span>
+                </div>
+                <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:3px;">
+                  <strong>Calendar Every Clock on Effective Date</strong>
+                  <span style="font-size:12px;color:var(--text-2);">Moment the last signature lands: log earnest money deadline, option period 5 PM CST cutoff, financing approval, and closing date inside the <strong>Client Deal Room</strong>.</span>
+                </div>
+                <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:3px;">
+                  <strong>Always Verify Title, Survey &amp; Tax Reset</strong>
+                  <span style="font-size:12px;color:var(--text-2);">Never quote the seller’s homestead-exempt tax bill as an investor’s or new buyer’s permanent payment. Check HOA fees, liens, and permit history early.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
 
       <footer class="footer">Dean &amp; Co. Realty &bull; We Build Legacies &bull; James Wilson, Licensed Texas Real Estate Agent &bull; Equal Housing Opportunity</footer>
@@ -1333,9 +1546,9 @@
     const MILE_RATE = 0.70;
     const TITLES = {
       dashboard: 'Dashboard', crm: 'CRM & Leads', pipeline: 'Deals Pipeline', recruit: 'Recruiting & Cap',
-      matrix: 'Matrix Comps', math: 'Math & CDA', interview: 'Client Interview', guidance: 'TREC Guidance',
+      matrix: 'Matrix Comps', math: 'Math & CDA', interview: 'Client Interview', guidance: 'TREC Guidance', refresher: 'Process Refresher',
       scripts: 'Call & Objection Lab', social: 'Social Media Gen', mudPlaybook: 'Rates & MUD Playbook', 'ai-ops': 'AI Ops', campaigns: 'Campaigns', studio: 'Media Studio',
-      market: 'Market Data', news: 'News & Alerts', ops: 'Brokerage Ops', concepts: 'Concepts', netSheet: 'Seller Net & Offers', pitiMud: 'PITI + MUD Simulator', repairs: 'Repair Negotiator', openHouse: 'Open House Sign-In', equityRadar: 'Equity & Referral Radar', aiAudit: 'Compliance & AI Audit', watchlist: 'Submarket Watchlist', dealRoom: 'Client Deal Room', launchPacket: 'Listing Launch Packet', exportHub: 'Export & Import Hub'
+      market: 'Market Data', news: 'News & Alerts', ops: 'Brokerage Ops', concepts: 'Concepts', netSheet: 'Seller Net & Offers', pitiMud: 'PITI + MUD Simulator', repairs: 'Repair Negotiator', openHouse: 'Open House Sign-In', equityRadar: 'Equity & Referral Radar', aiAudit: 'Compliance & AI Audit', watchlist: 'Submarket Watchlist', dealRoom: 'Client Deal Room', launchPacket: 'Listing Launch Packet', exportHub: 'Export & Import Hub', cloudR2: 'Cloudflare R2 Sync'
     };
     const COMP_DEFAULT = [
       'Executed TREC Contract & Addenda', 'Information About Brokerage Services (IABS)',
@@ -1758,62 +1971,301 @@
 
     // ===== SOCIAL MEDIA GENERATOR =====
     function genSocial() {
-      const t = document.getElementById('smType').value;
-      const plat = document.getElementById('smPlat').value;
-      const area = (document.getElementById('smArea').value || 'Richmond, TX').trim();
-      const det = (document.getElementById('smDetail').value || '4 bed • $395,000').trim();
+      const t = document.getElementById('smType')?.value || 'just_listed';
+      const plat = document.getElementById('smPlat')?.value || 'instagram';
+      const hStyle = document.getElementById('smHookStyle')?.value || 'insider';
+      const len = document.getElementById('smLen')?.value || '30s';
+      const area = (document.getElementById('smArea')?.value || 'Richmond, TX').trim();
+      const det = (document.getElementById('smDetail')?.value || '4 bed • $395,000').trim();
       const tagMap = {
         instagram: '#HoustonRealEstate #RichmondTX #TapInWithJames #DeanAndCoRealty #WeBuildLegacies',
         tiktok: '#HoustonHomes #TexasRealEstate #FirstTimeBuyer #TapInWithJames',
         facebook: '#HoustonTX #TexasRealtor #DeanAndCoRealty #RealEstateTips',
         linkedin: '#TexasRealEstate #HoustonMarket #RealEstateAdvisory #DeanAndCoRealty'
       };
-      const presets = {
-        just_listed: {
-          h: `“You need to see what ${det} gets you in ${area} right now...”`,
-          v: `Quick 3-second curb appeal pan → bright kitchen island → covered patio.`,
-          c: `Just hit the market in ${area}! 🏡\n\nHighlights: ${det}\nClean layout, strong location, and ready for private tours.\n\nWant the full photo gallery, total tax/MUD rate breakdown, and payment estimate? Comment "TOUR" or DM me directly.\n\nJames Wilson | Dean & Co. Realty\nWe Build Legacies.\n\n${tagMap[plat]}`
+      const hookBank = {
+        insider: {
+          h: `Nobody tells buyers this about ${area} before they tour…`,
+          alt: `The part of buying in ${area} most agents skip over:`
         },
-        rate_edu: {
-          h: `“Stop waiting for rates to drop before running THIS number.”`,
-          v: `Split-screen whiteboard or phone screen showing 2-1 buydown monthly savings.`,
-          c: `Everyone talks about interest rates — almost nobody talks about how seller credits + a 2-1 buydown can lower your monthly payment TODAY.\n\nIn ${area} (${det}), negotiating smart credits often beats waiting on headlines.\n\nDM "NUMBERS" and I’ll run a side-by-side payment comparison for your budget.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
+        value: {
+          h: `What ${det} actually gets you in ${area} right now:`,
+          alt: `Here’s the real monthly math on ${det} in ${area}.`
         },
-        mud_edu: {
-          h: `“Why two $400K homes in ${area} can have a $400/mo payment gap.”`,
-          v: `Walk past a neighborhood pool/trail → overlay PITI + MUD graphic on screen.`,
-          c: `Texas MUD Tax Explained in 15 Seconds:\n\nMUD stands for Municipal Utility District — it helps fund water, sewer, roads, drainage, and amenities in developing communities around ${area}.\n\nAlways check the FULL tax rate (not just the home price!) before writing an offer.\n\nNeed a clear payment sheet before touring? Comment "MUD" and I’ll send it.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
+        question: {
+          h: `Would you buy in ${area} right now — or wait it out?`,
+          alt: `Do you know the true monthly cost of ${area}?`
         },
-        buyer_tip: {
-          h: `“3 mistakes buyers in ${area} make before signing a contract.”`,
-          v: `Talking-head walking shot with clean captions popping up 1-2-3.`,
-          c: `Buying in ${area}? Watch out for these 3 costly surprises:\n1. Focusing on sticker price instead of full PITI + MUD + HOA.\n2. Using the seller’s homestead-exempt tax bill as your future payment.\n3. Skipping seller-paid closing credits or rate buydown negotiations.\n\nSave this post before your next showing & DM "BUYER" for my checklist.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
-        },
-        seller_tip: {
-          h: `“Before you cut your price by $15K in ${area}, try THIS first.”`,
-          v: `Simple text overlay comparing a $15K price cut vs. a buyer rate buydown credit.`,
-          c: `Sellers in ${area} — a strategic seller credit toward a buyer’s rate buydown often lowers their monthly payment FAR more than a price drop of the same amount.\n\nPlus, having your signed Texas disclosures and MUD Notice ready upfront keeps deals from falling apart during option period.\n\nThinking about listing? DM "EQUITY" for a custom net sheet.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
-        },
-        investor_deal: {
-          h: `“How I underwrite a rental in ${area} so it actually cash-flows.”`,
-          v: `B-roll of exterior + clean spreadsheet/calculator overlay.`,
-          c: `Investor reality check in ${area} (${det}):\n• Model the REAL un-exempted total tax rate (including MUD)\n• Underwrite on today’s rate — never gamble on a future refi\n• Double-check HOA rules and roof/HVAC age before option expires\n\nWant off-market or cash-flow deal sheets? DM "INVEST".\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
-        },
-        open_house: {
-          h: `“Come tour this home in ${area} with me this weekend!”`,
-          v: `Door-opening transition shot into the living room.`,
-          c: `OPEN HOUSE ALERT — ${area}!\n\n${det}\nCome walk the floor plan in person, grab a full payment/tax breakdown sheet, and ask any questions about buying or selling in Texas.\n\nDM "OPEN" for address & times.\n\nJames Wilson | Dean & Co. Realty\n${tagMap[plat]}`
-        },
-        brand_reel: {
-          h: `“Real People. Real Property. Real Moves.”`,
-          v: `Cinematic b-roll in Houston/Richmond, sharp blazer/casual fit, confident pacing.`,
-          c: `Whether you’re buying your first home, moving up in ${area}, or building a rental portfolio, you deserve clear numbers — not hype.\n\nNo pressure. Just strategy, transparency, and execution.\n\nTap In With James | Dean & Co. Realty\nWe Build Legacies.\n\n${tagMap[plat]}`
+        mistake: {
+          h: `Stop scrolling if you’re buying in ${area} — avoid this mistake.`,
+          alt: `This one oversight costs ${area} buyers hundreds every month.`
         }
       };
-      const p = presets[t];
-      document.getElementById('smHook').value = p.h;
+      const hb = hookBank[hStyle] || hookBank.insider;
+      const bodyMap = {
+        just_listed: {
+          v: `[0–3s] Fast walk-in from curb appeal → [3–12s] Bright island kitchen pan → [12–22s] Primary suite & backyard → [22s+] Direct-to-camera CTA.`,
+          ai: `Vertical 9:16 cinematic real estate showcase, golden hour suburban luxury home exterior in ${area}, smooth gimbal push-in through modern glass front door to bright open-concept kitchen island, natural warm lighting, photorealistic, crisp 4K.`,
+          s: `[0–3s HOOK]
+"${hb.h}"
+
+[3–15s VALUE / TOUR]
+"We’re right here in ${area} looking at ${det}. Natural light pours into the living space, the kitchen is built for real hosting, and the layout actually flows."
+
+[15–25s NUMBERS / PROOF]
+"Before you fall in love with ANY home out here, I always break down the full monthly payment — principal, interest, taxes, MUD, and HOA — so there are zero surprises."
+
+[25s+ CTA (${len})]
+"Comment 'TOUR' or Tap In With James for the full gallery and payment sheet. We Build Legacies."`,
+          c: `Just hit the market in ${area}! 🏡
+
+Highlights: ${det}
+Before touring, get the full payment breakdown (including tax/MUD rates & available credits).
+
+Comment "TOUR" or DM me directly for a private showing.
+
+James Wilson | Dean & Co. Realty
+We Build Legacies.
+
+${tagMap[plat]}`
+        },
+        rate_edu: {
+          v: `[0–3s] Direct-to-camera pattern interrupt → [3–15s] Overlay simple 2-1 buydown comparison graphic → [15s+] Walk-and-talk close.`,
+          ai: `Vertical 9:16 sleek modern real estate advisor speaking confidently in a luxury dimly lit Houston office, subtle warm gold rim light, floating minimal architectural house outline aesthetic in background, crisp 4K.`,
+          s: `[0–3s HOOK]
+"${hb.h}"
+
+[3–18s BREAKDOWN]
+"Everyone’s staring at the headline mortgage rate while missing the real lever: seller-paid credits. On a home like ${det} in ${area}, negotiating a 2-1 buydown lowers your payment right now without waiting on the Fed."
+
+[18s+ CTA (${len})]
+"DM 'NUMBERS' and I’ll run a side-by-side payment comparison for your budget. Tap In With James."`,
+          c: `Headline rates don’t tell the whole story.
+
+In ${area} (${det}), negotiating seller credits toward a 2-1 buydown can often lower your monthly payment right now far more than waiting on headlines.
+
+DM "NUMBERS" for your custom side-by-side sheet.
+
+James Wilson | Dean & Co. Realty
+${tagMap[plat]}`
+        },
+        mud_edu: {
+          v: `[0–3s] Standing by neighborhood entrance/trail → [3–15s] On-screen text: PITI + MUD + HOA → [15s+] Show two equal-price homes with different payments.`,
+          ai: `Vertical 9:16 drone-style establishing shot over a master-planned Texas community in ${area} with parks, walking trails, and modern homes, sunny clear sky, smooth forward glide, ultra-realistic 4K.`,
+          s: `[0–3s HOOK]
+"${hb.h}"
+
+[3–18s EXPLAINER]
+"In Texas, MUD stands for Municipal Utility District — it funds water, sewer, drainage, roads, and amenities in newer communities around ${area}. Two homes with the exact same price tag can have totally different monthly payments because of MUD tax."
+
+[18s+ CTA (${len})]
+"Always check the full tax rate before writing an offer. Comment 'MUD' and I’ll send you my Texas payment sheet."`,
+          c: `Why two same-priced homes in ${area} can have completely different monthly payments:
+
+Texas MUD taxes fund infrastructure & amenities — transparent numbers upfront keep you protected at closing.
+
+Comment "MUD" for my buyer payment checklist.
+
+James Wilson | Dean & Co. Realty
+${tagMap[plat]}`
+        },
+        buyer_tip: {
+          v: `[0–3s] Finger-count 1-2-3 on camera → [3–20s] Fast jump cuts for each tip with bold yellow/gold captions.`,
+          ai: `Vertical 9:16 dynamic lifestyle shot of a sharp Texas realtor walking through a bright modern foyer checking a tablet, cinematic shallow depth of field, warm luxury color grading.`,
+          s: `[0–3s HOOK]
+"${hb.h}"
+
+[3–20s THREE TIPS]
+"One: Never focus only on sticker price — check full PITI, MUD, and HOA. Two: Never trust the seller’s homestead-exempt tax bill as your future payment. Three: Ask about seller credits or a rate buydown before stretching your monthly budget."
+
+[20s+ CTA (${len})]
+"Save this before your next tour, and DM 'BUYER' for my step-by-step checklist."`,
+          c: `Buying in ${area}? Save these 3 rules before signing a contract:
+1. Look at full PITI + MUD + HOA.
+2. Watch out for homestead exemption tax resets.
+3. Negotiate seller credits / buydowns smartly.
+
+DM "BUYER" for my Texas Buyer Checklist.
+
+James Wilson | Dean & Co. Realty
+${tagMap[plat]}`
+        },
+        seller_tip: {
+          v: `[0–3s] Show whiteboard/phone comparison: $15K price cut vs. buydown credit → [15s+] Walk-through of staged living room.`,
+          ai: `Vertical 9:16 crisp overhead shot of sleek architectural contract documents, brass pen, and house keys on dark marble desk, soft warm luxury lighting, slow push-in.`,
+          s: `[0–3s HOOK]
+"${hb.h}"
+
+[3–18s STRATEGY]
+"Sellers in ${area} — before dropping your price by $10K or $15K, run the math on offering a buyer credit toward a rate buydown. It can lower the buyer’s monthly payment way more than a price cut, while helping protect your final net."
+
+[18s+ CTA (${len})]
+"Thinking about listing? DM 'EQUITY' and I’ll build your Seller Net Sheet."`,
+          c: `Sellers in ${area}: a smart buyer credit often beats a steep price cut.
+
+Plus, prepping your disclosures and signed Texas MUD Notice upfront keeps deals from stalling during option period.
+
+DM "EQUITY" for your custom net sheet.
+
+James Wilson | Dean & Co. Realty
+${tagMap[plat]}`
+        },
+        investor_deal: {
+          v: `[0–3s] Exterior curb shot → [3–20s] Clean calculator overlay: Rent − PITI − MUD − CapEx.`,
+          ai: `Vertical 9:16 modern single-family rental home exterior in Texas suburb, crisp daylight architectural photography aesthetic, subtle smooth camera pan.`,
+          s: `[0–3s HOOK]
+"${hb.h}"
+
+[3–18s UNDERWRITING]
+"When we underwrite rentals in ${area}, we don’t gamble on future refis. We model actual un-exempted total tax rates including MUD, realistic rents, vacancy, and today’s financing — so the deal works on Day 1."
+
+[18s+ CTA (${len})]
+"Want cash-flow sheets sent directly to you? DM 'INVEST' to Tap In With James."`,
+          c: `Investor underwriting rule for ${area} (${det}):
+• Model the REAL un-exempted tax rate (incl. MUD)
+• Underwrite at today’s rate — never rely on a future refi
+• Verify HOA rules & major systems early
+
+DM "INVEST" for deal sheets.
+
+James Wilson | Dean & Co. Realty
+${tagMap[plat]}`
+        },
+        open_house: {
+          v: `[0–3s] Door-opening transition shot into foyer → [3–15s] Quick room flashes → [15s+] Smile & invite.`,
+          ai: `Vertical 9:16 welcoming front door opening smoothly into a sunlit luxury home foyer in ${area}, smooth gimbal forward tracking shot, 4K.`,
+          s: `[0–3s HOOK]
+"${hb.h}"
+
+[3–15s INVITE]
+"We’re hosting an open house in ${area} showcasing ${det}. Come walk the layout in person, grab a full payment and tax sheet, and get real answers on the market with zero pressure."
+
+[15s+ CTA (${len})]
+"Comment 'OPEN' and I’ll DM you the address and tour times!"`,
+          c: `OPEN HOUSE — ${area}!
+
+${det}
+Come tour in person and grab your full payment/MUD breakdown sheet.
+
+Comment "OPEN" or DM for address & times.
+
+James Wilson | Dean & Co. Realty
+${tagMap[plat]}`
+        },
+        price_compare: {
+          v: `[0–3s] Side-by-side split screen text → [3–20s] Quick visual sweep of kitchen, living, yard.`,
+          ai: `Vertical 9:16 sleek split-screen showcase of two modern Texas residential homes in ${area}, warm twilight exterior lighting, crisp architectural contrast.`,
+          s: `[0–3s HOOK]
+"${hb.h}"
+
+[3–18s COMPARISON]
+"Comparing neighborhoods around ${area}? Don’t just look at square footage. Compare total tax rate, HOA amenities, commute, and roof/HVAC age — because a slightly lower list price with higher taxes can cost the same every month."
+
+[18s+ CTA (${len})]
+"DM me your target budget and I’ll send a clean side-by-side comparison."`,
+          c: `What does ${det} actually get you in ${area}?
+
+Compare full monthly cost (not just sticker price) before choosing a neighborhood.
+
+DM "COMPARE" with your budget for a tailored breakdown.
+
+James Wilson | Dean & Co. Realty
+${tagMap[plat]}`
+        },
+        myth_bust: {
+          v: `[0–3s] Calm shake-of-head reaction → [3–18s] Crisp myth vs. fact caption pop-up.`,
+          ai: `Vertical 9:16 clean editorial studio framing of a confident real estate advisor gesturing naturally against a dark carbon backdrop with subtle warm gold accent light.`,
+          s: `[0–3s HOOK]
+"${hb.h}"
+
+[3–18s MYTH VS FACT]
+"Myth: You need 20% down and perfect timing to buy in ${area}. Fact: Plenty of buyers pair lower down payments with seller credits or buydowns — it comes down to whether the monthly number fits YOUR plan."
+
+[18s+ CTA (${len})]
+"Have a real estate question? Drop it in the comments or Tap In With James."`,
+          c: `MYTH: You need 20% down and perfect headlines to buy in ${area}.
+FACT: Smart financing + negotiated credits can beat waiting on the sidelines.
+
+Drop your biggest homebuying question below!
+
+James Wilson | Dean & Co. Realty
+${tagMap[plat]}`
+        },
+        brand_reel: {
+          v: `[0–3s] Cinematic Houston skyline/suburb b-roll → [3–18s] Walk-and-talk voiceover → [18s+] Strong closing brand line.`,
+          ai: `Vertical 9:16 moody cinematic montage of Houston TX architecture at dusk, warm gold light reflections on glass towers, confident smooth drone drift, luxury editorial look.`,
+          s: `[0–3s HOOK]
+"Real People. Real Property. Real Moves."
+
+[3–18s MESSAGE]
+"Whether you’re buying your first home, moving up in ${area}, or building an investment portfolio, you deserve clear numbers — not hype or pressure. We break down every tax, rate, and contract detail before you sign."
+
+[18s+ CTA (${len})]
+"Tap In With James at Dean & Co. Realty. We Build Legacies."`,
+          c: `Real People. Real Property. Real Moves.
+
+Clear numbers, sharp negotiation, and Texas-first strategy across ${area} and Greater Houston.
+
+Tap In With James | Dean & Co. Realty
+We Build Legacies.
+
+${tagMap[plat]}`
+        }
+      };
+      const p = bodyMap[t] || bodyMap.just_listed;
+      document.getElementById('smHook').value = hb.h;
+      document.getElementById('smHookAlt').value = hb.alt;
       document.getElementById('smVisual').value = p.v;
+      document.getElementById('smAiPrompt').value = p.ai;
+      document.getElementById('smScript').value = p.s;
       document.getElementById('smCaption').value = p.c;
+    }
+
+    function copyAllSocial() {
+      const pack = [
+        'DEAN & CO. REALTY — REEL SHOOT PACK',
+        `PRIMARY HOOK: ${document.getElementById('smHook').value}`,
+        `B-TEST HOOK: ${document.getElementById('smHookAlt').value}`,
+        `VISUALS: ${document.getElementById('smVisual').value}`,
+        '',
+        'AI VIDEO PROMPT:',
+        document.getElementById('smAiPrompt').value,
+        '',
+        'TELEPROMPTER SCRIPT:',
+        document.getElementById('smScript').value,
+        '',
+        'CAPTION & HASHTAGS:',
+        document.getElementById('smCaption').value
+      ].join('
+');
+      document.getElementById('summaryBox').value = pack;
+      go('exportHub');
+      copyEl('summaryBox', 'Full Reel shoot pack copied!');
+    }
+
+    let currentRefTab = 'buyer';
+    function showRefTab(which) {
+      currentRefTab = which;
+      ['buyer', 'seller', 'investor', 'watch'].forEach(k => {
+        const pane = document.getElementById('ref-' + k);
+        const btn = document.getElementById('rt' + k.charAt(0).toUpperCase() + k.slice(1));
+        if (pane) pane.style.display = k === which ? 'block' : 'none';
+        if (btn) {
+          btn.classList.toggle('btn-gold', k === which);
+          btn.classList.toggle('btn-ghost', k !== which);
+        }
+      });
+    }
+    function copyRefresher() {
+      const pane = document.getElementById('ref-' + currentRefTab);
+      if (!pane) return;
+      const lines = ['DEAN & CO. REALTY — PROCESS REFRESHER (' + currentRefTab.toUpperCase() + ')', ''];
+      pane.querySelectorAll('.row-card').forEach(rc => lines.push('• ' + rc.innerText.replace(/
++/g, ' — ')));
+      document.getElementById('summaryBox').value = lines.join('
+');
+      go('exportHub');
+      copyEl('summaryBox', 'Process playbook copied!');
     }
 
     function copyPlaybook(who) {
@@ -2123,6 +2575,129 @@
 
     loadDealRoomUI();
     renderLaunchPreview();
+
+
+    // ===== CLOUDFLARE R2 CLOUD SYNC & FILE UPLOAD =====
+    const R2_CFG_KEY = 'deanco_r2_cfg_v1';
+
+    function getR2Cfg() {
+      try { return JSON.parse(localStorage.getItem(R2_CFG_KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function r2UpdateBadge(text, ok) {
+      const b = document.getElementById('r2Badge');
+      if (!b) return;
+      b.textContent = text;
+      b.className = 'badge' + (ok ? ' badge-ok' : '');
+    }
+    function loadR2UI() {
+      const cfg = getR2Cfg();
+      const u = document.getElementById('r2Url');
+      const p = document.getElementById('r2Pin');
+      const ls = document.getElementById('r2LastSync');
+      if (u && cfg.url) u.value = cfg.url;
+      if (p && cfg.pin) p.value = cfg.pin;
+      if (ls && cfg.lastSync) ls.textContent = cfg.lastSync;
+      if (cfg.url && cfg.pin) r2UpdateBadge('Configured', true);
+    }
+    function r2SaveConfig() {
+      const url = (document.getElementById('r2Url').value || '').trim().replace(/\/+$/, '');
+      const pin = (document.getElementById('r2Pin').value || '').trim();
+      if (!url || !pin) return toast('Enter both Worker URL and PIN');
+      const cfg = getR2Cfg();
+      localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...cfg, url, pin }));
+      r2UpdateBadge('Configured', true);
+      toast('R2 connection saved locally');
+    }
+    async function r2TestConnection() {
+      const cfg = getR2Cfg();
+      if (!cfg.url || !cfg.pin) return toast('Save Worker URL & PIN first');
+      try {
+        const res = await fetch(cfg.url + '?key=state.json', {
+          method: 'GET',
+          headers: { 'X-Sync-Pin': cfg.pin }
+        });
+        if (res.status === 401) { r2UpdateBadge('Unauthorized (Check PIN)', false); return toast('Invalid Sync PIN'); }
+        if (res.status === 404) { r2UpdateBadge('Connected (Empty Bucket)', true); return toast('Connected! Ready for first Push.'); }
+        if (res.ok) { r2UpdateBadge('Connected & Synced', true); return toast('R2 connection verified!'); }
+        r2UpdateBadge('HTTP ' + res.status, false);
+        toast('Worker responded with HTTP ' + res.status);
+      } catch (e) {
+        r2UpdateBadge('Connection Error', false);
+        toast('Could not reach Worker URL');
+      }
+    }
+    async function r2PushState() {
+      const cfg = getR2Cfg();
+      if (!cfg.url || !cfg.pin) return toast('Save Worker URL & PIN first');
+      try {
+        const res = await fetch(cfg.url + '?key=state.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'X-Sync-Pin': cfg.pin },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) return toast('Push failed (HTTP ' + res.status + ')');
+        const stamp = new Date().toLocaleString();
+        localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...cfg, lastSync: 'Pushed ' + stamp }));
+        document.getElementById('r2LastSync').textContent = 'Pushed ' + stamp;
+        r2UpdateBadge('Synced', true);
+        toast('Workspace pushed to Cloudflare R2!');
+      } catch (e) {
+        toast('Push error: ' + e.message);
+      }
+    }
+    async function r2PullState() {
+      const cfg = getR2Cfg();
+      if (!cfg.url || !cfg.pin) return toast('Save Worker URL & PIN first');
+      try {
+        const res = await fetch(cfg.url + '?key=state.json', {
+          method: 'GET',
+          headers: { 'X-Sync-Pin': cfg.pin }
+        });
+        if (res.status === 404) return toast('No backup found in R2 yet');
+        if (!res.ok) return toast('Pull failed (HTTP ' + res.status + ')');
+        const data = await res.json();
+        state = Object.assign(defaultState(), data);
+        save();
+        renderAll();
+        if (typeof loadIv === 'function') loadIv();
+        if (typeof renderSuite === 'function') renderSuite();
+        if (typeof loadDealRoomUI === 'function') loadDealRoomUI();
+        if (typeof renderLaunchPreview === 'function') renderLaunchPreview();
+        const stamp = new Date().toLocaleString();
+        localStorage.setItem(R2_CFG_KEY, JSON.stringify({ ...cfg, lastSync: 'Pulled ' + stamp }));
+        document.getElementById('r2LastSync').textContent = 'Pulled ' + stamp;
+        r2UpdateBadge('Synced', true);
+        toast('Workspace pulled from Cloudflare R2!');
+      } catch (e) {
+        toast('Pull error: ' + e.message);
+      }
+    }
+    async function r2UploadFile() {
+      const cfg = getR2Cfg();
+      if (!cfg.url || !cfg.pin) return toast('Save Worker URL & PIN first');
+      const input = document.getElementById('r2File');
+      const file = input && input.files && input.files[0];
+      if (!file) return toast('Choose a file first');
+      const prefix = (document.getElementById('r2Prefix').value || '').trim();
+      const key = encodeURIComponent(prefix + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_'));
+      const out = document.getElementById('r2UploadOut');
+      out.textContent = 'Uploading ' + file.name + '...';
+      try {
+        const res = await fetch(cfg.url + '?key=' + key, {
+          method: 'PUT',
+          headers: { 'Content-Type': file.type || 'application/octet-stream', 'X-Sync-Pin': cfg.pin },
+          body: file
+        });
+        if (!res.ok) { out.textContent = 'Upload failed (HTTP ' + res.status + ').'; return; }
+        out.innerHTML = `<div class="row-card"><span><strong>Uploaded:</strong> ${decodeURIComponent(key)}</span><span class="badge badge-ok">Saved in R2</span></div>`;
+        input.value = '';
+        toast('File uploaded to R2!');
+      } catch (e) {
+        out.textContent = 'Upload error: ' + e.message;
+      }
+    }
+
+    loadR2UI();
 
   </script>
 </body>
