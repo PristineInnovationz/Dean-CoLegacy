@@ -2236,8 +2236,7 @@ ${tagMap[plat]}`
         '',
         'CAPTION & HASHTAGS:',
         document.getElementById('smCaption').value
-      ].join('
-');
+      ].join('\n');
       document.getElementById('summaryBox').value = pack;
       go('exportHub');
       copyEl('summaryBox', 'Full Reel shoot pack copied!');
@@ -2260,10 +2259,8 @@ ${tagMap[plat]}`
       const pane = document.getElementById('ref-' + currentRefTab);
       if (!pane) return;
       const lines = ['DEAN & CO. REALTY — PROCESS REFRESHER (' + currentRefTab.toUpperCase() + ')', ''];
-      pane.querySelectorAll('.row-card').forEach(rc => lines.push('• ' + rc.innerText.replace(/
-+/g, ' — ')));
-      document.getElementById('summaryBox').value = lines.join('
-');
+      pane.querySelectorAll('.row-card').forEach(rc => lines.push('• ' + rc.innerText.replace(/\n+/g, ' — ')));
+      document.getElementById('summaryBox').value = lines.join('\n');
       go('exportHub');
       copyEl('summaryBox', 'Process playbook copied!');
     }
@@ -2706,6 +2703,53 @@ ${tagMap[plat]}`
       if (ev && ev.message) console.warn('DeanCo UI notice:', ev.message);
     });
 
+
+    window.go = go;
+    window.toggleSidebar = toggleSidebar;
+    window.toggleTheme = toggleTheme;
+    window.copyAllSocial = copyAllSocial;
+    window.copyRefresher = copyRefresher;
+    window.copyMarketBrief = copyMarketBrief;
+    window.copyNetSheet = copyNetSheet;
+    window.copyPiti = copyPiti;
+    window.copyRepairs = copyRepairs;
+    window.copyDealRoom = copyDealRoom;
+    window.copyLaunchPacket = copyLaunchPacket;
+
   </script>
+
+<script id="DEANCO_DELEGATED_V109">
+(function() {
+  function runHandler(expr, el) {
+    try {
+      const fn = new Function('event', 'el', 'return (' + expr + ');');
+      // For statements like go('crm'); save();
+      const stmt = new Function('event', 'el', expr);
+      stmt.call(el, window.event, el);
+    } catch (err) {
+      console.warn('DeanCo action error:', expr, err);
+    }
+  }
+  document.addEventListener('click', function(e) {
+    const target = e.target.closest('[data-view], button, a.btn, .nav-btn, .dock-btn');
+    if (!target) return;
+    const dv = target.getAttribute('data-view');
+    if (dv && typeof window.go === 'function') {
+      e.preventDefault();
+      window.go(dv);
+      return;
+    }
+    const oc = target.getAttribute('onclick');
+    if (oc) {
+      // Let native onclick run if defined, otherwise fallback
+      if (typeof window.go !== 'function') {
+        e.preventDefault();
+        runHandler(oc, target);
+      }
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
