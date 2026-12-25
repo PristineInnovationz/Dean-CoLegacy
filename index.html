@@ -732,107 +732,82 @@
           </div>
         </section>
 
-        <!-- 9B. ELITE SOCIAL MEDIA & REELS CONTENT STUDIO -->
+        <!-- 9B. SOCIAL MEDIA & REELS GENERATOR (DROPDOWN 1-5) -->
         <section class="view" id="view-social">
           <div class="page-head">
             <div>
-              <div class="eyebrow">Content Engine &bull; Tap In With James</div>
-              <h1 class="page-title">Social Media &amp; Reels Studio</h1>
-              <p class="page-sub">Generate full teleprompter-ready 30–60s Reels, visual shot lists, A/B hooks, AI video prompts, captions, and Fair Housing–safe CTAs.</p>
+              <div class="eyebrow">Live Content Generator &bull; Options 1–6</div>
+              <h1 class="page-title">Social Media &amp; Reels Generator</h1>
+              <p class="page-sub">Select a generator mode (1–6), enter your property/client inputs, and generate custom Reels scripts, captions, hooks, and AI video prompts.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="copyAllSocial()">Copy Full Shoot Pack</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="genSocial()">Regenerate Pack</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="generateSocialStudio()">Generate Content</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyAllSocial()">Copy Output Pack</button>
             </div>
           </div>
 
           <div class="card" style="margin-bottom:16px;">
-            <div class="card-title"><span>1. Reel &amp; Post Blueprint</span><span class="badge">Hook &rarr; Retention &rarr; CTA</span></div>
-            <div class="grid grid-4">
+            <div class="card-title"><span>1. Generator Mode (1–6) &amp; Inputs</span><span class="badge" id="smModeBadge">Option 1 Active</span></div>
+            <div class="grid grid-3">
               <div class="field">
-                <label>Content Pillar</label>
-                <select class="input" id="smType" onchange="genSocial()">
-                  <option value="just_listed">Just Listed / Property Spotlight</option>
-                  <option value="rate_edu">Interest Rate &amp; 2-1 Buydown</option>
-                  <option value="mud_edu">Texas MUD Tax Explained</option>
-                  <option value="buyer_tip">Buyer Mistake / Pro Tip</option>
-                  <option value="seller_tip">Seller Equity &amp; Prep Tip</option>
-                  <option value="investor_deal">Investor Cash-Flow Breakdown</option>
-                  <option value="open_house">Open House / Tour Invite</option>
-                  <option value="price_compare">What $X Gets You Comparison</option>
-                  <option value="myth_bust">Real Estate Myth Buster</option>
-                  <option value="brand_reel">Personal Brand / Tap In With James</option>
+                <label>Generator Option (1–6)</label>
+                <select class="input" id="smModeNum" onchange="generateSocialStudio()">
+                  <option value="1">1 — Listing Spotlight Reel &amp; Caption</option>
+                  <option value="2">2 — Rate &amp; 2-1 Buydown Explainer</option>
+                  <option value="3">3 — Texas MUD Tax &amp; Payment Breakdown</option>
+                  <option value="4">4 — Buyer / Seller / Investor Authority Reel</option>
+                  <option value="5">5 — Open House Promo &amp; DM Funnel</option>
+                  <option value="6">6 — Custom Generator (Your Topic / Angle)</option>
                 </select>
               </div>
               <div class="field">
                 <label>Platform</label>
-                <select class="input" id="smPlat" onchange="genSocial()">
+                <select class="input" id="smPlat" onchange="generateSocialStudio()">
                   <option value="instagram">Instagram Reels (9:16)</option>
                   <option value="tiktok">TikTok / Shorts (9:16)</option>
-                  <option value="facebook">Facebook Video / Feed</option>
-                  <option value="linkedin">LinkedIn Authority Post</option>
+                  <option value="facebook">Facebook Video &amp; Feed</option>
+                  <option value="linkedin">LinkedIn Post</option>
                 </select>
               </div>
               <div class="field">
-                <label>Hook Psychology</label>
-                <select class="input" id="smHookStyle" onchange="genSocial()">
-                  <option value="insider">Insider / Contrarian</option>
-                  <option value="value">Value Reveal / Numbers</option>
-                  <option value="question">Direct Question</option>
-                  <option value="mistake">Mistake / Warning</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Target Length</label>
-                <select class="input" id="smLen" onchange="genSocial()">
-                  <option value="15s">15 sec (Fast Loop)</option>
-                  <option value="30s" selected>30 sec (High Retention)</option>
-                  <option value="45s">45 sec (Teleprompter Deep Dive)</option>
-                  <option value="60s">60 sec (Full Story + Proof)</option>
+                <label>Pacing / Length</label>
+                <select class="input" id="smLen" onchange="generateSocialStudio()">
+                  <option value="15s">15s Fast Cut</option>
+                  <option value="30s" selected>30s Standard Reel</option>
+                  <option value="45s">45s Deep Dive</option>
+                  <option value="60s">60s Story + Proof</option>
                 </select>
               </div>
             </div>
-            <div class="grid grid-2">
-              <div class="field"><label>Area / Neighborhood / Address</label><input class="input" id="smArea" value="Richmond, TX" oninput="genSocial()" /></div>
-              <div class="field"><label>Key Detail / Price / Stat</label><input class="input" id="smDetail" value="4 bed • $395,000 • 2-1 buydown available" oninput="genSocial()" /></div>
-            </div>
-          </div>
 
-          <div class="grid grid-2" style="margin-bottom:16px;">
-            <div class="card">
-              <div class="card-title"><span>2. Scroll-Stopping Hooks (A/B Test)</span><button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smHook','Primary hook copied!')">Copy Hook</button></div>
-              <div class="field"><label>Primary Hook (0–3s Spoken + On-Screen)</label><input class="input" id="smHook" /></div>
-              <div class="field"><label>Alternate B-Test Hook</label><input class="input" id="smHookAlt" /></div>
-              <div class="field"><label>Visual Action &amp; B-Roll Direction</label><textarea class="input" id="smVisual" rows="3"></textarea></div>
-              <div class="field"><label>AI Video / B-Roll Prompt (Flow, Kling, HeyGen)</label><textarea class="input" id="smAiPrompt" rows="3" style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;"></textarea></div>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smAiPrompt','AI video prompt copied!')">Copy AI Prompt</button>
+            <div class="grid grid-4">
+              <div class="field"><label>Address / Submarket</label><input class="input" id="smArea" value="Richmond, TX" oninput="generateSocialStudio()" /></div>
+              <div class="field"><label>Price / Key Metric</label><input class="input" id="smDetail" value="$395,000 • 4bd/2.5ba • 2-1 Buydown" oninput="generateSocialStudio()" /></div>
+              <div class="field"><label>Target Audience</label><select class="input" id="smAudience" onchange="generateSocialStudio()"><option value="Buyers">Buyers</option><option value="Sellers">Sellers</option><option value="Investors">Investors</option></select></div>
+              <div class="field"><label>DM / Comment Keyword</label><input class="input" id="smCtaWord" value="LEGACY" oninput="generateSocialStudio()" /></div>
             </div>
-
-            <div class="card">
-              <div class="card-title"><span>3. Full Teleprompter Reel Script</span><button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smScript','Teleprompter script copied!')">Copy Script</button></div>
-              <textarea class="input" id="smScript" rows="12" style="font-size:13px;line-height:1.6;"></textarea>
+            <div id="smCustomWrap" style="display:none;margin-top:8px;">
+              <div class="grid grid-2">
+                <div class="field"><label>Custom Topic / Main Point</label><input class="input" id="smCustomTopic" value="Seller concessions beating price cuts" oninput="generateSocialStudio()" /></div>
+                <div class="field"><label>Custom Proof / Offer / Callout</label><input class="input" id="smCustomProof" value="Real numbers before touring or listing" oninput="generateSocialStudio()" /></div>
+              </div>
             </div>
           </div>
 
           <div class="grid grid-2">
             <div class="card">
-              <div class="card-title"><span>4. Caption, CTA &amp; Hashtags</span><button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smCaption','Caption copied!')">Copy Caption</button></div>
-              <textarea class="input" id="smCaption" rows="8" style="font-size:13px;line-height:1.55;"></textarea>
+              <div class="card-title"><span>2. Generated Hook, Shot Plan &amp; AI Prompt</span><button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smHook','Hook copied!')">Copy Hook</button></div>
+              <div class="field"><label>Primary Hook (0–3s)</label><input class="input" id="smHook" /></div>
+              <div class="field"><label>Alternate B-Hook</label><input class="input" id="smHookAlt" /></div>
+              <div class="field"><label>Shot-by-Shot Direction</label><textarea class="input" id="smVisual" rows="3"></textarea></div>
+              <div class="field"><label>AI Video Prompt (Flow / Kling / HeyGen)</label><textarea class="input" id="smAiPrompt" rows="4" style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;"></textarea></div>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyEl('smAiPrompt','AI prompt copied!')">Copy AI Prompt</button>
             </div>
+
             <div class="card">
-              <div class="card-title"><span>5. Viral Hook Bank &amp; Compliance Check</span></div>
-              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
-                <strong>On-Screen Caption Rule</strong>
-                <span style="font-size:12px;color:var(--text-2);">Keep hooks under 10 words on screen for Instagram/TikTok since many viewers scroll muted. Pair your opening line with movement or a pattern-interrupt framing.</span>
-              </div>
-              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
-                <strong>Deliver On The Promise</strong>
-                <span style="font-size:12px;color:var(--text-2);">Never clickbait without answering the hook within 10–15 seconds. Lead with hyper-local numbers (HAR median, MUD tax, payment deltas).</span>
-              </div>
-              <div class="row-card" style="flex-direction:column;align-items:flex-start;gap:4px;">
-                <strong>Fair Housing &amp; TREC Sign-Off</strong>
-                <span style="font-size:12px;color:var(--text-2);">Describe property features, math, and process — never who "should" live in a neighborhood. Always display <strong>Dean &amp; Co. Realty</strong> clearly.</span>
-              </div>
+              <div class="card-title"><span>3. Generated Teleprompter Script &amp; Caption</span><button type="button" class="btn btn-gold btn-sm" onclick="copyEl('smCaption','Caption copied!')">Copy Caption</button></div>
+              <div class="field"><label>Teleprompter Script</label><textarea class="input" id="smScript" rows="8" style="font-size:12.5px;line-height:1.55;"></textarea></div>
+              <div class="field"><label>Post Caption + CTA + Hashtags</label><textarea class="input" id="smCaption" rows="7" style="font-size:12.5px;line-height:1.55;"></textarea></div>
             </div>
           </div>
         </section>
@@ -2029,276 +2004,122 @@
     }
 
     // ===== SOCIAL MEDIA GENERATOR =====
-    function genSocial() {
-      const t = document.getElementById('smType')?.value || 'just_listed';
+    function generateSocialStudio() {
+      const mode = document.getElementById('smModeNum')?.value || '1';
       const plat = document.getElementById('smPlat')?.value || 'instagram';
-      const hStyle = document.getElementById('smHookStyle')?.value || 'insider';
       const len = document.getElementById('smLen')?.value || '30s';
-      const area = (document.getElementById('smArea')?.value || 'Richmond, TX').trim();
-      const det = (document.getElementById('smDetail')?.value || '4 bed • $395,000').trim();
-      const tagMap = {
-        instagram: '#HoustonRealEstate #RichmondTX #TapInWithJames #DeanAndCoRealty #WeBuildLegacies',
-        tiktok: '#HoustonHomes #TexasRealEstate #FirstTimeBuyer #TapInWithJames',
-        facebook: '#HoustonTX #TexasRealtor #DeanAndCoRealty #RealEstateTips',
-        linkedin: '#TexasRealEstate #HoustonMarket #RealEstateAdvisory #DeanAndCoRealty'
+      const area = (document.getElementById('smArea')?.value || 'Houston, TX').trim();
+      const detail = (document.getElementById('smDetail')?.value || '$395,000').trim();
+      const aud = document.getElementById('smAudience')?.value || 'Buyers';
+      const kw = (document.getElementById('smCtaWord')?.value || 'LEGACY').trim().toUpperCase();
+      const prof = (typeof state !== 'undefined' && state.profile) ? state.profile : {};
+      const agentName = prof.name || 'James Wilson';
+      const brand = prof.brand || 'Tap In With James';
+      const brokerage = prof.brokerage || 'Dean & Co. Realty';
+
+      const modeLabels = {
+        '1': 'Option 1: Listing Spotlight',
+        '2': 'Option 2: Rate & Buydown',
+        '3': 'Option 3: MUD Tax Breakdown',
+        '4': 'Option 4: Authority Reel',
+        '5': 'Option 5: Open House Funnel',
+        '6': 'Option 6: Custom Generator'
       };
-      const hookBank = {
-        insider: {
-          h: `Nobody tells buyers this about ${area} before they tour…`,
-          alt: `The part of buying in ${area} most agents skip over:`
+      const badge = document.getElementById('smModeBadge');
+      if (badge) badge.textContent = (modeLabels[mode] || 'Option 1') + ' Active';
+
+      const tags = {
+        instagram: '#HoustonRealEstate #TexasRealtor #TapInWithJames #DeanAndCoRealty #WeBuildLegacies',
+        tiktok: '#HoustonHomes #TexasRealEstate #RealEstateTok #TapInWithJames',
+        facebook: '#TexasRealEstate #HoustonMarket #DeanAndCoRealty',
+        linkedin: '#CommercialAndResidentialRE #TexasRealEstate #BrokerageAdvisory'
+      }[plat] || '#TexasRealEstate';
+
+      const packs = {
+        '1': {
+          h: `Inside ${area}: ${detail} — worth a look?`,
+          alt: `Before you scroll past ${area}, check this layout.`,
+          v: `0–3s exterior wide push-in → 3–12s kitchen island & lighting → 12–22s primary suite/patio → 22s+ ${agentName} CTA.`,
+          ai: `9:16 vertical architectural reel in ${area}, golden hour lighting, gimbal walkthrough from curb to bright kitchen island, photorealistic 4K, no text overlays.`,
+          s: `[${len} | ${agentName} — ${brokerage}]\nHOOK: "Inside ${area} — ${detail}."\nBODY: "Walk the sightlines, natural light, and functional flow first. Then verify taxes, HOA, and monthly payment before writing an offer."\nCTA: "Comment ${kw} for the full sheet or connect with ${brand}."`,
+          c: `${area} Spotlight — ${detail}\n\nBuilt for ${aud.toLowerCase()} who want clear numbers alongside the tour.\n\nComment "${kw}" for the breakdown sheet.\n${agentName} | ${brokerage}\n${tags}`
         },
-        value: {
-          h: `What ${det} actually gets you in ${area} right now:`,
-          alt: `Here’s the real monthly math on ${det} in ${area}.`
+        '2': {
+          h: `Rate math in ${area}: buydown vs. waiting.`,
+          alt: `How ${aud.toLowerCase()} compare monthly payments right now.`,
+          v: `0–3s on-camera hook → 3–16s side-by-side payment graphic (${detail}) → 16s+ lender/credit recap.`,
+          ai: `9:16 vertical editorial studio shot of a real estate advisor presenting clean payment comparison cards in ${area}, warm gold accents, 4K.`,
+          s: `[${len} | ${agentName} — ${brokerage}]\nHOOK: "Stop guessing on rates in ${area}."\nBODY: "Compare a seller-paid buydown or closing credit against waiting. Focus on total monthly PITI and cash-to-close."\nCTA: "DM ${kw} for a side-by-side scenario."`,
+          c: `Payment Strategy — ${area} (${detail})\n\nComparing credit-backed buydowns vs. waiting helps ${aud.toLowerCase()} make grounded decisions.\n\nDM "${kw}" to run your numbers.\n${agentName} | ${brokerage}\n${tags}`
         },
-        question: {
-          h: `Would you buy in ${area} right now — or wait it out?`,
-          alt: `Do you know the true monthly cost of ${area}?`
+        '3': {
+          h: `MUD tax check for ${area} before you offer.`,
+          alt: `Same price tag, different monthly bill in ${area}.`,
+          v: `0–3s neighborhood sign/trail shot → 3–16s PITI + MUD + HOA breakdown → 16s+ disclosure reminder.`,
+          ai: `9:16 vertical master-planned Texas community drone glide over ${area} parks and streets, crisp daylight, 4K.`,
+          s: `[${len} | ${agentName} — ${brokerage}]\nHOOK: "Check the MUD tax before you fall in love with a listing in ${area}."\nBODY: "Confirm the current signed MUD Notice, un-exempted tax rate, and HOA dues so your escrow estimate stays accurate."\nCTA: "Comment ${kw} for the Texas payment checklist."`,
+          c: `MUD & Tax Reality — ${area}\n\nContext: ${detail}\nAlways verify district tax rates and mandatory notices early.\n\nComment "${kw}" for the checklist.\n${agentName} | ${brokerage}\n${tags}`
         },
-        mistake: {
-          h: `Stop scrolling if you’re buying in ${area} — avoid this mistake.`,
-          alt: `This one oversight costs ${area} buyers hundreds every month.`
+        '4': {
+          h: `3 things ${aud.toLowerCase()} in ${area} audit first.`,
+          alt: `What separates a smooth close from a re-trade in ${area}.`,
+          v: `0–3s direct hook → 3–18s 3-point numbered cuts → 18s+ ${brand} sign-off.`,
+          ai: `9:16 vertical luxury office portrait of a Texas real estate advisor reviewing a contract folder, moody dark carbon and gold lighting, 4K.`,
+          s: `[${len} | ${agentName} — ${brokerage}]\nHOOK: "Three checks every ${aud.slice(0,-1).toLowerCase()} in ${area} should run."\nBODY: "1) True monthly payment. 2) Inspection & repair scope. 3) Title, survey, and deadline discipline."\nCTA: "Tap In With ${agentName} — DM ${kw}."`,
+          c: `${aud} Playbook — ${area}\n\n${detail}\nDiscipline on disclosures and timelines protects leverage.\n\nDM "${kw}" to connect.\n${agentName} | ${brokerage}\n${tags}`
+        },
+        '5': {
+          h: `Open house in ${area}: ${detail}.`,
+          alt: `Touring ${area} this weekend? Grab the numbers sheet.`,
+          v: `0–3s front-door reveal → 3–14s key rooms → 14–24s parking/check-in details → 24s+ DM CTA.`,
+          ai: `9:16 vertical welcoming open-house walkthrough in ${area}, bright foyer opening to living room, smooth gimbal motion, 4K.`,
+          s: `[${len} | ${agentName} — ${brokerage}]\nHOOK: "Open house in ${area} — ${detail}."\nBODY: "Come tour the space, review the tax/HOA sheet, and ask direct questions about financing and timelines."\nCTA: "Comment ${kw} for address & times."`,
+          c: `Open House — ${area}\n\n${detail}\nBring your questions on payments, MUD rates, and next steps.\n\nComment "${kw}" for details.\n${agentName} | ${brokerage}\n${tags}`
+        },
+        '6': {
+          h: `${(document.getElementById('smCustomTopic')?.value || 'Here is what actually matters').trim()} (${area})`,
+          alt: `Quick breakdown for ${aud.toLowerCase()} in ${area}: ${(document.getElementById('smCustomTopic')?.value || detail).trim()}.`,
+          v: `0–3s direct-to-camera hook on "${(document.getElementById('smCustomTopic')?.value || 'your topic').trim()}" → 3–18s b-roll/overlay showing ${detail} → 18s+ ${agentName} CTA.`,
+          ai: `9:16 vertical cinematic real estate editorial reel in ${area}, visual storytelling around ${(document.getElementById('smCustomTopic')?.value || 'property strategy').trim()}, warm dark carbon and brushed gold lighting aesthetic, crisp 4K, no text overlays.`,
+          s: `[${len} | ${agentName} — ${brokerage}]\\nHOOK: "${(document.getElementById('smCustomTopic')?.value || 'Stop guessing in this market').trim()}."\\nBODY: "In ${area} (${detail}), here is the real takeaway for ${aud.toLowerCase()}: ${(document.getElementById('smCustomProof')?.value || 'always verify the numbers and disclosures upfront').trim()}."\\nCTA: "Comment ${kw} or connect with ${brand} for the full breakdown."`,
+          c: `${(document.getElementById('smCustomTopic')?.value || 'Custom Strategy').trim()} — ${area}\\n\\nKey stat: ${detail}\\n${(document.getElementById('smCustomProof')?.value || 'Clear numbers before making a move.').trim()}\\n\\nComment "${kw}" or DM me directly.\\n${agentName} | ${brokerage}\\n${tags}`
         }
       };
-      const hb = hookBank[hStyle] || hookBank.insider;
-      const bodyMap = {
-        just_listed: {
-          v: `[0–3s] Fast walk-in from curb appeal → [3–12s] Bright island kitchen pan → [12–22s] Primary suite & backyard → [22s+] Direct-to-camera CTA.`,
-          ai: `Vertical 9:16 cinematic real estate showcase, golden hour suburban luxury home exterior in ${area}, smooth gimbal push-in through modern glass front door to bright open-concept kitchen island, natural warm lighting, photorealistic, crisp 4K.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
 
-[3–15s VALUE / TOUR]
-"We’re right here in ${area} looking at ${det}. Natural light pours into the living space, the kitchen is built for real hosting, and the layout actually flows."
-
-[15–25s NUMBERS / PROOF]
-"Before you fall in love with ANY home out here, I always break down the full monthly payment — principal, interest, taxes, MUD, and HOA — so there are zero surprises."
-
-[25s+ CTA (${len})]
-"Comment 'TOUR' or Tap In With James for the full gallery and payment sheet. We Build Legacies."`,
-          c: `Just hit the market in ${area}! 🏡
-
-Highlights: ${det}
-Before touring, get the full payment breakdown (including tax/MUD rates & available credits).
-
-Comment "TOUR" or DM me directly for a private showing.
-
-James Wilson | Dean & Co. Realty
-We Build Legacies.
-
-${tagMap[plat]}`
-        },
-        rate_edu: {
-          v: `[0–3s] Direct-to-camera pattern interrupt → [3–15s] Overlay simple 2-1 buydown comparison graphic → [15s+] Walk-and-talk close.`,
-          ai: `Vertical 9:16 sleek modern real estate advisor speaking confidently in a luxury dimly lit Houston office, subtle warm gold rim light, floating minimal architectural house outline aesthetic in background, crisp 4K.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s BREAKDOWN]
-"Everyone’s staring at the headline mortgage rate while missing the real lever: seller-paid credits. On a home like ${det} in ${area}, negotiating a 2-1 buydown lowers your payment right now without waiting on the Fed."
-
-[18s+ CTA (${len})]
-"DM 'NUMBERS' and I’ll run a side-by-side payment comparison for your budget. Tap In With James."`,
-          c: `Headline rates don’t tell the whole story.
-
-In ${area} (${det}), negotiating seller credits toward a 2-1 buydown can often lower your monthly payment right now far more than waiting on headlines.
-
-DM "NUMBERS" for your custom side-by-side sheet.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
-        },
-        mud_edu: {
-          v: `[0–3s] Standing by neighborhood entrance/trail → [3–15s] On-screen text: PITI + MUD + HOA → [15s+] Show two equal-price homes with different payments.`,
-          ai: `Vertical 9:16 drone-style establishing shot over a master-planned Texas community in ${area} with parks, walking trails, and modern homes, sunny clear sky, smooth forward glide, ultra-realistic 4K.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s EXPLAINER]
-"In Texas, MUD stands for Municipal Utility District — it funds water, sewer, drainage, roads, and amenities in newer communities around ${area}. Two homes with the exact same price tag can have totally different monthly payments because of MUD tax."
-
-[18s+ CTA (${len})]
-"Always check the full tax rate before writing an offer. Comment 'MUD' and I’ll send you my Texas payment sheet."`,
-          c: `Why two same-priced homes in ${area} can have completely different monthly payments:
-
-Texas MUD taxes fund infrastructure & amenities — transparent numbers upfront keep you protected at closing.
-
-Comment "MUD" for my buyer payment checklist.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
-        },
-        buyer_tip: {
-          v: `[0–3s] Finger-count 1-2-3 on camera → [3–20s] Fast jump cuts for each tip with bold yellow/gold captions.`,
-          ai: `Vertical 9:16 dynamic lifestyle shot of a sharp Texas realtor walking through a bright modern foyer checking a tablet, cinematic shallow depth of field, warm luxury color grading.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–20s THREE TIPS]
-"One: Never focus only on sticker price — check full PITI, MUD, and HOA. Two: Never trust the seller’s homestead-exempt tax bill as your future payment. Three: Ask about seller credits or a rate buydown before stretching your monthly budget."
-
-[20s+ CTA (${len})]
-"Save this before your next tour, and DM 'BUYER' for my step-by-step checklist."`,
-          c: `Buying in ${area}? Save these 3 rules before signing a contract:
-1. Look at full PITI + MUD + HOA.
-2. Watch out for homestead exemption tax resets.
-3. Negotiate seller credits / buydowns smartly.
-
-DM "BUYER" for my Texas Buyer Checklist.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
-        },
-        seller_tip: {
-          v: `[0–3s] Show whiteboard/phone comparison: $15K price cut vs. buydown credit → [15s+] Walk-through of staged living room.`,
-          ai: `Vertical 9:16 crisp overhead shot of sleek architectural contract documents, brass pen, and house keys on dark marble desk, soft warm luxury lighting, slow push-in.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s STRATEGY]
-"Sellers in ${area} — before dropping your price by $10K or $15K, run the math on offering a buyer credit toward a rate buydown. It can lower the buyer’s monthly payment way more than a price cut, while helping protect your final net."
-
-[18s+ CTA (${len})]
-"Thinking about listing? DM 'EQUITY' and I’ll build your Seller Net Sheet."`,
-          c: `Sellers in ${area}: a smart buyer credit often beats a steep price cut.
-
-Plus, prepping your disclosures and signed Texas MUD Notice upfront keeps deals from stalling during option period.
-
-DM "EQUITY" for your custom net sheet.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
-        },
-        investor_deal: {
-          v: `[0–3s] Exterior curb shot → [3–20s] Clean calculator overlay: Rent − PITI − MUD − CapEx.`,
-          ai: `Vertical 9:16 modern single-family rental home exterior in Texas suburb, crisp daylight architectural photography aesthetic, subtle smooth camera pan.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s UNDERWRITING]
-"When we underwrite rentals in ${area}, we don’t gamble on future refis. We model actual un-exempted total tax rates including MUD, realistic rents, vacancy, and today’s financing — so the deal works on Day 1."
-
-[18s+ CTA (${len})]
-"Want cash-flow sheets sent directly to you? DM 'INVEST' to Tap In With James."`,
-          c: `Investor underwriting rule for ${area} (${det}):
-• Model the REAL un-exempted tax rate (incl. MUD)
-• Underwrite at today’s rate — never rely on a future refi
-• Verify HOA rules & major systems early
-
-DM "INVEST" for deal sheets.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
-        },
-        open_house: {
-          v: `[0–3s] Door-opening transition shot into foyer → [3–15s] Quick room flashes → [15s+] Smile & invite.`,
-          ai: `Vertical 9:16 welcoming front door opening smoothly into a sunlit luxury home foyer in ${area}, smooth gimbal forward tracking shot, 4K.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–15s INVITE]
-"We’re hosting an open house in ${area} showcasing ${det}. Come walk the layout in person, grab a full payment and tax sheet, and get real answers on the market with zero pressure."
-
-[15s+ CTA (${len})]
-"Comment 'OPEN' and I’ll DM you the address and tour times!"`,
-          c: `OPEN HOUSE — ${area}!
-
-${det}
-Come tour in person and grab your full payment/MUD breakdown sheet.
-
-Comment "OPEN" or DM for address & times.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
-        },
-        price_compare: {
-          v: `[0–3s] Side-by-side split screen text → [3–20s] Quick visual sweep of kitchen, living, yard.`,
-          ai: `Vertical 9:16 sleek split-screen showcase of two modern Texas residential homes in ${area}, warm twilight exterior lighting, crisp architectural contrast.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s COMPARISON]
-"Comparing neighborhoods around ${area}? Don’t just look at square footage. Compare total tax rate, HOA amenities, commute, and roof/HVAC age — because a slightly lower list price with higher taxes can cost the same every month."
-
-[18s+ CTA (${len})]
-"DM me your target budget and I’ll send a clean side-by-side comparison."`,
-          c: `What does ${det} actually get you in ${area}?
-
-Compare full monthly cost (not just sticker price) before choosing a neighborhood.
-
-DM "COMPARE" with your budget for a tailored breakdown.
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
-        },
-        myth_bust: {
-          v: `[0–3s] Calm shake-of-head reaction → [3–18s] Crisp myth vs. fact caption pop-up.`,
-          ai: `Vertical 9:16 clean editorial studio framing of a confident real estate advisor gesturing naturally against a dark carbon backdrop with subtle warm gold accent light.`,
-          s: `[0–3s HOOK]
-"${hb.h}"
-
-[3–18s MYTH VS FACT]
-"Myth: You need 20% down and perfect timing to buy in ${area}. Fact: Plenty of buyers pair lower down payments with seller credits or buydowns — it comes down to whether the monthly number fits YOUR plan."
-
-[18s+ CTA (${len})]
-"Have a real estate question? Drop it in the comments or Tap In With James."`,
-          c: `MYTH: You need 20% down and perfect headlines to buy in ${area}.
-FACT: Smart financing + negotiated credits can beat waiting on the sidelines.
-
-Drop your biggest homebuying question below!
-
-James Wilson | Dean & Co. Realty
-${tagMap[plat]}`
-        },
-        brand_reel: {
-          v: `[0–3s] Cinematic Houston skyline/suburb b-roll → [3–18s] Walk-and-talk voiceover → [18s+] Strong closing brand line.`,
-          ai: `Vertical 9:16 moody cinematic montage of Houston TX architecture at dusk, warm gold light reflections on glass towers, confident smooth drone drift, luxury editorial look.`,
-          s: `[0–3s HOOK]
-"Real People. Real Property. Real Moves."
-
-[3–18s MESSAGE]
-"Whether you’re buying your first home, moving up in ${area}, or building an investment portfolio, you deserve clear numbers — not hype or pressure. We break down every tax, rate, and contract detail before you sign."
-
-[18s+ CTA (${len})]
-"Tap In With James at Dean & Co. Realty. We Build Legacies."`,
-          c: `Real People. Real Property. Real Moves.
-
-Clear numbers, sharp negotiation, and Texas-first strategy across ${area} and Greater Houston.
-
-Tap In With James | Dean & Co. Realty
-We Build Legacies.
-
-${tagMap[plat]}`
-        }
-      };
-      const p = bodyMap[t] || bodyMap.just_listed;
-      document.getElementById('smHook').value = hb.h;
-      document.getElementById('smHookAlt').value = hb.alt;
-      document.getElementById('smVisual').value = p.v;
-      document.getElementById('smAiPrompt').value = p.ai;
-      document.getElementById('smScript').value = p.s;
-      document.getElementById('smCaption').value = p.c;
+      const cw = document.getElementById('smCustomWrap');
+      if (cw) cw.style.display = mode === '6' ? 'block' : 'none';
+      const p = packs[mode] || packs['1'];
+      const setV = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      setV('smHook', p.h);
+      setV('smHookAlt', p.alt);
+      setV('smVisual', p.v);
+      setV('smAiPrompt', p.ai);
+      setV('smScript', p.s);
+      setV('smCaption', p.c);
     }
+
+    function genSocial() { generateSocialStudio(); }
 
     function copyAllSocial() {
       const pack = [
-        'DEAN & CO. REALTY — REEL SHOOT PACK',
-        `PRIMARY HOOK: ${document.getElementById('smHook').value}`,
-        `B-TEST HOOK: ${document.getElementById('smHookAlt').value}`,
-        `VISUALS: ${document.getElementById('smVisual').value}`,
+        'DEAN & CO. REALTY — GENERATED REEL PACK',
+        'MODE: ' + (document.getElementById('smModeBadge')?.textContent || ''),
+        'HOOK: ' + (document.getElementById('smHook')?.value || ''),
+        'ALT HOOK: ' + (document.getElementById('smHookAlt')?.value || ''),
+        'SHOTS: ' + (document.getElementById('smVisual')?.value || ''),
         '',
-        'AI VIDEO PROMPT:',
-        document.getElementById('smAiPrompt').value,
+        'AI PROMPT:',
+        document.getElementById('smAiPrompt')?.value || '',
         '',
-        'TELEPROMPTER SCRIPT:',
-        document.getElementById('smScript').value,
+        'SCRIPT:',
+        document.getElementById('smScript')?.value || '',
         '',
-        'CAPTION & HASHTAGS:',
-        document.getElementById('smCaption').value
+        'CAPTION:',
+        document.getElementById('smCaption')?.value || ''
       ].join('\n');
       document.getElementById('summaryBox').value = pack;
       go('exportHub');
-      copyEl('summaryBox', 'Full Reel shoot pack copied!');
+      copyEl('summaryBox', 'Generated pack copied!');
     }
 
     let currentRefTab = 'buyer';
@@ -2337,7 +2158,7 @@ ${tagMap[plat]}`
 
     genCallScript();
     genRebuttal();
-    genSocial();
+    generateSocialStudio();
 
 
     function copyMarketBrief() {
